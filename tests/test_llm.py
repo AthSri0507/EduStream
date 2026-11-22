@@ -151,3 +151,19 @@ def test_a_request_larger_than_the_share_runs_alone_once_the_model_is_idle(env):
     b.record("m", 1400, now=0.0)
     assert not b.allows("m", 5000, now=45.0) and b.allows("m", 5000, now=61.0)
     assert not llm.TokenBudget(4800, ceiling=8000).allows("m", 9000)   # never above the provider's limit
+
+
+def test_writing_calls_keep_the_default_temperature_and_the_verifier_can_ask_for_zero(env):
+    bodies = []
+
+    def post(url, json=None, timeout=None, headers=None):      # noqa: A002 - mirrors requests.post
+        bodies.append(json)
+        body = {"choices": [{"message": {"content": '{"ok": true}'}}], "usage": {"prompt_tokens": 10,
+                                                                                 "completion_tokens": 5}}
+        return SimpleNamespace(status_code=200, json=lambda: body)
+    env.setattr(llm.requests, "post", post)
+    client = llm.Client("notes")
+    assert client.complete_json("s", "u").ok
+    assert client.complete_json("s", "u2", temperature=0.0).ok
+    assert bodies[0]["temperature"] == llm.DEFAULT_TEMPERATURE == 0.2
+    assert bodies[1]["temperature"] == 0.0

@@ -221,16 +221,25 @@ def unsaid_numbers(text: str, said: set[str]) -> set[str]:
     return numbers_in(text) - said
 
 
-def clean_items(raw, evidence: str, flags: list) -> list[str]:
+def supported(text: str, evidence: str, verdicts: dict[str, bool] | None) -> tuple[bool, str]:
+    """Content support of one sentence or item: the transcript verifier's verdict when it answered for this update
+    (agents/verifier.py), otherwise the lexical overlap threshold. Data values are checked separately, always."""
+    if verdicts is not None and text in verdicts:
+        return verdicts[text], "verifier"
+    score = grounded(text, evidence)
+    return score >= SENTENCE_MIN, f"{score:.2f}"
+
+
+def clean_items(raw, evidence: str, flags: list, verdicts: dict[str, bool] | None = None) -> list[str]:
     out: list[str] = []
     said = numbers_in(evidence)
     for it in (raw if isinstance(raw, list) else [])[:MAX_ITEMS]:
         text = str((it.get("text") if isinstance(it, dict) else it) or "").strip()[:220]
         if not text:
             continue
-        score = grounded(text, evidence)
-        if score < SENTENCE_MIN:
-            flags.append(f"item_unsupported({score:.2f}): {text[:60]!r}")
+        ok, why = supported(text, evidence, verdicts)
+        if not ok:
+            flags.append(f"item_unsupported({why}): {text[:60]!r}")
         elif unsaid_numbers(text, said):
             flags.append(f"number_unsaid({','.join(sorted(unsaid_numbers(text, said)))}): {text[:50]!r}")
         elif not any(similar(text, x) >= DUPLICATE_MIN for x in out):
@@ -238,7 +247,8 @@ def clean_items(raw, evidence: str, flags: list) -> list[str]:
     return out
 
 
-def check_sentences(raw, evidence: str, flags: list, stats: Counter, limit: int, known: list[str]) -> list[str] | None:
+def check_sentences(raw, evidence: str, flags: list, stats: Counter, limit: int, known: list[str],
+                    verdicts: dict[str, bool] | None = None) -> list[str] | None:
     """The sentences that survive (§11.2 rules 2-5), or None when the paragraph has lost its spine."""
     sents = split_sentences(raw)
     if len(sents) > limit:
@@ -265,10 +275,10 @@ def check_sentences(raw, evidence: str, flags: list, stats: Counter, limit: int,
             flags.append(f"cascade: {s[:60]!r}")
             stats["sentences_cascade"] += 1
             continue
-        score = grounded(s, evidence)
-        if score < SENTENCE_MIN:
-            flags.append(f"sentence_unsupported({score:.2f}): {s[:70]!r}")
-            stats["sentences_unsupported"] += 1
+        ok, why = supported(s, evidence, verdicts)
+        if not ok:
+            flags.append(f"sentence_unsupported({why}): {s[:70]!r}")
+            stats["sentences_unsupported" if why != "verifier" else "sentences_verifier_rejected"] += 1
             prev_dropped = True
             continue
         unsaid = unsaid_numbers(s, said)
@@ -329,7 +339,8 @@ def raw_text(raw: dict) -> str:
 
 
 # ============================================================================================== one element
-def validate(raw: dict, chunks: list[dict], flags: list, stats: Counter, known: list[str], live: bool) -> dict | None:
+def validate(raw: dict, chunks: list[dict], flags: list, stats: Counter, known: list[str], live: bool,
+             verdicts: dict[str, bool] | None = None) -> dict | None:
     """One proposed element -> the stored element, or None. `chunks` is the transcript the element may come from;
     `known` are sentences already in the notes (repeats are dropped). A para may carry "continue" (live only)."""
     texts = [c["text"] for c in chunks]
@@ -361,7 +372,8 @@ def validate(raw: dict, chunks: list[dict], flags: list, stats: Counter, known: 
             flags.append(f"logistics_paragraph: {str(raw.get('text'))[:50]!r}")
             stats["logistics_dropped"] += 1
             return None
-        sents = check_sentences(raw.get("text"), ev, flags, stats, LIVE_PARA_MAX if live else PARA_MAX_SENTENCES, known)
+        sents = check_sentences(raw.get("text"), ev, flags, stats, LIVE_PARA_MAX if live else PARA_MAX_SENTENCES, known,
+                                verdicts)
         if sents is None:
             return None
         heading = lead = lead_of(raw.get("lead"))
@@ -389,8 +401,8 @@ def validate(raw: dict, chunks: list[dict], flags: list, stats: Counter, known: 
             el["continue"] = bool(raw.get("continue"))
         return el
     if kind == "example":
-        sents = check_sentences(raw.get("text"), ev, flags, stats, 3, known) if raw.get("text") else []
-        steps = clean_items(raw.get("steps"), ev, flags)
+        sents = check_sentences(raw.get("text"), ev, flags, stats, 3, known, verdicts) if raw.get("text") else []
+        steps = clean_items(raw.get("steps"), ev, flags, verdicts)
         code = code_ok(raw.get("code"), ev, flags)
         if code:
             repeated = [x for x in steps if norm(x) and norm(x) in norm(code)]
@@ -405,7 +417,7 @@ def validate(raw: dict, chunks: list[dict], flags: list, stats: Counter, known: 
             return None
         return {**base, "title": _short(raw.get("title"), 80), "sentences": sents or [], "steps": steps, "code": code}
     if kind == "steps":
-        items = clean_items(raw.get("items"), ev, flags)
+        items = clean_items(raw.get("items"), ev, flags, verdicts)
         if len(items) < 2:
             flags.append("steps_too_short")
             return None

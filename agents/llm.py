@@ -110,6 +110,9 @@ class TokenBudget:
             self._window(model, now).append((now, tokens))
 
 
+DEFAULT_TEMPERATURE = 0.2
+
+
 class Client:
     def __init__(self, agent: str, log=None, share: float | None = None) -> None:
         self.agent = agent
@@ -146,11 +149,13 @@ class Client:
         return (len(system) + len(user)) // 4 + max_tokens
 
     def complete_json(self, system: str, user: str, max_tokens: int = 1500, timeout_s: float = TIMEOUT_S,
-                      wait_s: float = 0.0, first_only: bool = False, prefer: str | None = None) -> Result:
+                      wait_s: float = 0.0, first_only: bool = False, prefer: str | None = None,
+                      temperature: float | None = None) -> Result:
         """wait_s: if every model is blocked only by this process's own token budget, wait up to this long for it
         to free up before giving up (M6b live finding: three lectures ending together exhausted it in one tick).
         first_only: try only the first model of the chain (consolidation waits for the strong model, §11.5).
-        prefer: try this model first, then the rest of the chain in order (the live notes use their own model)."""
+        prefer: try this model first, then the rest of the chain in order (the live notes use their own model).
+        temperature: None keeps the default (0.2, for writing); the transcript verifier uses 0 for repeatable verdicts."""
         if not self.enabled:
             return Result(False, reason="disabled")
         if self.force_fail:
@@ -159,7 +164,8 @@ class Client:
             return Result(False, reason="no_provider_configured")
         chain = sorted(self.chain, key=lambda t: t.model != prefer) if prefer else self.chain
         chain = chain[:1] if first_only else chain
-        key = hashlib.sha256(json.dumps([system, user, max_tokens, [t.model for t in chain]]).encode()).hexdigest()
+        parts = [system, user, max_tokens, [t.model for t in chain]] + ([temperature] if temperature is not None else [])
+        key = hashlib.sha256(json.dumps(parts).encode()).hexdigest()
         cached = self._cache_get(key)
         if cached is not None:
             return cached
@@ -176,7 +182,7 @@ class Client:
             if not self.budget.allows(t.model, estimate):
                 attempts.append((t.model, "local_budget"))
                 continue
-            result = self._call(t, system, user, max_tokens, timeout_s)
+            result = self._call(t, system, user, max_tokens, timeout_s, temperature)
             if result.ok:
                 result.attempts = attempts
                 self.budget.record(t.model, result.tokens or estimate)
@@ -195,8 +201,10 @@ class Client:
         return Result(False, attempts=attempts, reason="all_failed")
 
     @staticmethod
-    def _call(t: Target, system: str, user: str, max_tokens: int, timeout_s: float) -> Result:
-        body = {"model": t.model, "temperature": 0.2, "max_tokens": max_tokens,
+    def _call(t: Target, system: str, user: str, max_tokens: int, timeout_s: float,
+              temperature: float | None = None) -> Result:
+        body = {"model": t.model, "temperature": DEFAULT_TEMPERATURE if temperature is None else temperature,
+                "max_tokens": max_tokens,
                 "response_format": {"type": "json_object"},
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         if "gpt-oss" in t.model:

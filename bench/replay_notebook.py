@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 from common import config  # noqa: E402,F401  (loads .env)
 
 os.environ.update(LLM_ENABLED="true", LLM_FORCE_FAIL="false", LLM_CACHE="on", LLM_NOTES_TPM_SHARE="1.0")
+os.environ.setdefault("NOTES_RAW_LOG", "off")      # replays keep their own record (paper/eval/run_replay.py)
 
 from agents import consolidation, llm  # noqa: E402
 from agents import note_agent as na  # noqa: E402

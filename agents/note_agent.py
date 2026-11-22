@@ -31,7 +31,7 @@ from kafka import ConsumerRebalanceListener, KafkaConsumer, TopicPartition
 from kafka.errors import CommitFailedError
 from kafka.structs import OffsetAndMetadata
 
-from agents import consolidation, llm
+from agents import consolidation, llm, raw_log, verifier
 from agents.notebook import (LIVE_MAX_TOKENS, LIVE_MODEL, LIVE_SYSTEM, Grouper, Held, LectureEnd, Memory, Window, build_update,
                              extractive_live, live_delta, live_user)
 from common import schemas
@@ -95,6 +95,14 @@ class NoteAgent:
         self.strong_free_at = 0.0      # the next pass waits for this (passes one minute apart across lectures)
         self.consumer: KafkaConsumer | None = None
         self.producer = None
+        # every model reply, before any check (data/raw_replies/<video_id>.jsonl); verifier calls go through the
+        # same client, so they are logged too, tagged by their system prompt
+        self.raw = raw_log.Recorder(client, {LIVE_SYSTEM: "live", verifier.SYSTEM: "verifier"},
+                                    default="consolidation", log=log) if raw_log.enabled() else None
+
+    def _raw_context(self, **context) -> None:
+        if self.raw:
+            self.raw.set(**context)
 
     def memory(self, video_id: str) -> Memory:
         return self.memories.setdefault(video_id, Memory(video_id))
@@ -220,11 +228,16 @@ class NoteAgent:
             return
         chunks = held.chunks()
         started = time.perf_counter()
+        self._raw_context(video_id=held.video_id, update=held.update_index)
         result = self.client.complete_json(LIVE_SYSTEM, live_user(memory, chunks), max_tokens=LIVE_MAX_TOKENS,
                                            wait_s=20, prefer=LIVE_MODEL)
         memory.last_live_at = time.time()
         if result.ok:
-            delta = live_delta(memory, result.data, chunks, held.update_index)
+            verdicts = verifier.check(self.client, result.data,             # None: the lexical threshold applies
+                                      verifier.context(memory.chunks(float("inf")), chunks))
+            delta = live_delta(memory, result.data, chunks, held.update_index, verdicts=verdicts)
+            if verdicts is None and verifier.enabled():
+                delta["quality_flags"].append("verifier_unavailable")
         else:
             delta = extractive_live(memory, chunks, held.update_index, [f"llm_unavailable:{result.reason}"])
         if reason != "complete":
@@ -252,6 +265,7 @@ class NoteAgent:
         started = time.perf_counter()
         system = consolidation.system_prompt(memory, plan)
         user = consolidation.user_prompt(memory, chunks, consolidation.drafts_for(memory, plan))
+        self._raw_context(video_id=memory.video_id, pass_start=plan.start, pass_end=plan.end, mode=plan.mode)
         result = self.client.complete_json(system, user, max_tokens=consolidation.MAX_TOKENS, timeout_s=60,
                                            wait_s=STRONG_WAIT_S, first_only=True)
         if result.ok or any(reason not in ("local_budget", "provider_blocked") for _, reason in result.attempts or []):
@@ -262,7 +276,11 @@ class NoteAgent:
             later.attempts = result.attempts + later.attempts
             result = later
         if result.ok:
-            fields = consolidation.from_reply(memory, result.data, plan, chunks)
+            verdicts = verifier.check(self.client, result.data, chunks,      # None: the lexical threshold applies
+                                      wait_s=verifier.PASS_WAIT_S)
+            fields = consolidation.from_reply(memory, result.data, plan, chunks, verdicts=verdicts)
+            if verdicts is None and verifier.enabled():
+                fields.setdefault("quality_flags", []).append("verifier_unavailable")
         elif (result.reason in consolidation.OFF_REASONS
               or (plan.ending and now - memory.ending_since >= consolidation.END_GRACE_S)
               or memory.media_end - plan.start >= consolidation.GIVE_UP_S):

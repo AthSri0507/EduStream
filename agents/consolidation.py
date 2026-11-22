@@ -173,7 +173,8 @@ def _merge(topics: list[dict], last: dict | None, flags: list) -> tuple[list[dic
     return kept, ext
 
 
-def from_reply(memory: Memory, reply: dict, plan: Plan, chunks: list[dict]) -> dict:
+def from_reply(memory: Memory, reply: dict, plan: Plan, chunks: list[dict],
+               verdicts: dict[str, bool] | None = None) -> dict:
     """Validate a consolidation reply. Always returns pass fields; when nothing survives, the drafts stand in."""
     flags: list[str] = []
     stats: Counter = Counter()
@@ -209,7 +210,7 @@ def from_reply(memory: Memory, reply: dict, plan: Plan, chunks: list[dict]) -> d
                 if isinstance(x, dict)][:MAX_ELEMENTS]:
         if not new_topics:
             break
-        el = sn.validate(raw, chunks, flags, stats, known, live=False)
+        el = sn.validate(raw, chunks, flags, stats, known, live=False, verdicts=verdicts)
         if el is None:
             continue
         if el["t"] >= cut:

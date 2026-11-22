@@ -260,7 +260,8 @@ def live_user(memory: Memory, chunks: list[dict]) -> str:
             f"{sn.transcript_block(chunks)}")
 
 
-def live_delta(memory: Memory, reply: dict, chunks: list[dict], update_index: int) -> dict:
+def live_delta(memory: Memory, reply: dict, chunks: list[dict], update_index: int,
+               verdicts: dict[str, bool] | None = None) -> dict:
     """Validate a live reply into notes.v3 elements (§11.2-11.4). Ids are code-assigned: u<update>e<seq>."""
     flags: list[str] = []
     stats: Counter = Counter()
@@ -281,7 +282,7 @@ def live_delta(memory: Memory, reply: dict, chunks: list[dict], update_index: in
     known = memory.sentences()
     elements: list[dict] = []
     for raw in proposed:
-        el = sn.validate(raw, chunks, flags, stats, known, live=True)
+        el = sn.validate(raw, chunks, flags, stats, known, live=True, verdicts=verdicts)
         if el is None:
             continue
         el_id = f"u{update_index}e{len(elements)}"

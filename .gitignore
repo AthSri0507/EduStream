@@ -3,6 +3,17 @@
 # Planning documents (kept local, not published)
 /docs/
 
+# Academic write-ups, kept out of the code repository: the research paper and its
+# evaluation scripts, the project report and its chapters, the lab manual and the
+# lab workbook. Root-level documents are all write-ups; code docs live in README.md.
+/paper/
+/*.docx
+/*.doc
+/*.pdf
+/*.pptx
+# Word/PowerPoint lock files
+~$*
+
 # Secrets and local configuration (.env.example IS committed)
 .env
 
