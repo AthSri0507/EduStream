@@ -25,7 +25,12 @@ TOKENS = {
 
 GLOBAL_CSS = """
 /* Notes card and assistant: raised cards on the page (keyed containers). */
-.st-key-notes_card,.st-key-assistant{background:var(--es-card);border-radius:8px}
+.st-key-notes_card,.st-key-assistant,.st-key-wfw_card{background:var(--es-card);border-radius:8px}
+/* Word for word stays in view beside long notes (a time chip in the notes scrolls it) and fits the screen. Sticky
+   goes on the plain element Streamlit wraps the keyed column in (found by :has, no internal class names): that
+   wrapper is only as tall as the panel, so sticky on the column itself has no room to move. */
+div:has(> .st-key-wfw_col){position:sticky;top:4.5rem;align-self:flex-start;z-index:1}
+.st-key-wfw_text{max-height:calc(100vh - 21rem)}
 /* Assistant text as readable as the notes. */
 .st-key-assistant p,.st-key-assistant li{font-size:18px;line-height:1.6}
 /* A send button that is always visible. */

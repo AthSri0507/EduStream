@@ -92,6 +92,52 @@ function setup(component) {
     window.addEventListener("blur", leave)
     window.addEventListener("focus", back)
   }
+  // Word for word (dashboard/word_for_word.py): a time chip in the notes scrolls that panel to the paragraph holding
+  // that moment and marks it; a new search scrolls to its first match. The mark is put back after each refresh.
+  if (!window.__eduWords) {
+    window.__eduWords = true
+    const scroller = el => {
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        const o = getComputedStyle(p).overflowY
+        if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight) return p
+      }
+      return null
+    }
+    const show = el => {
+      const box = scroller(el)
+      if (box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8
+    }
+    const mark = scroll => {
+      const t = window.__eduWordsT
+      const paras = [...document.querySelectorAll(".wfw .para")]
+      if (t == null || !paras.length) return
+      let hit = null
+      for (const p of paras) if (Number(p.dataset.start) <= t) hit = p
+      hit = hit || paras[0]
+      paras.forEach(p => p.classList.toggle("target", p === hit))
+      if (scroll) show(hit)
+    }
+    document.addEventListener("click", ev => {
+      try {
+        const chip = ev.target.closest && ev.target.closest(".ts[data-t]")
+        if (!chip || chip.closest(".wfw") || !document.querySelector(".wfw")) return
+        window.__eduWordsT = Number(chip.dataset.t)
+        mark(true)
+      } catch (e) { console.warn("edustream words:", e) }
+    })
+    setInterval(() => {
+      try {
+        mark(false)
+        const w = document.querySelector(".wfw")
+        const find = w ? w.dataset.find || "" : ""
+        if (find !== (window.__eduFind || "")) {
+          window.__eduFind = find
+          const first = w && w.querySelector("mark.hit")
+          if (first) show(first)
+        }
+      } catch (e) { console.warn("edustream words:", e) }
+    }, 500)
+  }
 }
 """
 

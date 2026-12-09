@@ -114,7 +114,10 @@ def test_layouts_and_an_answer_survives_a_layout_change(notes_db, monkeypatch):
     assert not at.exception, at.exception
     assert not at.chat_input
     time.sleep(1.5)                                        # the turn runs in a background thread meanwhile
-    at.segmented_control(key="layout").set_value("Assistant wide").run()
+    at.segmented_control(key="layout").set_value("Notes and word for word").run()    # replaced Assistant wide (9 Dec)
+    assert not at.exception, at.exception
+    assert not at.chat_input and 'class="wfw"' in html_of(at)
+    at.segmented_control(key="layout").set_value("Notes and assistant").run()
     for _ in range(20):
         if any(x.label.startswith("What the lecturer said") for x in at.expander):
             break

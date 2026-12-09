@@ -55,6 +55,7 @@ color:var(--text);font-family:var(--said);font-size:18px;line-height:1.65}
 .nb .el p{margin:0}
 .nb .ts{align-self:start;margin-top:3px;padding:1px 7px;border-radius:999px;background:var(--tint);color:var(--text);
 font:500 13px/1.5 var(--ui);font-variant-numeric:tabular-nums;cursor:help;white-space:nowrap}
+:root:has(.wfw) .nb .ts[data-t]{cursor:pointer}
 .nb .lead{font-weight:650}
 .nb .example{border-left:3px solid var(--muted);background:var(--panel);padding:10px 16px;border-radius:0 6px 6px 0}
 .nb .exh{font:600 15px/1.4 var(--ui);margin-bottom:4px}
@@ -216,7 +217,8 @@ def element_html(el: dict, fresh: int | None = None, gloss=None, seen=None) -> s
         body = (f'<div class="cap">{e(el["caption"])}</div>' if el.get("caption") else "") + f"<pre>{e(el['code'])}</pre>"
     else:
         body = f'<div class="remember"><span class="lead">Remember:</span> {e(el["text"])}</div>'
-    return (f'<div class="el"><div>{body}</div><span class="ts" title="Said: &ldquo;{e(el.get("said") or "")}&rdquo;">'
+    return (f'<div class="el"><div>{body}</div><span class="ts" data-t="{float(el["t"]):.0f}" '
+            f'title="Said: &ldquo;{e(el.get("said") or "")}&rdquo;">'
             f'{mmss(el["t"])}</span></div>')
 
 

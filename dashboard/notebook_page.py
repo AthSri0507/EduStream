@@ -1,7 +1,7 @@
 """The notes and the Lecture assistant, as used by the In class live view and by Revise (docs/UI_DESIGN.md §5).
 
-A toolbar sets the layout: notes only, notes and assistant (default; the assistant about 440 px wide) or assistant
-wide, plus the contents and glossary block and the Export menu. Changing the layout reruns the page; an answer in
+A toolbar sets the layout: notes only, notes and assistant (default; the assistant about 440 px wide) or notes and
+word for word (everything said, dashboard/word_for_word.py), plus the contents and glossary block and the Export menu. Changing the layout reruns the page; an answer in
 progress is not lost, because it runs in a background thread and the assistant fragment picks it up again. The notes
 refresh in their own 2 s fragment and the assistant in its own 1 s fragment (the fragment rule).
 """
@@ -15,14 +15,15 @@ import pandas as pd
 import streamlit as st
 
 from agents import additions
-from dashboard import assistant_panel, export, queries
+from dashboard import assistant_panel, export, queries, word_for_word
 from dashboard import notebook_html as nbh
 from dashboard.shared import SETTINGS, mmss, mode
 from storage.db import connect_readonly, db_path
 
 MAX_NOTES_SHOWN = 12
-LAYOUTS = ["Notes only", "Notes and assistant", "Assistant wide"]
+LAYOUTS = ["Notes only", "Notes and assistant", "Notes and word for word"]
 ASSISTANT_PX = 440
+WORDS_PX = 560                         # word for word: about 50 characters of 18 px Literata a line
 NOTES_ONLY_PX = 880                    # about 72 characters of 18 px Literata plus the time chips
 
 
@@ -215,12 +216,12 @@ def layout_notes(video_id: str, layout: str, toc: bool, board: bool = False) -> 
         with st.container(horizontal=True, horizontal_alignment="center"):
             with st.container(key="notes_card", border=True, width=NOTES_ONLY_PX):
                 notebook_view(video_id, toc, board)
-    elif layout == "Assistant wide":
-        notes, side = st.columns([2, 3], gap="medium")
-        with notes, st.container(key="notes_card", border=True):
-            notebook_view(video_id, toc, board)
-        with side:
-            assistant_panel.panel(video_id)
+    elif layout == "Notes and word for word":           # a time chip in the notes scrolls the panel there
+        with st.container(horizontal=True, gap="medium"):
+            with st.container(key="notes_card", border=True, width="stretch"):
+                notebook_view(video_id, toc, board)
+            with st.container(width=WORDS_PX, key="wfw_col"):
+                word_for_word.panel(video_id)
     else:
         with st.container(horizontal=True, gap="medium"):
             with st.container(key="notes_card", border=True, width="stretch"):
