@@ -1,0 +1,94 @@
+{
+  "video_id": "hypothesis_verifier_1122",
+  "title": "Hypothesis Testing (8 Feb), verifier run",
+  "lecture_min": 67.3,
+  "tokens_by_stage": {
+    "live (gpt-oss-20b)": 57740,
+    "consolidation (gpt-oss-120b)": 30804,
+    "verifier (gpt-oss-20b)": 42367,
+    "verifier (none)": 0
+  },
+  "calls_by_stage": {
+    "live (gpt-oss-20b)": 45,
+    "consolidation (gpt-oss-120b)": 12,
+    "verifier (gpt-oss-20b)": 43,
+    "verifier (none)": 1
+  },
+  "failed_calls": {
+    "verifier": 1
+  },
+  "tokens_by_model": {
+    "gpt-oss-20b": 100107,
+    "gpt-oss-120b": 30804
+  },
+  "share_of_daily_allowance_pct": {
+    "gpt-oss-20b": 50.1,
+    "gpt-oss-120b": 15.4
+  },
+  "small_model_tokens_per_lecture_min": 1486.0,
+  "verifier": {
+    "calls": 44,
+    "answered": 43,
+    "failure_reasons": {
+      "all_failed": 1
+    },
+    "tokens": 42367,
+    "median_latency_s": 0.715
+  },
+  "delays_s": {
+    "chunk_to_transcript": {
+      "median": 2.12,
+      "p95": 4.34
+    },
+    "block_to_draft": {
+      "median": 23.66,
+      "p95": 25.25
+    },
+    "stretch_to_topic": {
+      "median": 72.71,
+      "min": 69.44,
+      "max": 77.64
+    }
+  },
+  "notes": {
+    "updates": 45,
+    "passes": 12,
+    "topics": 8,
+    "elements": 32,
+    "worked_examples": 4,
+    "glossary_terms": 5
+  },
+  "checks": {
+    "drafts": {
+      "kept_para": 29,
+      "paragraphs_dropped": 13,
+      "proposed_para": 42,
+      "proposed_remember": 2,
+      "remember_demoted": 2,
+      "sentences_cascade": 5,
+      "sentences_filler": 14,
+      "sentences_kept": 41,
+      "sentences_number_unsaid": 5,
+      "sentences_proposed": 91,
+      "sentences_repeat": 6,
+      "sentences_verifier_rejected": 20
+    },
+    "topics": {
+      "drafts_carried": 7,
+      "elements_not_grounded": 1,
+      "paragraphs_dropped": 4,
+      "proposed_example": 5,
+      "proposed_para": 23,
+      "sentences_filler": 2,
+      "sentences_kept": 30,
+      "sentences_number_unsaid": 3,
+      "sentences_proposed": 38,
+      "sentences_verifier_rejected": 3
+    },
+    "generators": {
+      "consolidated:fallback": 4,
+      "consolidated:llm": 8,
+      "update:llm": 45
+    }
+  }
+}

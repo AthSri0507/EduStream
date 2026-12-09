@@ -1,0 +1,363 @@
+{
+ "kills": [
+  {
+   "n": 1,
+   "planned_stage": "draft_inference",
+   "trigger": {
+    "kind": "window",
+    "video": "algorithms_ku_l1",
+    "partition": 1,
+    "offset": 2,
+    "window_start": 1796294550000,
+    "chunk_ids": [
+     6,
+     7,
+     8
+    ],
+    "completes_block": true
+   },
+   "t_kill_after_source_start_s": 138.4,
+   "in_flight_at_kill (from evidence)": [
+    {
+     "unit": "algorithms_ku_l1:u0",
+     "stage": "verification (draft reply logged, no verdicts)",
+     "window_arrived_s_before": 0.63
+    }
+   ],
+   "ambiguous": false,
+   "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+   "restart_after_s": 4.48,
+   "memory_rebuilt": {
+    "after_s": 9.04,
+    "records": 0,
+    "notebook_records_at_rebuild_time": 0,
+    "notebook_records_before_kill": 0
+   },
+   "committed_after_kill": {},
+   "model_calls_repeated_after_restart": [
+    {
+     "unit": "algorithms_ku_l1:u0:live",
+     "pass_end": null
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "planned_stage": "draft_verification",
+   "trigger": {
+    "kind": "raw",
+    "video": "algorithms_ku_l1",
+    "stage": "live",
+    "update": 1,
+    "pass_end": null,
+    "ok": true,
+    "ts": 1796294695.19,
+    "wall_s": 0.535
+   },
+   "t_kill_after_source_start_s": 229.8,
+   "in_flight_at_kill (from evidence)": [
+    {
+     "unit": "algorithms_ku_l1:u1",
+     "stage": "verification (draft reply logged, no verdicts)",
+     "window_arrived_s_before": 0.81
+    }
+   ],
+   "ambiguous": false,
+   "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+   "restart_after_s": 3.89,
+   "memory_rebuilt": {
+    "after_s": 9.16,
+    "records": 3,
+    "notebook_records_at_rebuild_time": 3,
+    "notebook_records_before_kill": 3
+   },
+   "committed_after_kill": {
+    "window_summaries:0": 3,
+    "window_summaries:2": 3,
+    "window_summaries:1": 3
+   },
+   "model_calls_repeated_after_restart": [
+    {
+     "unit": "algorithms_ku_l1:u1:live",
+     "pass_end": null
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "planned_stage": "publication",
+   "trigger": {
+    "kind": "raw",
+    "video": "python_l1",
+    "stage": "verifier",
+    "update": 2,
+    "pass_end": null,
+    "ok": true,
+    "ts": 1796294785.615,
+    "wall_s": 0.755
+   },
+   "t_kill_after_source_start_s": 320.1,
+   "in_flight_at_kill (from evidence)": [
+    {
+     "stage": "idle (no open draft unit, no unpublished pass reply)"
+    }
+   ],
+   "ambiguous": false,
+   "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+   "restart_after_s": 4.01,
+   "memory_rebuilt": {
+    "after_s": 10.27,
+    "records": 7,
+    "notebook_records_at_rebuild_time": 7,
+    "notebook_records_before_kill": 7
+   },
+   "committed_after_kill": {
+    "window_summaries:0": 9,
+    "window_summaries:2": 6,
+    "window_summaries:1": 6
+   },
+   "model_calls_repeated_after_restart": []
+  },
+  {
+   "n": 4,
+   "planned_stage": "idle",
+   "trigger": {
+    "kind": "log",
+    "event": "update",
+    "ts": 1796294878742,
+    "video_id": "python_l1",
+    "update": 3,
+    "pass_index": null,
+    "final": null,
+    "generator": "llm",
+    "records": null,
+    "partitions": null,
+    "llm_enabled": null,
+    "reason": "complete"
+   },
+   "t_kill_after_source_start_s": 438.2,
+   "in_flight_at_kill (from evidence)": [
+    {
+     "stage": "idle (no open draft unit, no unpublished pass reply)"
+    }
+   ],
+   "ambiguous": false,
+   "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+   "restart_after_s": 4.3,
+   "memory_rebuilt": {
+    "after_s": 7.67,
+    "records": 12,
+    "notebook_records_at_rebuild_time": 12,
+    "notebook_records_before_kill": 12
+   },
+   "committed_after_kill": {
+    "window_summaries:0": 12,
+    "window_summaries:2": 12,
+    "window_summaries:1": 12
+   },
+   "model_calls_repeated_after_restart": []
+  },
+  {
+   "n": 5,
+   "planned_stage": "draft_inference",
+   "trigger": {
+    "kind": "window",
+    "video": "python_l1",
+    "partition": 0,
+    "offset": 14,
+    "window_start": 1796294910000,
+    "chunk_ids": [
+     42,
+     43,
+     44
+    ],
+    "completes_block": true
+   },
+   "t_kill_after_source_start_s": 499.5,
+   "in_flight_at_kill (from evidence)": [
+    {
+     "unit": "python_l1:u4",
+     "stage": "inference (block complete, no draft reply logged)",
+     "window_arrived_s_before": 0.51
+    }
+   ],
+   "ambiguous": false,
+   "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+   "restart_after_s": 4.1,
+   "memory_rebuilt": {
+    "after_s": 7.76,
+    "records": 13,
+    "notebook_records_at_rebuild_time": 13,
+    "notebook_records_before_kill": 13
+   },
+   "committed_after_kill": {
+    "window_summaries:0": 12,
+    "window_summaries:2": 12,
+    "window_summaries:1": 12
+   },
+   "model_calls_repeated_after_restart": []
+  }
+ ],
+ "process_starts": 5,
+ "model_calls": {
+  "total": 47,
+  "by_stage": {
+   "live": 20,
+   "verifier": 22,
+   "consolidation": 5
+  },
+  "units_called_more_than_once": {
+   "algorithms_ku_l1:live:u0:peNone": 2,
+   "algorithms_ku_l1:live:u1:peNone": 2
+  },
+  "failed_calls": 4
+ },
+ "generators": {
+  "updates": {
+   "llm": 17,
+   "extractive": 1
+  },
+  "passes": {
+   "llm": 5
+  }
+ },
+ "records": {
+  "duplicates": {
+   "notebook_update_records_more_than_once": {},
+   "notebook_pass_records_more_than_once": {},
+   "transcription_records_more_than_once": {},
+   "window_records_more_than_once": {},
+   "counts": {
+    "notebook": 23,
+    "transcriptions": 147,
+    "windows": 48
+   }
+  },
+  "ordering": {
+   "python_l1": {
+    "updates_in_offset_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "updates_increasing": true,
+    "passes_in_offset_order": [
+     0
+    ],
+    "passes_increasing": true,
+    "draft_after_the_pass_covering_it": []
+   },
+   "algorithms_ku_l1": {
+    "updates_in_offset_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "updates_increasing": true,
+    "passes_in_offset_order": [
+     0,
+     1
+    ],
+    "passes_increasing": true,
+    "draft_after_the_pass_covering_it": []
+   },
+   "algorithms_demaine_l2": {
+    "updates_in_offset_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "updates_increasing": true,
+    "passes_in_offset_order": [
+     0,
+     1
+    ],
+    "passes_increasing": true,
+    "draft_after_the_pass_covering_it": []
+   }
+  },
+  "offsets_at_end": {
+   "db-sink": {
+    "partitions_compared": 9,
+    "committed_not_at_end": {}
+   },
+   "edustream-streams": {
+    "partitions_compared": 3,
+    "committed_not_at_end": {}
+   },
+   "indexer": {
+    "partitions_compared": 3,
+    "committed_not_at_end": {}
+   },
+   "note-agent": {
+    "partitions_compared": 3,
+    "committed_not_at_end": {}
+   },
+   "transcription-workers": {
+    "partitions_compared": 0,
+    "committed_not_at_end": {}
+   }
+  },
+  "verify_run": {
+   "passed": 39,
+   "checks": 39,
+   "not_passed": []
+  }
+ },
+ "components": {
+  "note-agent": {
+   "events": {
+    "started": 6,
+    "memory_rebuilt": 6,
+    "llm_call": 43,
+    "update": 18,
+    "llm_all_failed": 4,
+    "consolidated": 5
+   },
+   "levels": {
+    "info": 78,
+    "warn": 4
+   },
+   "process_starts": [
+    1796294444.535,
+    1796294608.589,
+    1796294699.379,
+    1796294789.779,
+    1796294908.207,
+    1796294969.231
+   ],
+   "warnings_errors": [
+    {
+     "t": 1796294887.102,
+     "event": "llm_all_failed",
+     "level": "warn"
+    },
+    {
+     "t": 1796294984.659,
+     "event": "llm_all_failed",
+     "level": "warn"
+    },
+    {
+     "t": 1796295001.05,
+     "event": "llm_all_failed",
+     "level": "warn"
+    },
+    {
+     "t": 1796295021.27,
+     "event": "llm_all_failed",
+     "level": "warn"
+    }
+   ],
+   "warnings_errors_total": 4
+  }
+ }
+}

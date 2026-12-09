@@ -1,0 +1,3543 @@
+{
+  "e1_corrected": true,
+  "settings": {
+    "replicates": 10000,
+    "seed": 20261203,
+    "outcome": "UNSUPPORTED (PARTIAL not counted)",
+    "primary_cluster": "6-minute judge segment, resampled within lecture",
+    "primary_test": "two-sided permutation of removal flags within model calls",
+    "holm_family": "selective removal: replay drafts/topics x J1, J2; live drafts/topics x J1"
+  },
+  "comparisons": {
+    "replay drafts J1": {
+      "per_lecture": {
+        "L1": {
+          "proposed": {
+            "n": 86,
+            "unsupported": 14,
+            "partial": 23,
+            "supported": 49
+          },
+          "removed": {
+            "n": 46,
+            "unsupported": 9,
+            "partial": 14,
+            "supported": 23
+          },
+          "retained": {
+            "n": 40,
+            "unsupported": 5,
+            "partial": 9,
+            "supported": 26
+          },
+          "added": {
+            "n": 3,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 3
+          },
+          "stored": {
+            "n": 43,
+            "unsupported": 5,
+            "partial": 9,
+            "supported": 29
+          },
+          "rate_proposed": 16.3,
+          "rate_removed": 19.6,
+          "rate_retained": 12.5,
+          "rate_stored": 11.6,
+          "rd_removed_minus_retained_pp": 7.1
+        },
+        "L2": {
+          "proposed": {
+            "n": 114,
+            "unsupported": 4,
+            "partial": 24,
+            "supported": 86
+          },
+          "removed": {
+            "n": 25,
+            "unsupported": 3,
+            "partial": 4,
+            "supported": 18
+          },
+          "retained": {
+            "n": 89,
+            "unsupported": 1,
+            "partial": 20,
+            "supported": 68
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 89,
+            "unsupported": 1,
+            "partial": 20,
+            "supported": 68
+          },
+          "rate_proposed": 3.5,
+          "rate_removed": 12.0,
+          "rate_retained": 1.1,
+          "rate_stored": 1.1,
+          "rd_removed_minus_retained_pp": 10.9
+        },
+        "L3": {
+          "proposed": {
+            "n": 111,
+            "unsupported": 4,
+            "partial": 10,
+            "supported": 97
+          },
+          "removed": {
+            "n": 30,
+            "unsupported": 3,
+            "partial": 4,
+            "supported": 23
+          },
+          "retained": {
+            "n": 81,
+            "unsupported": 1,
+            "partial": 6,
+            "supported": 74
+          },
+          "added": {
+            "n": 1,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 0
+          },
+          "stored": {
+            "n": 82,
+            "unsupported": 1,
+            "partial": 7,
+            "supported": 74
+          },
+          "rate_proposed": 3.6,
+          "rate_removed": 10.0,
+          "rate_retained": 1.2,
+          "rate_stored": 1.2,
+          "rd_removed_minus_retained_pp": 8.8
+        },
+        "L4": {
+          "proposed": {
+            "n": 105,
+            "unsupported": 6,
+            "partial": 18,
+            "supported": 81
+          },
+          "removed": {
+            "n": 28,
+            "unsupported": 2,
+            "partial": 10,
+            "supported": 16
+          },
+          "retained": {
+            "n": 77,
+            "unsupported": 4,
+            "partial": 8,
+            "supported": 65
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 77,
+            "unsupported": 4,
+            "partial": 8,
+            "supported": 65
+          },
+          "rate_proposed": 5.7,
+          "rate_removed": 7.1,
+          "rate_retained": 5.2,
+          "rate_stored": 5.2,
+          "rd_removed_minus_retained_pp": 1.9
+        },
+        "L5": {
+          "proposed": {
+            "n": 132,
+            "unsupported": 9,
+            "partial": 21,
+            "supported": 102
+          },
+          "removed": {
+            "n": 43,
+            "unsupported": 6,
+            "partial": 12,
+            "supported": 25
+          },
+          "retained": {
+            "n": 89,
+            "unsupported": 3,
+            "partial": 9,
+            "supported": 77
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 89,
+            "unsupported": 3,
+            "partial": 9,
+            "supported": 77
+          },
+          "rate_proposed": 6.8,
+          "rate_removed": 14.0,
+          "rate_retained": 3.4,
+          "rate_stored": 3.4,
+          "rd_removed_minus_retained_pp": 10.6
+        }
+      },
+      "pooled": {
+        "proposed": {
+          "n": 548,
+          "unsupported": 37,
+          "partial": 96,
+          "supported": 415
+        },
+        "removed": {
+          "n": 172,
+          "unsupported": 23,
+          "partial": 44,
+          "supported": 105
+        },
+        "retained": {
+          "n": 376,
+          "unsupported": 14,
+          "partial": 52,
+          "supported": 310
+        },
+        "added": {
+          "n": 4,
+          "unsupported": 0,
+          "partial": 1,
+          "supported": 3
+        },
+        "stored": {
+          "n": 380,
+          "unsupported": 14,
+          "partial": 53,
+          "supported": 313
+        },
+        "rate_proposed": [
+          6.8,
+          [
+            4.9,
+            9.2
+          ]
+        ],
+        "rate_removed": [
+          13.4,
+          [
+            9.1,
+            19.3
+          ]
+        ],
+        "rate_retained": [
+          3.7,
+          [
+            2.2,
+            6.2
+          ]
+        ],
+        "rate_added": [
+          0.0,
+          [
+            0.0,
+            49.0
+          ]
+        ],
+        "rate_stored": [
+          3.7,
+          [
+            2.2,
+            6.1
+          ]
+        ],
+        "share_removed_pct": 31.4
+      },
+      "effects": {
+        "rd_pooled_pp": 9.65,
+        "rd_mh_pp": 8.03,
+        "mh_or": 3.04,
+        "change_proposed_minus_stored_pp": 3.07
+      },
+      "tests": {
+        "perm_within_call_two_sided (primary)": {
+          "p": 0.0064,
+          "informative_blocks": 23,
+          "observed_minus_expected": 6.72
+        },
+        "perm_within_segment_two_sided": {
+          "p": 0.0017,
+          "informative_blocks": 24,
+          "observed_minus_expected": 8.76
+        },
+        "perm_within_lecture_two_sided": {
+          "p": 0.0015,
+          "informative_blocks": 5,
+          "observed_minus_expected": 9.02
+        },
+        "cmh_cc_p": 0.00168
+      },
+      "assumptions": {
+        "cmh_min_expected_cell_per_lecture": [
+          6.51,
+          0.88,
+          1.08,
+          1.6,
+          2.93
+        ],
+        "cmh_lectures_min_expected_below_5": 4,
+        "breslow_day_homogeneity": {
+          "statistic": 4.504,
+          "df": 4,
+          "p": 0.3421
+        },
+        "unsupported_by_segment": {
+          "icc": 0.024,
+          "mean_cluster": 12.5,
+          "design_effect": 1.27
+        },
+        "unsupported_by_call": {
+          "icc": 0.037,
+          "mean_cluster": 3.5,
+          "design_effect": 1.09
+        },
+        "removal_by_call": {
+          "icc": 0.273,
+          "mean_cluster": 3.5,
+          "design_effect": 1.68
+        },
+        "leave_one_lecture_out_rd_pp": {
+          "L1": 8.43,
+          "L2": 9.08,
+          "L3": 9.68,
+          "L4": 11.24,
+          "L5": 9.35
+        }
+      },
+      "lectures": {
+        "removed_higher": 5,
+        "removed_lower": 0,
+        "sign_test_p": 0.0625,
+        "note": "5 lectures: the smallest attainable two-sided sign-test p is 0.0625"
+      },
+      "bootstrap": {
+        "segment_6min": {
+          "clusters_per_lecture": [
+            11,
+            8,
+            8,
+            8,
+            9
+          ],
+          "clusters_with_removed": 43,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              4.94,
+              14.58
+            ],
+            "se": 2.47,
+            "normal": [
+              4.83,
+              14.5
+            ],
+            "skewness": 0.05,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              1.59,
+              4.66
+            ],
+            "se": 0.78,
+            "normal": [
+              1.53,
+              4.6
+            ],
+            "skewness": 0.1,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "mh_or_ci": [
+            1.49,
+            7.47
+          ],
+          "mh_or_replicates_undefined": 0
+        },
+        "call": {
+          "clusters_per_lecture": [
+            35,
+            29,
+            30,
+            31,
+            34
+          ],
+          "clusters_with_removed": 92,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              4.72,
+              14.84
+            ],
+            "se": 2.57,
+            "normal": [
+              4.59,
+              14.68
+            ],
+            "skewness": 0.13,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              1.52,
+              4.69
+            ],
+            "se": 0.81,
+            "normal": [
+              1.46,
+              4.63
+            ],
+            "skewness": 0.13,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "mh_or_ci": [
+            1.56,
+            6.5
+          ],
+          "mh_or_replicates_undefined": 0
+        },
+        "block_12min": {
+          "clusters_per_lecture": [
+            6,
+            4,
+            4,
+            4,
+            5
+          ],
+          "clusters_with_removed": 23,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              3.99,
+              15.35
+            ],
+            "se": 2.89,
+            "normal": [
+              4.0,
+              15.32
+            ],
+            "skewness": 0.03,
+            "share_le_0": 0.0003,
+            "p_two_sided": 0.0006
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              1.3,
+              4.85
+            ],
+            "se": 0.91,
+            "normal": [
+              1.28,
+              4.84
+            ],
+            "skewness": 0.06,
+            "share_le_0": 0.0002,
+            "p_two_sided": 0.0004
+          },
+          "mh_or_ci": [
+            1.29,
+            7.86
+          ],
+          "mh_or_replicates_undefined": 0
+        }
+      }
+    },
+    "replay topics J1": {
+      "per_lecture": {
+        "L1": {
+          "proposed": {
+            "n": 73,
+            "unsupported": 15,
+            "partial": 13,
+            "supported": 45
+          },
+          "removed": {
+            "n": 26,
+            "unsupported": 11,
+            "partial": 4,
+            "supported": 11
+          },
+          "retained": {
+            "n": 47,
+            "unsupported": 4,
+            "partial": 9,
+            "supported": 34
+          },
+          "added": {
+            "n": 3,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 3
+          },
+          "stored": {
+            "n": 50,
+            "unsupported": 4,
+            "partial": 9,
+            "supported": 37
+          },
+          "rate_proposed": 20.5,
+          "rate_removed": 42.3,
+          "rate_retained": 8.5,
+          "rate_stored": 8.0,
+          "rd_removed_minus_retained_pp": 33.8
+        },
+        "L2": {
+          "proposed": {
+            "n": 61,
+            "unsupported": 8,
+            "partial": 17,
+            "supported": 36
+          },
+          "removed": {
+            "n": 9,
+            "unsupported": 2,
+            "partial": 4,
+            "supported": 3
+          },
+          "retained": {
+            "n": 52,
+            "unsupported": 6,
+            "partial": 13,
+            "supported": 33
+          },
+          "added": {
+            "n": 26,
+            "unsupported": 0,
+            "partial": 6,
+            "supported": 20
+          },
+          "stored": {
+            "n": 78,
+            "unsupported": 6,
+            "partial": 19,
+            "supported": 53
+          },
+          "rate_proposed": 13.1,
+          "rate_removed": 22.2,
+          "rate_retained": 11.5,
+          "rate_stored": 7.7,
+          "rd_removed_minus_retained_pp": 10.7
+        },
+        "L3": {
+          "proposed": {
+            "n": 94,
+            "unsupported": 4,
+            "partial": 21,
+            "supported": 69
+          },
+          "removed": {
+            "n": 20,
+            "unsupported": 3,
+            "partial": 6,
+            "supported": 11
+          },
+          "retained": {
+            "n": 74,
+            "unsupported": 1,
+            "partial": 15,
+            "supported": 58
+          },
+          "added": {
+            "n": 8,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 7
+          },
+          "stored": {
+            "n": 82,
+            "unsupported": 1,
+            "partial": 16,
+            "supported": 65
+          },
+          "rate_proposed": 4.3,
+          "rate_removed": 15.0,
+          "rate_retained": 1.4,
+          "rate_stored": 1.2,
+          "rd_removed_minus_retained_pp": 13.6
+        },
+        "L4": {
+          "proposed": {
+            "n": 58,
+            "unsupported": 0,
+            "partial": 15,
+            "supported": 43
+          },
+          "removed": {
+            "n": 5,
+            "unsupported": 0,
+            "partial": 4,
+            "supported": 1
+          },
+          "retained": {
+            "n": 53,
+            "unsupported": 0,
+            "partial": 11,
+            "supported": 42
+          },
+          "added": {
+            "n": 8,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 7
+          },
+          "stored": {
+            "n": 61,
+            "unsupported": 0,
+            "partial": 12,
+            "supported": 49
+          },
+          "rate_proposed": 0.0,
+          "rate_removed": 0.0,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 0.0
+        },
+        "L5": {
+          "proposed": {
+            "n": 73,
+            "unsupported": 2,
+            "partial": 10,
+            "supported": 61
+          },
+          "removed": {
+            "n": 6,
+            "unsupported": 0,
+            "partial": 2,
+            "supported": 4
+          },
+          "retained": {
+            "n": 67,
+            "unsupported": 2,
+            "partial": 8,
+            "supported": 57
+          },
+          "added": {
+            "n": 17,
+            "unsupported": 1,
+            "partial": 2,
+            "supported": 14
+          },
+          "stored": {
+            "n": 84,
+            "unsupported": 3,
+            "partial": 10,
+            "supported": 71
+          },
+          "rate_proposed": 2.7,
+          "rate_removed": 0.0,
+          "rate_retained": 3.0,
+          "rate_stored": 3.6,
+          "rd_removed_minus_retained_pp": -3.0
+        }
+      },
+      "pooled": {
+        "proposed": {
+          "n": 359,
+          "unsupported": 29,
+          "partial": 76,
+          "supported": 254
+        },
+        "removed": {
+          "n": 66,
+          "unsupported": 16,
+          "partial": 20,
+          "supported": 30
+        },
+        "retained": {
+          "n": 293,
+          "unsupported": 13,
+          "partial": 56,
+          "supported": 224
+        },
+        "added": {
+          "n": 62,
+          "unsupported": 1,
+          "partial": 10,
+          "supported": 51
+        },
+        "stored": {
+          "n": 355,
+          "unsupported": 14,
+          "partial": 66,
+          "supported": 275
+        },
+        "rate_proposed": [
+          8.1,
+          [
+            5.7,
+            11.4
+          ]
+        ],
+        "rate_removed": [
+          24.2,
+          [
+            15.5,
+            35.8
+          ]
+        ],
+        "rate_retained": [
+          4.4,
+          [
+            2.6,
+            7.4
+          ]
+        ],
+        "rate_added": [
+          1.6,
+          [
+            0.3,
+            8.6
+          ]
+        ],
+        "rate_stored": [
+          3.9,
+          [
+            2.4,
+            6.5
+          ]
+        ],
+        "share_removed_pct": 18.4
+      },
+      "effects": {
+        "rd_pooled_pp": 19.81,
+        "rd_mh_pp": 16.85,
+        "mh_or": 5.56,
+        "change_proposed_minus_stored_pp": 4.13
+      },
+      "tests": {
+        "perm_within_call_two_sided (primary)": {
+          "p": 0.0026,
+          "informative_blocks": 10,
+          "observed_minus_expected": 5.44
+        },
+        "perm_within_segment_two_sided": {
+          "p": 0.002,
+          "informative_blocks": 10,
+          "observed_minus_expected": 5.41
+        },
+        "perm_within_lecture_two_sided": {
+          "p": 0.0001,
+          "informative_blocks": 4,
+          "observed_minus_expected": 8.46
+        },
+        "cmh_cc_p": 0.00016
+      },
+      "assumptions": {
+        "cmh_min_expected_cell_per_lecture": [
+          5.34,
+          1.18,
+          0.85,
+          0.0,
+          0.16
+        ],
+        "cmh_lectures_min_expected_below_5": 4,
+        "breslow_day_homogeneity": {
+          "statistic": 2.889,
+          "df": 3,
+          "p": 0.4091
+        },
+        "unsupported_by_segment": {
+          "icc": 0.273,
+          "mean_cluster": 8.2,
+          "design_effect": 2.96
+        },
+        "unsupported_by_call": {
+          "icc": 0.274,
+          "mean_cluster": 8.2,
+          "design_effect": 2.96
+        },
+        "removal_by_call": {
+          "icc": 0.122,
+          "mean_cluster": 8.2,
+          "design_effect": 1.87
+        },
+        "leave_one_lecture_out_rd_pp": {
+          "L1": 8.84,
+          "L2": 21.66,
+          "L3": 22.78,
+          "L4": 20.81,
+          "L5": 21.8
+        }
+      },
+      "lectures": {
+        "removed_higher": 3,
+        "removed_lower": 1,
+        "sign_test_p": 0.625,
+        "note": "5 lectures: the smallest attainable two-sided sign-test p is 0.0625"
+      },
+      "bootstrap": {
+        "segment_6min": {
+          "clusters_per_lecture": [
+            11,
+            8,
+            8,
+            8,
+            9
+          ],
+          "clusters_with_removed": 29,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              1.59,
+              40.84
+            ],
+            "se": 10.32,
+            "normal": [
+              -0.78,
+              39.69
+            ],
+            "skewness": 0.3,
+            "share_le_0": 0.0134,
+            "p_two_sided": 0.0268
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              0.73,
+              9.05
+            ],
+            "se": 2.19,
+            "normal": [
+              -0.13,
+              8.44
+            ],
+            "skewness": 0.65,
+            "share_le_0": 0.0021,
+            "p_two_sided": 0.0042
+          },
+          "mh_or_ci": [
+            1.18,
+            23.69
+          ],
+          "mh_or_replicates_undefined": 3
+        },
+        "call": {
+          "clusters_per_lecture": [
+            14,
+            12,
+            11,
+            10,
+            12
+          ],
+          "clusters_with_removed": 30,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              1.18,
+              40.72
+            ],
+            "se": 10.51,
+            "normal": [
+              -1.41,
+              39.78
+            ],
+            "skewness": 0.3,
+            "share_le_0": 0.0155,
+            "p_two_sided": 0.031
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              0.65,
+              9.26
+            ],
+            "se": 2.25,
+            "normal": [
+              -0.29,
+              8.54
+            ],
+            "skewness": 0.69,
+            "share_le_0": 0.0032,
+            "p_two_sided": 0.0064
+          },
+          "mh_or_ci": [
+            1.09,
+            24.34
+          ],
+          "mh_or_replicates_undefined": 13
+        },
+        "block_12min": {
+          "clusters_per_lecture": [
+            6,
+            4,
+            4,
+            4,
+            5
+          ],
+          "clusters_with_removed": 22,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              2.03,
+              39.48
+            ],
+            "se": 9.84,
+            "normal": [
+              0.17,
+              38.76
+            ],
+            "skewness": 0.21,
+            "share_le_0": 0.0099,
+            "p_two_sided": 0.0198
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              0.99,
+              8.57
+            ],
+            "se": 2.0,
+            "normal": [
+              0.22,
+              8.07
+            ],
+            "skewness": 0.56,
+            "share_le_0": 0.0004,
+            "p_two_sided": 0.0008
+          },
+          "mh_or_ci": [
+            1.17,
+            22.27
+          ],
+          "mh_or_replicates_undefined": 4
+        }
+      }
+    },
+    "replay drafts J2": {
+      "per_lecture": {
+        "L1": {
+          "proposed": {
+            "n": 86,
+            "unsupported": 10,
+            "partial": 8,
+            "supported": 68
+          },
+          "removed": {
+            "n": 46,
+            "unsupported": 5,
+            "partial": 6,
+            "supported": 35
+          },
+          "retained": {
+            "n": 40,
+            "unsupported": 5,
+            "partial": 2,
+            "supported": 33
+          },
+          "added": {
+            "n": 3,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 3
+          },
+          "stored": {
+            "n": 43,
+            "unsupported": 5,
+            "partial": 2,
+            "supported": 36
+          },
+          "rate_proposed": 11.6,
+          "rate_removed": 10.9,
+          "rate_retained": 12.5,
+          "rate_stored": 11.6,
+          "rd_removed_minus_retained_pp": -1.6
+        },
+        "L2": {
+          "proposed": {
+            "n": 114,
+            "unsupported": 2,
+            "partial": 7,
+            "supported": 105
+          },
+          "removed": {
+            "n": 25,
+            "unsupported": 2,
+            "partial": 1,
+            "supported": 22
+          },
+          "retained": {
+            "n": 89,
+            "unsupported": 0,
+            "partial": 6,
+            "supported": 83
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 89,
+            "unsupported": 0,
+            "partial": 6,
+            "supported": 83
+          },
+          "rate_proposed": 1.8,
+          "rate_removed": 8.0,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 8.0
+        },
+        "L3": {
+          "proposed": {
+            "n": 111,
+            "unsupported": 0,
+            "partial": 7,
+            "supported": 104
+          },
+          "removed": {
+            "n": 30,
+            "unsupported": 0,
+            "partial": 4,
+            "supported": 26
+          },
+          "retained": {
+            "n": 81,
+            "unsupported": 0,
+            "partial": 3,
+            "supported": 78
+          },
+          "added": {
+            "n": 1,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 0
+          },
+          "stored": {
+            "n": 82,
+            "unsupported": 0,
+            "partial": 4,
+            "supported": 78
+          },
+          "rate_proposed": 0.0,
+          "rate_removed": 0.0,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 0.0
+        },
+        "L4": {
+          "proposed": {
+            "n": 105,
+            "unsupported": 3,
+            "partial": 7,
+            "supported": 95
+          },
+          "removed": {
+            "n": 28,
+            "unsupported": 0,
+            "partial": 5,
+            "supported": 23
+          },
+          "retained": {
+            "n": 77,
+            "unsupported": 3,
+            "partial": 2,
+            "supported": 72
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 77,
+            "unsupported": 3,
+            "partial": 2,
+            "supported": 72
+          },
+          "rate_proposed": 2.9,
+          "rate_removed": 0.0,
+          "rate_retained": 3.9,
+          "rate_stored": 3.9,
+          "rd_removed_minus_retained_pp": -3.9
+        },
+        "L5": {
+          "proposed": {
+            "n": 132,
+            "unsupported": 4,
+            "partial": 18,
+            "supported": 110
+          },
+          "removed": {
+            "n": 43,
+            "unsupported": 1,
+            "partial": 11,
+            "supported": 31
+          },
+          "retained": {
+            "n": 89,
+            "unsupported": 3,
+            "partial": 7,
+            "supported": 79
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 89,
+            "unsupported": 3,
+            "partial": 7,
+            "supported": 79
+          },
+          "rate_proposed": 3.0,
+          "rate_removed": 2.3,
+          "rate_retained": 3.4,
+          "rate_stored": 3.4,
+          "rd_removed_minus_retained_pp": -1.1
+        }
+      },
+      "pooled": {
+        "proposed": {
+          "n": 548,
+          "unsupported": 19,
+          "partial": 47,
+          "supported": 482
+        },
+        "removed": {
+          "n": 172,
+          "unsupported": 8,
+          "partial": 27,
+          "supported": 137
+        },
+        "retained": {
+          "n": 376,
+          "unsupported": 11,
+          "partial": 20,
+          "supported": 345
+        },
+        "added": {
+          "n": 4,
+          "unsupported": 0,
+          "partial": 1,
+          "supported": 3
+        },
+        "stored": {
+          "n": 380,
+          "unsupported": 11,
+          "partial": 21,
+          "supported": 348
+        },
+        "rate_proposed": [
+          3.5,
+          [
+            2.2,
+            5.4
+          ]
+        ],
+        "rate_removed": [
+          4.7,
+          [
+            2.4,
+            8.9
+          ]
+        ],
+        "rate_retained": [
+          2.9,
+          [
+            1.6,
+            5.2
+          ]
+        ],
+        "rate_added": [
+          0.0,
+          [
+            0.0,
+            49.0
+          ]
+        ],
+        "rate_stored": [
+          2.9,
+          [
+            1.6,
+            5.1
+          ]
+        ],
+        "share_removed_pct": 31.4
+      },
+      "effects": {
+        "rd_pooled_pp": 1.73,
+        "rd_mh_pp": 0.1,
+        "mh_or": 1.03,
+        "change_proposed_minus_stored_pp": 0.57
+      },
+      "tests": {
+        "perm_within_call_two_sided (primary)": {
+          "p": 0.74863,
+          "informative_blocks": 11,
+          "observed_minus_expected": 0.67
+        },
+        "perm_within_segment_two_sided": {
+          "p": 0.79102,
+          "informative_blocks": 13,
+          "observed_minus_expected": 0.8
+        },
+        "perm_within_lecture_two_sided": {
+          "p": 1.0,
+          "informative_blocks": 4,
+          "observed_minus_expected": 0.11
+        },
+        "cmh_cc_p": 1.0
+      },
+      "assumptions": {
+        "cmh_min_expected_cell_per_lecture": [
+          4.65,
+          0.44,
+          0.0,
+          0.8,
+          1.3
+        ],
+        "cmh_lectures_min_expected_below_5": 5,
+        "breslow_day_homogeneity": {
+          "statistic": 8.416,
+          "df": 3,
+          "p": 0.0382
+        },
+        "unsupported_by_segment": {
+          "icc": 0.083,
+          "mean_cluster": 12.5,
+          "design_effect": 1.95
+        },
+        "unsupported_by_call": {
+          "icc": 0.161,
+          "mean_cluster": 3.5,
+          "design_effect": 1.4
+        },
+        "removal_by_call": {
+          "icc": 0.273,
+          "mean_cluster": 3.5,
+          "design_effect": 1.68
+        },
+        "leave_one_lecture_out_rd_pp": {
+          "L1": 0.6,
+          "L2": 0.25,
+          "L3": 1.9,
+          "L4": 2.88,
+          "L5": 2.64
+        }
+      },
+      "lectures": {
+        "removed_higher": 1,
+        "removed_lower": 3,
+        "sign_test_p": 0.625,
+        "note": "5 lectures: the smallest attainable two-sided sign-test p is 0.0625"
+      },
+      "bootstrap": {
+        "segment_6min": {
+          "clusters_per_lecture": [
+            11,
+            8,
+            8,
+            8,
+            9
+          ],
+          "clusters_with_removed": 43,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              -1.93,
+              5.69
+            ],
+            "se": 1.97,
+            "normal": [
+              -2.13,
+              5.6
+            ],
+            "skewness": 0.18,
+            "share_le_0": 0.1927,
+            "p_two_sided": 0.3854
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              -0.54,
+              1.8
+            ],
+            "se": 0.61,
+            "normal": [
+              -0.61,
+              1.77
+            ],
+            "skewness": 0.2,
+            "share_le_0": 0.1749,
+            "p_two_sided": 0.3498
+          },
+          "mh_or_ci": [
+            0.3,
+            2.93
+          ],
+          "mh_or_replicates_undefined": 8
+        },
+        "call": {
+          "clusters_per_lecture": [
+            35,
+            29,
+            30,
+            31,
+            34
+          ],
+          "clusters_with_removed": 92,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              -1.99,
+              6.18
+            ],
+            "se": 2.07,
+            "normal": [
+              -2.27,
+              5.84
+            ],
+            "skewness": 0.29,
+            "share_le_0": 0.1977,
+            "p_two_sided": 0.3954
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              -0.59,
+              1.91
+            ],
+            "se": 0.64,
+            "normal": [
+              -0.67,
+              1.84
+            ],
+            "skewness": 0.26,
+            "share_le_0": 0.1817,
+            "p_two_sided": 0.3634
+          },
+          "mh_or_ci": [
+            0.28,
+            3.37
+          ],
+          "mh_or_replicates_undefined": 5
+        },
+        "block_12min": {
+          "clusters_per_lecture": [
+            6,
+            4,
+            4,
+            4,
+            5
+          ],
+          "clusters_with_removed": 23,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              -1.23,
+              4.81
+            ],
+            "se": 1.55,
+            "normal": [
+              -1.28,
+              4.81
+            ],
+            "skewness": 0.04,
+            "share_le_0": 0.1285,
+            "p_two_sided": 0.257
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              -0.37,
+              1.58
+            ],
+            "se": 0.5,
+            "normal": [
+              -0.39,
+              1.56
+            ],
+            "skewness": 0.08,
+            "share_le_0": 0.1198,
+            "p_two_sided": 0.2396
+          },
+          "mh_or_ci": [
+            0.4,
+            2.19
+          ],
+          "mh_or_replicates_undefined": 3
+        }
+      }
+    },
+    "replay topics J2": {
+      "per_lecture": {
+        "L1": {
+          "proposed": {
+            "n": 56,
+            "unsupported": 14,
+            "partial": 4,
+            "supported": 38
+          },
+          "removed": {
+            "n": 18,
+            "unsupported": 7,
+            "partial": 3,
+            "supported": 8
+          },
+          "retained": {
+            "n": 38,
+            "unsupported": 7,
+            "partial": 1,
+            "supported": 30
+          },
+          "added": {
+            "n": 3,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 3
+          },
+          "stored": {
+            "n": 41,
+            "unsupported": 7,
+            "partial": 1,
+            "supported": 33
+          },
+          "rate_proposed": 25.0,
+          "rate_removed": 38.9,
+          "rate_retained": 18.4,
+          "rate_stored": 17.1,
+          "rd_removed_minus_retained_pp": 20.5
+        },
+        "L2": {
+          "proposed": {
+            "n": 61,
+            "unsupported": 6,
+            "partial": 8,
+            "supported": 47
+          },
+          "removed": {
+            "n": 9,
+            "unsupported": 2,
+            "partial": 2,
+            "supported": 5
+          },
+          "retained": {
+            "n": 52,
+            "unsupported": 4,
+            "partial": 6,
+            "supported": 42
+          },
+          "added": {
+            "n": 26,
+            "unsupported": 0,
+            "partial": 2,
+            "supported": 24
+          },
+          "stored": {
+            "n": 78,
+            "unsupported": 4,
+            "partial": 8,
+            "supported": 66
+          },
+          "rate_proposed": 9.8,
+          "rate_removed": 22.2,
+          "rate_retained": 7.7,
+          "rate_stored": 5.1,
+          "rd_removed_minus_retained_pp": 14.5
+        },
+        "L3": {
+          "proposed": {
+            "n": 94,
+            "unsupported": 0,
+            "partial": 11,
+            "supported": 83
+          },
+          "removed": {
+            "n": 20,
+            "unsupported": 0,
+            "partial": 8,
+            "supported": 12
+          },
+          "retained": {
+            "n": 74,
+            "unsupported": 0,
+            "partial": 3,
+            "supported": 71
+          },
+          "added": {
+            "n": 8,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 7
+          },
+          "stored": {
+            "n": 82,
+            "unsupported": 0,
+            "partial": 4,
+            "supported": 78
+          },
+          "rate_proposed": 0.0,
+          "rate_removed": 0.0,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 0.0
+        },
+        "L4": {
+          "proposed": {
+            "n": 58,
+            "unsupported": 0,
+            "partial": 4,
+            "supported": 54
+          },
+          "removed": {
+            "n": 5,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 5
+          },
+          "retained": {
+            "n": 53,
+            "unsupported": 0,
+            "partial": 4,
+            "supported": 49
+          },
+          "added": {
+            "n": 8,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 8
+          },
+          "stored": {
+            "n": 61,
+            "unsupported": 0,
+            "partial": 4,
+            "supported": 57
+          },
+          "rate_proposed": 0.0,
+          "rate_removed": 0.0,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 0.0
+        },
+        "L5": {
+          "proposed": {
+            "n": 73,
+            "unsupported": 3,
+            "partial": 4,
+            "supported": 66
+          },
+          "removed": {
+            "n": 6,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 5
+          },
+          "retained": {
+            "n": 67,
+            "unsupported": 3,
+            "partial": 3,
+            "supported": 61
+          },
+          "added": {
+            "n": 17,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 16
+          },
+          "stored": {
+            "n": 84,
+            "unsupported": 3,
+            "partial": 4,
+            "supported": 77
+          },
+          "rate_proposed": 4.1,
+          "rate_removed": 0.0,
+          "rate_retained": 4.5,
+          "rate_stored": 3.6,
+          "rd_removed_minus_retained_pp": -4.5
+        }
+      },
+      "pooled": {
+        "proposed": {
+          "n": 342,
+          "unsupported": 23,
+          "partial": 31,
+          "supported": 288
+        },
+        "removed": {
+          "n": 58,
+          "unsupported": 9,
+          "partial": 14,
+          "supported": 35
+        },
+        "retained": {
+          "n": 284,
+          "unsupported": 14,
+          "partial": 17,
+          "supported": 253
+        },
+        "added": {
+          "n": 62,
+          "unsupported": 0,
+          "partial": 4,
+          "supported": 58
+        },
+        "stored": {
+          "n": 346,
+          "unsupported": 14,
+          "partial": 21,
+          "supported": 311
+        },
+        "rate_proposed": [
+          6.7,
+          [
+            4.5,
+            9.9
+          ]
+        ],
+        "rate_removed": [
+          15.5,
+          [
+            8.4,
+            26.9
+          ]
+        ],
+        "rate_retained": [
+          4.9,
+          [
+            3.0,
+            8.1
+          ]
+        ],
+        "rate_added": [
+          0.0,
+          [
+            0.0,
+            5.8
+          ]
+        ],
+        "rate_stored": [
+          4.0,
+          [
+            2.4,
+            6.7
+          ]
+        ],
+        "share_removed_pct": 17.0
+      },
+      "effects": {
+        "rd_pooled_pp": 10.59,
+        "rd_mh_pp": 7.37,
+        "mh_or": 2.62,
+        "change_proposed_minus_stored_pp": 2.68
+      },
+      "tests": {
+        "perm_within_call_two_sided (primary)": {
+          "p": 1.0,
+          "informative_blocks": 7,
+          "observed_minus_expected": 0.5
+        },
+        "perm_within_segment_two_sided": {
+          "p": 1.0,
+          "informative_blocks": 7,
+          "observed_minus_expected": 0.46
+        },
+        "perm_within_lecture_two_sided": {
+          "p": 0.09009,
+          "informative_blocks": 3,
+          "observed_minus_expected": 3.37
+        },
+        "cmh_cc_p": 0.11126
+      },
+      "assumptions": {
+        "cmh_min_expected_cell_per_lecture": [
+          4.5,
+          0.89,
+          0.0,
+          0.0,
+          0.25
+        ],
+        "cmh_lectures_min_expected_below_5": 5,
+        "breslow_day_homogeneity": {
+          "statistic": 0.816,
+          "df": 2,
+          "p": 0.665
+        },
+        "unsupported_by_segment": {
+          "icc": 0.283,
+          "mean_cluster": 8.1,
+          "design_effect": 3.02
+        },
+        "unsupported_by_call": {
+          "icc": 0.284,
+          "mean_cluster": 8.1,
+          "design_effect": 3.03
+        },
+        "removal_by_call": {
+          "icc": 0.088,
+          "mean_cluster": 8.1,
+          "design_effect": 1.63
+        },
+        "leave_one_lecture_out_rd_pp": {
+          "L1": 2.15,
+          "L2": 9.98,
+          "L3": 17.02,
+          "L4": 10.92,
+          "L5": 12.24
+        }
+      },
+      "lectures": {
+        "removed_higher": 2,
+        "removed_lower": 1,
+        "sign_test_p": 1.0,
+        "note": "5 lectures: the smallest attainable two-sided sign-test p is 0.0625"
+      },
+      "bootstrap": {
+        "segment_6min": {
+          "clusters_per_lecture": [
+            10,
+            8,
+            8,
+            8,
+            9
+          ],
+          "clusters_with_removed": 27,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              -6.3,
+              31.34
+            ],
+            "se": 10.43,
+            "normal": [
+              -10.72,
+              30.17
+            ],
+            "skewness": 0.38,
+            "share_le_0": 0.2285,
+            "p_two_sided": 0.457
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              -0.06,
+              7.04
+            ],
+            "se": 1.93,
+            "normal": [
+              -1.14,
+              6.43
+            ],
+            "skewness": 0.78,
+            "share_le_0": 0.0348,
+            "p_two_sided": 0.0696
+          },
+          "mh_or_ci": [
+            0.45,
+            16.09
+          ],
+          "mh_or_replicates_undefined": 1215
+        },
+        "call": {
+          "clusters_per_lecture": [
+            12,
+            12,
+            11,
+            10,
+            12
+          ],
+          "clusters_with_removed": 28,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              -6.52,
+              32.07
+            ],
+            "se": 10.61,
+            "normal": [
+              -10.97,
+              30.62
+            ],
+            "skewness": 0.39,
+            "share_le_0": 0.2292,
+            "p_two_sided": 0.4584
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              -0.09,
+              7.22
+            ],
+            "se": 1.99,
+            "normal": [
+              -1.22,
+              6.58
+            ],
+            "skewness": 0.76,
+            "share_le_0": 0.04,
+            "p_two_sided": 0.08
+          },
+          "mh_or_ci": [
+            0.47,
+            16.38
+          ],
+          "mh_or_replicates_undefined": 1250
+        },
+        "block_12min": {
+          "clusters_per_lecture": [
+            6,
+            4,
+            4,
+            4,
+            5
+          ],
+          "clusters_with_removed": 21,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              -6.12,
+              29.04
+            ],
+            "se": 9.7,
+            "normal": [
+              -9.3,
+              28.73
+            ],
+            "skewness": 0.2,
+            "share_le_0": 0.2071,
+            "p_two_sided": 0.4142
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              0.11,
+              6.69
+            ],
+            "se": 1.82,
+            "normal": [
+              -0.93,
+              6.21
+            ],
+            "skewness": 0.64,
+            "share_le_0": 0.01,
+            "p_two_sided": 0.02
+          },
+          "mh_or_ci": [
+            0.46,
+            12.05
+          ],
+          "mh_or_replicates_undefined": 1054
+        }
+      }
+    },
+    "live drafts J1": {
+      "per_lecture": {
+        "L1": {
+          "proposed": {
+            "n": 87,
+            "unsupported": 22,
+            "partial": 16,
+            "supported": 49
+          },
+          "removed": {
+            "n": 44,
+            "unsupported": 18,
+            "partial": 10,
+            "supported": 16
+          },
+          "retained": {
+            "n": 43,
+            "unsupported": 4,
+            "partial": 6,
+            "supported": 33
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 43,
+            "unsupported": 4,
+            "partial": 6,
+            "supported": 33
+          },
+          "rate_proposed": 25.3,
+          "rate_removed": 40.9,
+          "rate_retained": 9.3,
+          "rate_stored": 9.3,
+          "rd_removed_minus_retained_pp": 31.6
+        },
+        "L2": {
+          "proposed": {
+            "n": 130,
+            "unsupported": 4,
+            "partial": 18,
+            "supported": 108
+          },
+          "removed": {
+            "n": 25,
+            "unsupported": 3,
+            "partial": 7,
+            "supported": 15
+          },
+          "retained": {
+            "n": 105,
+            "unsupported": 1,
+            "partial": 11,
+            "supported": 93
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 105,
+            "unsupported": 1,
+            "partial": 11,
+            "supported": 93
+          },
+          "rate_proposed": 3.1,
+          "rate_removed": 12.0,
+          "rate_retained": 1.0,
+          "rate_stored": 1.0,
+          "rd_removed_minus_retained_pp": 11.0
+        },
+        "L3": {
+          "proposed": {
+            "n": 114,
+            "unsupported": 12,
+            "partial": 14,
+            "supported": 88
+          },
+          "removed": {
+            "n": 21,
+            "unsupported": 8,
+            "partial": 7,
+            "supported": 6
+          },
+          "retained": {
+            "n": 93,
+            "unsupported": 4,
+            "partial": 7,
+            "supported": 82
+          },
+          "added": {
+            "n": 4,
+            "unsupported": 1,
+            "partial": 1,
+            "supported": 2
+          },
+          "stored": {
+            "n": 97,
+            "unsupported": 5,
+            "partial": 8,
+            "supported": 84
+          },
+          "rate_proposed": 10.5,
+          "rate_removed": 38.1,
+          "rate_retained": 4.3,
+          "rate_stored": 5.2,
+          "rd_removed_minus_retained_pp": 33.8
+        },
+        "L4": {
+          "proposed": {
+            "n": 102,
+            "unsupported": 11,
+            "partial": 16,
+            "supported": 75
+          },
+          "removed": {
+            "n": 34,
+            "unsupported": 8,
+            "partial": 8,
+            "supported": 18
+          },
+          "retained": {
+            "n": 68,
+            "unsupported": 3,
+            "partial": 8,
+            "supported": 57
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 68,
+            "unsupported": 3,
+            "partial": 8,
+            "supported": 57
+          },
+          "rate_proposed": 10.8,
+          "rate_removed": 23.5,
+          "rate_retained": 4.4,
+          "rate_stored": 4.4,
+          "rd_removed_minus_retained_pp": 19.1
+        },
+        "L5": {
+          "proposed": {
+            "n": 137,
+            "unsupported": 7,
+            "partial": 26,
+            "supported": 104
+          },
+          "removed": {
+            "n": 44,
+            "unsupported": 5,
+            "partial": 13,
+            "supported": 26
+          },
+          "retained": {
+            "n": 93,
+            "unsupported": 2,
+            "partial": 13,
+            "supported": 78
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 93,
+            "unsupported": 2,
+            "partial": 13,
+            "supported": 78
+          },
+          "rate_proposed": 5.1,
+          "rate_removed": 11.4,
+          "rate_retained": 2.2,
+          "rate_stored": 2.2,
+          "rd_removed_minus_retained_pp": 9.2
+        }
+      },
+      "pooled": {
+        "proposed": {
+          "n": 570,
+          "unsupported": 56,
+          "partial": 90,
+          "supported": 424
+        },
+        "removed": {
+          "n": 168,
+          "unsupported": 42,
+          "partial": 45,
+          "supported": 81
+        },
+        "retained": {
+          "n": 402,
+          "unsupported": 14,
+          "partial": 45,
+          "supported": 343
+        },
+        "added": {
+          "n": 4,
+          "unsupported": 1,
+          "partial": 1,
+          "supported": 2
+        },
+        "stored": {
+          "n": 406,
+          "unsupported": 15,
+          "partial": 46,
+          "supported": 345
+        },
+        "rate_proposed": [
+          9.8,
+          [
+            7.6,
+            12.5
+          ]
+        ],
+        "rate_removed": [
+          25.0,
+          [
+            19.1,
+            32.1
+          ]
+        ],
+        "rate_retained": [
+          3.5,
+          [
+            2.1,
+            5.8
+          ]
+        ],
+        "rate_added": [
+          25.0,
+          [
+            4.6,
+            69.9
+          ]
+        ],
+        "rate_stored": [
+          3.7,
+          [
+            2.3,
+            6.0
+          ]
+        ],
+        "share_removed_pct": 29.5
+      },
+      "effects": {
+        "rd_pooled_pp": 21.52,
+        "rd_mh_pp": 19.69,
+        "mh_or": 7.97,
+        "change_proposed_minus_stored_pp": 6.13
+      },
+      "tests": {
+        "perm_within_call_two_sided (primary)": {
+          "p": 0.0043,
+          "informative_blocks": 24,
+          "observed_minus_expected": 7.5
+        },
+        "perm_within_segment_two_sided": {
+          "p": 0.0001,
+          "informative_blocks": 27,
+          "observed_minus_expected": 19.71
+        },
+        "perm_within_lecture_two_sided": {
+          "p": 0.0001,
+          "informative_blocks": 5,
+          "observed_minus_expected": 21.98
+        },
+        "cmh_cc_p": 0.0
+      },
+      "assumptions": {
+        "cmh_min_expected_cell_per_lecture": [
+          10.87,
+          0.77,
+          2.21,
+          3.67,
+          2.25
+        ],
+        "cmh_lectures_min_expected_below_5": 4,
+        "breslow_day_homogeneity": {
+          "statistic": 1.156,
+          "df": 4,
+          "p": 0.8852
+        },
+        "unsupported_by_segment": {
+          "icc": 0.086,
+          "mean_cluster": 13.3,
+          "design_effect": 2.06
+        },
+        "unsupported_by_call": {
+          "icc": 0.202,
+          "mean_cluster": 3.6,
+          "design_effect": 1.53
+        },
+        "removal_by_call": {
+          "icc": 0.288,
+          "mean_cluster": 3.6,
+          "design_effect": 1.76
+        },
+        "leave_one_lecture_out_rd_pp": {
+          "L1": 16.57,
+          "L2": 22.9,
+          "L3": 19.89,
+          "L4": 22.08,
+          "L5": 25.96
+        }
+      },
+      "lectures": {
+        "removed_higher": 5,
+        "removed_lower": 0,
+        "sign_test_p": 0.0625,
+        "note": "5 lectures: the smallest attainable two-sided sign-test p is 0.0625"
+      },
+      "bootstrap": {
+        "segment_6min": {
+          "clusters_per_lecture": [
+            10,
+            8,
+            8,
+            8,
+            9
+          ],
+          "clusters_with_removed": 40,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              14.89,
+              27.89
+            ],
+            "se": 3.31,
+            "normal": [
+              15.0,
+              27.98
+            ],
+            "skewness": -0.06,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              4.1,
+              8.24
+            ],
+            "se": 1.06,
+            "normal": [
+              4.06,
+              8.21
+            ],
+            "skewness": 0.11,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "mh_or_ci": [
+            4.43,
+            18.66
+          ],
+          "mh_or_replicates_undefined": 0
+        },
+        "call": {
+          "clusters_per_lecture": [
+            34,
+            29,
+            32,
+            31,
+            34
+          ],
+          "clusters_with_removed": 90,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              13.88,
+              29.29
+            ],
+            "se": 3.9,
+            "normal": [
+              13.85,
+              29.15
+            ],
+            "skewness": 0.05,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              3.6,
+              8.84
+            ],
+            "se": 1.33,
+            "normal": [
+              3.52,
+              8.74
+            ],
+            "skewness": 0.17,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "mh_or_ci": [
+            3.91,
+            18.73
+          ],
+          "mh_or_replicates_undefined": 0
+        },
+        "block_12min": {
+          "clusters_per_lecture": [
+            6,
+            4,
+            4,
+            4,
+            5
+          ],
+          "clusters_with_removed": 23,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              15.42,
+              27.31
+            ],
+            "se": 3.04,
+            "normal": [
+              15.55,
+              27.47
+            ],
+            "skewness": -0.16,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              4.16,
+              8.11
+            ],
+            "se": 1.01,
+            "normal": [
+              4.18,
+              8.12
+            ],
+            "skewness": -0.02,
+            "share_le_0": 0.0,
+            "p_two_sided": 0.0
+          },
+          "mh_or_ci": [
+            4.74,
+            16.76
+          ],
+          "mh_or_replicates_undefined": 0
+        }
+      }
+    },
+    "live topics J1": {
+      "per_lecture": {
+        "L1": {
+          "proposed": {
+            "n": 43,
+            "unsupported": 3,
+            "partial": 8,
+            "supported": 32
+          },
+          "removed": {
+            "n": 12,
+            "unsupported": 3,
+            "partial": 5,
+            "supported": 4
+          },
+          "retained": {
+            "n": 31,
+            "unsupported": 0,
+            "partial": 3,
+            "supported": 28
+          },
+          "added": {
+            "n": 14,
+            "unsupported": 1,
+            "partial": 1,
+            "supported": 12
+          },
+          "stored": {
+            "n": 45,
+            "unsupported": 1,
+            "partial": 4,
+            "supported": 40
+          },
+          "rate_proposed": 7.0,
+          "rate_removed": 25.0,
+          "rate_retained": 0.0,
+          "rate_stored": 2.2,
+          "rd_removed_minus_retained_pp": 25.0
+        },
+        "L2": {
+          "proposed": {
+            "n": 50,
+            "unsupported": 1,
+            "partial": 8,
+            "supported": 41
+          },
+          "removed": {
+            "n": 3,
+            "unsupported": 1,
+            "partial": 0,
+            "supported": 2
+          },
+          "retained": {
+            "n": 47,
+            "unsupported": 0,
+            "partial": 8,
+            "supported": 39
+          },
+          "added": {
+            "n": 43,
+            "unsupported": 0,
+            "partial": 2,
+            "supported": 41
+          },
+          "stored": {
+            "n": 90,
+            "unsupported": 0,
+            "partial": 10,
+            "supported": 80
+          },
+          "rate_proposed": 2.0,
+          "rate_removed": 33.3,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 33.3
+        },
+        "L3": {
+          "proposed": {
+            "n": 76,
+            "unsupported": 9,
+            "partial": 16,
+            "supported": 51
+          },
+          "removed": {
+            "n": 8,
+            "unsupported": 6,
+            "partial": 1,
+            "supported": 1
+          },
+          "retained": {
+            "n": 68,
+            "unsupported": 3,
+            "partial": 15,
+            "supported": 50
+          },
+          "added": {
+            "n": 26,
+            "unsupported": 1,
+            "partial": 1,
+            "supported": 24
+          },
+          "stored": {
+            "n": 94,
+            "unsupported": 4,
+            "partial": 16,
+            "supported": 74
+          },
+          "rate_proposed": 11.8,
+          "rate_removed": 75.0,
+          "rate_retained": 4.4,
+          "rate_stored": 4.3,
+          "rd_removed_minus_retained_pp": 70.6
+        },
+        "L4": {
+          "proposed": {
+            "n": 43,
+            "unsupported": 0,
+            "partial": 6,
+            "supported": 37
+          },
+          "removed": {
+            "n": 1,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 0
+          },
+          "retained": {
+            "n": 42,
+            "unsupported": 0,
+            "partial": 5,
+            "supported": 37
+          },
+          "added": {
+            "n": 14,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 13
+          },
+          "stored": {
+            "n": 56,
+            "unsupported": 0,
+            "partial": 6,
+            "supported": 50
+          },
+          "rate_proposed": 0.0,
+          "rate_removed": 0.0,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 0.0
+        },
+        "L5": {
+          "proposed": {
+            "n": 88,
+            "unsupported": 3,
+            "partial": 10,
+            "supported": 75
+          },
+          "removed": {
+            "n": 7,
+            "unsupported": 3,
+            "partial": 1,
+            "supported": 3
+          },
+          "retained": {
+            "n": 81,
+            "unsupported": 0,
+            "partial": 9,
+            "supported": 72
+          },
+          "added": {
+            "n": 1,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 1
+          },
+          "stored": {
+            "n": 82,
+            "unsupported": 0,
+            "partial": 9,
+            "supported": 73
+          },
+          "rate_proposed": 3.4,
+          "rate_removed": 42.9,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 42.9
+        }
+      },
+      "pooled": {
+        "proposed": {
+          "n": 300,
+          "unsupported": 16,
+          "partial": 48,
+          "supported": 236
+        },
+        "removed": {
+          "n": 31,
+          "unsupported": 13,
+          "partial": 8,
+          "supported": 10
+        },
+        "retained": {
+          "n": 269,
+          "unsupported": 3,
+          "partial": 40,
+          "supported": 226
+        },
+        "added": {
+          "n": 98,
+          "unsupported": 2,
+          "partial": 5,
+          "supported": 91
+        },
+        "stored": {
+          "n": 367,
+          "unsupported": 5,
+          "partial": 45,
+          "supported": 317
+        },
+        "rate_proposed": [
+          5.3,
+          [
+            3.3,
+            8.5
+          ]
+        ],
+        "rate_removed": [
+          41.9,
+          [
+            26.4,
+            59.2
+          ]
+        ],
+        "rate_retained": [
+          1.1,
+          [
+            0.4,
+            3.2
+          ]
+        ],
+        "rate_added": [
+          2.0,
+          [
+            0.6,
+            7.1
+          ]
+        ],
+        "rate_stored": [
+          1.4,
+          [
+            0.6,
+            3.1
+          ]
+        ],
+        "share_removed_pct": 10.3
+      },
+      "effects": {
+        "rd_pooled_pp": 40.82,
+        "rd_mh_pp": 41.91,
+        "mh_or": 139.28,
+        "change_proposed_minus_stored_pp": 3.97
+      },
+      "tests": {
+        "perm_within_call_two_sided (primary)": {
+          "p": 0.0001,
+          "informative_blocks": 4,
+          "observed_minus_expected": 7.49
+        },
+        "perm_within_segment_two_sided": {
+          "p": 0.0001,
+          "informative_blocks": 4,
+          "observed_minus_expected": 7.49
+        },
+        "perm_within_lecture_two_sided": {
+          "p": 0.0001,
+          "informative_blocks": 4,
+          "observed_minus_expected": 10.92
+        },
+        "cmh_cc_p": 0.0
+      },
+      "assumptions": {
+        "cmh_min_expected_cell_per_lecture": [
+          0.84,
+          0.06,
+          0.95,
+          0.0,
+          0.24
+        ],
+        "cmh_lectures_min_expected_below_5": 5,
+        "breslow_day_homogeneity": {
+          "statistic": 1.251,
+          "df": 3,
+          "p": 0.7408
+        },
+        "unsupported_by_segment": {
+          "icc": 0.126,
+          "mean_cluster": 7.1,
+          "design_effect": 1.77
+        },
+        "unsupported_by_call": {
+          "icc": 0.123,
+          "mean_cluster": 7.0,
+          "design_effect": 1.73
+        },
+        "removal_by_call": {
+          "icc": 0.258,
+          "mean_cluster": 7.0,
+          "design_effect": 2.54
+        },
+        "leave_one_lecture_out_rd_pp": {
+          "L1": 51.37,
+          "L2": 41.51,
+          "L3": 30.43,
+          "L4": 42.01,
+          "L5": 40.07
+        }
+      },
+      "lectures": {
+        "removed_higher": 4,
+        "removed_lower": 0,
+        "sign_test_p": 0.125,
+        "note": "5 lectures: the smallest attainable two-sided sign-test p is 0.0625"
+      },
+      "bootstrap": {
+        "segment_6min": {
+          "clusters_per_lecture": [
+            10,
+            8,
+            8,
+            8,
+            9
+          ],
+          "clusters_with_removed": 14,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              10.05,
+              62.16
+            ],
+            "se": 13.43,
+            "normal": [
+              12.23,
+              64.89
+            ],
+            "skewness": -0.31,
+            "share_le_0": 0.0041,
+            "p_two_sided": 0.0082
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              0.58,
+              7.9
+            ],
+            "se": 1.89,
+            "normal": [
+              0.21,
+              7.61
+            ],
+            "skewness": 0.36,
+            "share_le_0": 0.0059,
+            "p_two_sided": 0.0118
+          },
+          "mh_or_ci": [
+            10.71,
+            469.31
+          ],
+          "mh_or_replicates_undefined": 4281
+        },
+        "call": {
+          "clusters_per_lecture": [
+            16,
+            12,
+            12,
+            13,
+            10
+          ],
+          "clusters_with_removed": 14,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              10.53,
+              63.3
+            ],
+            "se": 13.68,
+            "normal": [
+              11.96,
+              65.57
+            ],
+            "skewness": -0.26,
+            "share_le_0": 0.0075,
+            "p_two_sided": 0.015
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              0.25,
+              8.65
+            ],
+            "se": 2.16,
+            "normal": [
+              -0.3,
+              8.19
+            ],
+            "skewness": 0.46,
+            "share_le_0": 0.0152,
+            "p_two_sided": 0.0304
+          },
+          "mh_or_ci": [
+            10.25,
+            518.1
+          ],
+          "mh_or_replicates_undefined": 4437
+        },
+        "block_12min": {
+          "clusters_per_lecture": [
+            6,
+            4,
+            4,
+            4,
+            5
+          ],
+          "clusters_with_removed": 13,
+          "replicates_undefined": 0,
+          "rd_removed_minus_retained": {
+            "pct": [
+              11.11,
+              61.36
+            ],
+            "se": 13.03,
+            "normal": [
+              13.26,
+              64.32
+            ],
+            "skewness": -0.34,
+            "share_le_0": 0.0023,
+            "p_two_sided": 0.0046
+          },
+          "change_proposed_minus_stored": {
+            "pct": [
+              0.84,
+              7.59
+            ],
+            "se": 1.73,
+            "normal": [
+              0.55,
+              7.34
+            ],
+            "skewness": 0.32,
+            "share_le_0": 0.0004,
+            "p_two_sided": 0.0008
+          },
+          "mh_or_ci": [
+            12.24,
+            461.21
+          ],
+          "mh_or_replicates_undefined": 3736
+        }
+      }
+    }
+  },
+  "holm": {
+    "raw_p": {
+      "replay drafts J1": 0.0064,
+      "replay topics J1": 0.0026,
+      "replay drafts J2": 0.74863,
+      "replay topics J2": 1.0,
+      "live drafts J1": 0.0043,
+      "live topics J1": 0.0001
+    },
+    "holm_p": {
+      "live topics J1": 0.0006,
+      "replay topics J1": 0.013,
+      "live drafts J1": 0.0172,
+      "replay drafts J1": 0.0192,
+      "replay drafts J2": 1.0,
+      "replay topics J2": 1.0
+    }
+  },
+  "holm_sensitivity": {
+    "perm_within_segment": {
+      "live drafts J1": 0.0006,
+      "live topics J1": 0.0006,
+      "replay drafts J1": 0.0068,
+      "replay topics J1": 0.0068,
+      "replay drafts J2": 1.0,
+      "replay topics J2": 1.0
+    },
+    "segment_bootstrap": {
+      "replay drafts J1": 0.0006,
+      "live drafts J1": 0.0006,
+      "live topics J1": 0.0328,
+      "replay topics J1": 0.0804,
+      "replay drafts J2": 0.7708,
+      "replay topics J2": 0.7708
+    }
+  },
+  "holm_secondary_cmh": {
+    "live drafts J1": 0.0,
+    "live topics J1": 0.0,
+    "replay topics J1": 0.0006,
+    "replay drafts J1": 0.005,
+    "replay topics J2": 0.2225,
+    "replay drafts J2": 1.0
+  },
+  "judge_agreement_replay": {
+    "statements": 1446,
+    "confusion_J1_rows_J2_cols": {
+      "SUPPORTED": {
+        "SUPPORTED": 1064,
+        "PARTIAL": 20,
+        "UNSUPPORTED": 3
+      },
+      "PARTIAL": {
+        "SUPPORTED": 196,
+        "PARTIAL": 63,
+        "UNSUPPORTED": 16
+      },
+      "UNSUPPORTED": {
+        "SUPPORTED": 15,
+        "PARTIAL": 28,
+        "UNSUPPORTED": 41
+      }
+    },
+    "agreement_3_labels_pct": 80.8,
+    "kappa_3_labels": 0.4,
+    "agreement_unsupported_vs_not_pct": 95.7,
+    "kappa_unsupported_vs_not": 0.548,
+    "by_pool": {
+      "live_raw": {
+        "n": 548,
+        "J1_unsupported_pct": 6.8,
+        "J2_unsupported_pct": 3.5,
+        "both_unsupported": 11,
+        "only_J1": 26,
+        "only_J2": 8
+      },
+      "final_raw": {
+        "n": 342,
+        "J1_unsupported_pct": 7.6,
+        "J2_unsupported_pct": 6.7,
+        "both_unsupported": 17,
+        "only_J1": 9,
+        "only_J2": 6
+      },
+      "live_extra": {
+        "n": 4,
+        "J1_unsupported_pct": 0.0,
+        "J2_unsupported_pct": 0.0,
+        "both_unsupported": 0,
+        "only_J1": 0,
+        "only_J2": 0
+      },
+      "final_extra": {
+        "n": 62,
+        "J1_unsupported_pct": 1.6,
+        "J2_unsupported_pct": 0.0,
+        "both_unsupported": 0,
+        "only_J1": 1,
+        "only_J2": 0
+      },
+      "posthoc": {
+        "n": 490,
+        "J1_unsupported_pct": 4.1,
+        "J2_unsupported_pct": 3.7,
+        "both_unsupported": 13,
+        "only_J1": 7,
+        "only_J2": 5
+      }
+    },
+    "removed_statements": {
+      "n": 230,
+      "J1_unsupported": 37,
+      "J2_unsupported": 17,
+      "both": 16
+    }
+  },
+  "posthoc_vs_stored_topics": {
+    "J1": {
+      "posthoc": [
+        20,
+        507
+      ],
+      "stored_topics": [
+        14,
+        355
+      ],
+      "difference_pp": 0.0,
+      "ci95_pp": [
+        -3.82,
+        3.7
+      ],
+      "note": "estimate only; the interval includes differences of several points in either direction"
+    },
+    "J2": {
+      "posthoc": [
+        18,
+        490
+      ],
+      "stored_topics": [
+        14,
+        346
+      ],
+      "difference_pp": -0.37,
+      "ci95_pp": [
+        -3.5,
+        2.81
+      ],
+      "note": "estimate only; the interval includes differences of several points in either direction"
+    }
+  },
+  "sensitivity_tables_excluded": {
+    "live drafts J1": {
+      "per_lecture": {
+        "L1": {
+          "proposed": {
+            "n": 87,
+            "unsupported": 22,
+            "partial": 16,
+            "supported": 49
+          },
+          "removed": {
+            "n": 44,
+            "unsupported": 18,
+            "partial": 10,
+            "supported": 16
+          },
+          "retained": {
+            "n": 43,
+            "unsupported": 4,
+            "partial": 6,
+            "supported": 33
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 43,
+            "unsupported": 4,
+            "partial": 6,
+            "supported": 33
+          },
+          "rate_proposed": 25.3,
+          "rate_removed": 40.9,
+          "rate_retained": 9.3,
+          "rate_stored": 9.3,
+          "rd_removed_minus_retained_pp": 31.6
+        },
+        "L2": {
+          "proposed": {
+            "n": 130,
+            "unsupported": 4,
+            "partial": 18,
+            "supported": 108
+          },
+          "removed": {
+            "n": 25,
+            "unsupported": 3,
+            "partial": 7,
+            "supported": 15
+          },
+          "retained": {
+            "n": 105,
+            "unsupported": 1,
+            "partial": 11,
+            "supported": 93
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 105,
+            "unsupported": 1,
+            "partial": 11,
+            "supported": 93
+          },
+          "rate_proposed": 3.1,
+          "rate_removed": 12.0,
+          "rate_retained": 1.0,
+          "rate_stored": 1.0,
+          "rd_removed_minus_retained_pp": 11.0
+        },
+        "L3": {
+          "proposed": {
+            "n": 110,
+            "unsupported": 12,
+            "partial": 14,
+            "supported": 84
+          },
+          "removed": {
+            "n": 21,
+            "unsupported": 8,
+            "partial": 7,
+            "supported": 6
+          },
+          "retained": {
+            "n": 89,
+            "unsupported": 4,
+            "partial": 7,
+            "supported": 78
+          },
+          "added": {
+            "n": 4,
+            "unsupported": 1,
+            "partial": 1,
+            "supported": 2
+          },
+          "stored": {
+            "n": 93,
+            "unsupported": 5,
+            "partial": 8,
+            "supported": 80
+          },
+          "rate_proposed": 10.9,
+          "rate_removed": 38.1,
+          "rate_retained": 4.5,
+          "rate_stored": 5.4,
+          "rd_removed_minus_retained_pp": 33.6
+        },
+        "L4": {
+          "proposed": {
+            "n": 102,
+            "unsupported": 11,
+            "partial": 16,
+            "supported": 75
+          },
+          "removed": {
+            "n": 34,
+            "unsupported": 8,
+            "partial": 8,
+            "supported": 18
+          },
+          "retained": {
+            "n": 68,
+            "unsupported": 3,
+            "partial": 8,
+            "supported": 57
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 68,
+            "unsupported": 3,
+            "partial": 8,
+            "supported": 57
+          },
+          "rate_proposed": 10.8,
+          "rate_removed": 23.5,
+          "rate_retained": 4.4,
+          "rate_stored": 4.4,
+          "rd_removed_minus_retained_pp": 19.1
+        },
+        "L5": {
+          "proposed": {
+            "n": 137,
+            "unsupported": 7,
+            "partial": 26,
+            "supported": 104
+          },
+          "removed": {
+            "n": 44,
+            "unsupported": 5,
+            "partial": 13,
+            "supported": 26
+          },
+          "retained": {
+            "n": 93,
+            "unsupported": 2,
+            "partial": 13,
+            "supported": 78
+          },
+          "added": {
+            "n": 0,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 0
+          },
+          "stored": {
+            "n": 93,
+            "unsupported": 2,
+            "partial": 13,
+            "supported": 78
+          },
+          "rate_proposed": 5.1,
+          "rate_removed": 11.4,
+          "rate_retained": 2.2,
+          "rate_stored": 2.2,
+          "rd_removed_minus_retained_pp": 9.2
+        }
+      },
+      "pooled": {
+        "proposed": {
+          "n": 566,
+          "unsupported": 56,
+          "partial": 90,
+          "supported": 420
+        },
+        "removed": {
+          "n": 168,
+          "unsupported": 42,
+          "partial": 45,
+          "supported": 81
+        },
+        "retained": {
+          "n": 398,
+          "unsupported": 14,
+          "partial": 45,
+          "supported": 339
+        },
+        "added": {
+          "n": 4,
+          "unsupported": 1,
+          "partial": 1,
+          "supported": 2
+        },
+        "stored": {
+          "n": 402,
+          "unsupported": 15,
+          "partial": 46,
+          "supported": 341
+        },
+        "rate_proposed": [
+          9.9,
+          [
+            7.7,
+            12.6
+          ]
+        ],
+        "rate_removed": [
+          25.0,
+          [
+            19.1,
+            32.1
+          ]
+        ],
+        "rate_retained": [
+          3.5,
+          [
+            2.1,
+            5.8
+          ]
+        ],
+        "rate_added": [
+          25.0,
+          [
+            4.6,
+            69.9
+          ]
+        ],
+        "rate_stored": [
+          3.7,
+          [
+            2.3,
+            6.1
+          ]
+        ],
+        "share_removed_pct": 29.7
+      },
+      "effects": {
+        "rd_pooled_pp": 21.48,
+        "rd_mh_pp": 19.65,
+        "mh_or": 7.91,
+        "change_proposed_minus_stored_pp": 6.16
+      },
+      "tests": {},
+      "assumptions": {},
+      "lectures": {
+        "removed_higher": 5,
+        "removed_lower": 0,
+        "sign_test_p": 0.0625,
+        "note": "5 lectures: the smallest attainable two-sided sign-test p is 0.0625"
+      },
+      "bootstrap_segment": {
+        "clusters_per_lecture": [
+          10,
+          8,
+          8,
+          8,
+          9
+        ],
+        "clusters_with_removed": 40,
+        "replicates_undefined": 0,
+        "rd_removed_minus_retained": {
+          "pct": [
+            14.78,
+            27.88
+          ],
+          "se": 3.45,
+          "normal": [
+            14.58,
+            28.09
+          ],
+          "skewness": -0.0,
+          "share_le_0": 0.0,
+          "p_two_sided": 0.0
+        },
+        "change_proposed_minus_stored": {
+          "pct": [
+            3.99,
+            8.27
+          ],
+          "se": 1.11,
+          "normal": [
+            3.94,
+            8.31
+          ],
+          "skewness": 0.09,
+          "share_le_0": 0.0,
+          "p_two_sided": 0.0
+        },
+        "mh_or_ci": [
+          4.31,
+          17.04
+        ],
+        "mh_or_replicates_undefined": 0
+      }
+    },
+    "live topics J1": {
+      "per_lecture": {
+        "L1": {
+          "proposed": {
+            "n": 43,
+            "unsupported": 3,
+            "partial": 8,
+            "supported": 32
+          },
+          "removed": {
+            "n": 12,
+            "unsupported": 3,
+            "partial": 5,
+            "supported": 4
+          },
+          "retained": {
+            "n": 31,
+            "unsupported": 0,
+            "partial": 3,
+            "supported": 28
+          },
+          "added": {
+            "n": 14,
+            "unsupported": 1,
+            "partial": 1,
+            "supported": 12
+          },
+          "stored": {
+            "n": 45,
+            "unsupported": 1,
+            "partial": 4,
+            "supported": 40
+          },
+          "rate_proposed": 7.0,
+          "rate_removed": 25.0,
+          "rate_retained": 0.0,
+          "rate_stored": 2.2,
+          "rd_removed_minus_retained_pp": 25.0
+        },
+        "L2": {
+          "proposed": {
+            "n": 50,
+            "unsupported": 1,
+            "partial": 8,
+            "supported": 41
+          },
+          "removed": {
+            "n": 3,
+            "unsupported": 1,
+            "partial": 0,
+            "supported": 2
+          },
+          "retained": {
+            "n": 47,
+            "unsupported": 0,
+            "partial": 8,
+            "supported": 39
+          },
+          "added": {
+            "n": 43,
+            "unsupported": 0,
+            "partial": 2,
+            "supported": 41
+          },
+          "stored": {
+            "n": 90,
+            "unsupported": 0,
+            "partial": 10,
+            "supported": 80
+          },
+          "rate_proposed": 2.0,
+          "rate_removed": 33.3,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 33.3
+        },
+        "L3": {
+          "proposed": {
+            "n": 76,
+            "unsupported": 9,
+            "partial": 16,
+            "supported": 51
+          },
+          "removed": {
+            "n": 8,
+            "unsupported": 6,
+            "partial": 1,
+            "supported": 1
+          },
+          "retained": {
+            "n": 68,
+            "unsupported": 3,
+            "partial": 15,
+            "supported": 50
+          },
+          "added": {
+            "n": 26,
+            "unsupported": 1,
+            "partial": 1,
+            "supported": 24
+          },
+          "stored": {
+            "n": 94,
+            "unsupported": 4,
+            "partial": 16,
+            "supported": 74
+          },
+          "rate_proposed": 11.8,
+          "rate_removed": 75.0,
+          "rate_retained": 4.4,
+          "rate_stored": 4.3,
+          "rd_removed_minus_retained_pp": 70.6
+        },
+        "L4": {
+          "proposed": {
+            "n": 43,
+            "unsupported": 0,
+            "partial": 6,
+            "supported": 37
+          },
+          "removed": {
+            "n": 1,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 0
+          },
+          "retained": {
+            "n": 42,
+            "unsupported": 0,
+            "partial": 5,
+            "supported": 37
+          },
+          "added": {
+            "n": 14,
+            "unsupported": 0,
+            "partial": 1,
+            "supported": 13
+          },
+          "stored": {
+            "n": 56,
+            "unsupported": 0,
+            "partial": 6,
+            "supported": 50
+          },
+          "rate_proposed": 0.0,
+          "rate_removed": 0.0,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 0.0
+        },
+        "L5": {
+          "proposed": {
+            "n": 88,
+            "unsupported": 3,
+            "partial": 10,
+            "supported": 75
+          },
+          "removed": {
+            "n": 7,
+            "unsupported": 3,
+            "partial": 1,
+            "supported": 3
+          },
+          "retained": {
+            "n": 81,
+            "unsupported": 0,
+            "partial": 9,
+            "supported": 72
+          },
+          "added": {
+            "n": 1,
+            "unsupported": 0,
+            "partial": 0,
+            "supported": 1
+          },
+          "stored": {
+            "n": 82,
+            "unsupported": 0,
+            "partial": 9,
+            "supported": 73
+          },
+          "rate_proposed": 3.4,
+          "rate_removed": 42.9,
+          "rate_retained": 0.0,
+          "rate_stored": 0.0,
+          "rd_removed_minus_retained_pp": 42.9
+        }
+      },
+      "pooled": {
+        "proposed": {
+          "n": 300,
+          "unsupported": 16,
+          "partial": 48,
+          "supported": 236
+        },
+        "removed": {
+          "n": 31,
+          "unsupported": 13,
+          "partial": 8,
+          "supported": 10
+        },
+        "retained": {
+          "n": 269,
+          "unsupported": 3,
+          "partial": 40,
+          "supported": 226
+        },
+        "added": {
+          "n": 98,
+          "unsupported": 2,
+          "partial": 5,
+          "supported": 91
+        },
+        "stored": {
+          "n": 367,
+          "unsupported": 5,
+          "partial": 45,
+          "supported": 317
+        },
+        "rate_proposed": [
+          5.3,
+          [
+            3.3,
+            8.5
+          ]
+        ],
+        "rate_removed": [
+          41.9,
+          [
+            26.4,
+            59.2
+          ]
+        ],
+        "rate_retained": [
+          1.1,
+          [
+            0.4,
+            3.2
+          ]
+        ],
+        "rate_added": [
+          2.0,
+          [
+            0.6,
+            7.1
+          ]
+        ],
+        "rate_stored": [
+          1.4,
+          [
+            0.6,
+            3.1
+          ]
+        ],
+        "share_removed_pct": 10.3
+      },
+      "effects": {
+        "rd_pooled_pp": 40.82,
+        "rd_mh_pp": 41.91,
+        "mh_or": 139.28,
+        "change_proposed_minus_stored_pp": 3.97
+      },
+      "tests": {},
+      "assumptions": {},
+      "lectures": {
+        "removed_higher": 4,
+        "removed_lower": 0,
+        "sign_test_p": 0.125,
+        "note": "5 lectures: the smallest attainable two-sided sign-test p is 0.0625"
+      },
+      "bootstrap_segment": {
+        "clusters_per_lecture": [
+          10,
+          8,
+          8,
+          8,
+          9
+        ],
+        "clusters_with_removed": 14,
+        "replicates_undefined": 0,
+        "rd_removed_minus_retained": {
+          "pct": [
+            11.76,
+            62.42
+          ],
+          "se": 13.14,
+          "normal": [
+            12.71,
+            64.23
+          ],
+          "skewness": -0.25,
+          "share_le_0": 0.0035,
+          "p_two_sided": 0.007
+        },
+        "change_proposed_minus_stored": {
+          "pct": [
+            0.75,
+            7.75
+          ],
+          "se": 1.84,
+          "normal": [
+            0.3,
+            7.5
+          ],
+          "skewness": 0.4,
+          "share_le_0": 0.0035,
+          "p_two_sided": 0.007
+        },
+        "mh_or_ci": [
+          12.64,
+          469.06
+        ],
+        "mh_or_replicates_undefined": 850
+      }
+    }
+  }
+}

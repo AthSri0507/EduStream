@@ -1,0 +1,873 @@
+{
+  "checks": [
+    {
+      "name": "all records match the JSON Schemas",
+      "ok": true,
+      "detail": "390 records"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: complete",
+      "ok": true,
+      "detail": "262/262 chunks across 88 windows"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: each window emitted once",
+      "ok": true,
+      "detail": "88 distinct windows, 88 records"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10053 ms after the flush's event time"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "30/30 updates, 30 records"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: every window in exactly one update",
+      "ok": true,
+      "detail": "88 windows in updates, 88 windows emitted"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "8 passes, 8 records: 0-360 llm, 360-720 llm, 720-1020 llm, 1020-1440 fallback, 1440-1800 llm, 1800-2160 llm, 2160-2520 llm, 2520-2610 llm"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 2610 s, last cut 2610 s"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: topics numbered 1..N",
+      "ok": true,
+      "detail": "9 topics"
+    },
+    {
+      "name": "no LATE_DROP alerts",
+      "ok": true,
+      "detail": "0 LATE_DROP"
+    },
+    {
+      "name": "DLQ as expected",
+      "ok": true,
+      "detail": "0 DLQ record(s), expected 0"
+    },
+    {
+      "name": "db: chunks == distinct transcripts",
+      "ok": true,
+      "detail": "262 in SQLite, 262 in Kafka"
+    },
+    {
+      "name": "db: windows == topic windows (keys and content)",
+      "ok": true,
+      "detail": "88 in SQLite, 88 distinct in Kafka"
+    },
+    {
+      "name": "db: live updates == topic updates, with all their drafts",
+      "ok": true,
+      "detail": "30 updates and 44 drafts in SQLite, 30 distinct updates in Kafka"
+    },
+    {
+      "name": "db: passes == topic passes, with all their topics and elements",
+      "ok": true,
+      "detail": "8 passes, 9 topics, 51 elements in SQLite"
+    },
+    {
+      "name": "db: no draft left in the search index of a finished lecture",
+      "ok": true,
+      "detail": "0 draft rows"
+    },
+    {
+      "name": "db: alerts == distinct topic alerts",
+      "ok": true,
+      "detail": "1 in SQLite"
+    }
+  ],
+  "lectures": {
+    "ocw6001_l02_live_1125": {
+      "partition": 0,
+      "chunks_sent": 262,
+      "windows": 88,
+      "last_window_emitted_after_flush_ms": 10053,
+      "updates": {
+        "llm": 30
+      },
+      "passes": {
+        "llm": 7,
+        "fallback": 1
+      }
+    }
+  },
+  "notebooks": {
+    "ocw6001_l02_live_1125": {
+      "topics": {
+        "1": {
+          "title": "String objects and variable binding",
+          "elements": [
+            [
+              "para",
+              60.0,
+              "Recap of last lecture. The last lecture explained that a computer only executes instructions given by the programmer, it does not make spontaneous decisions. We reviewed simple objects of different types: integers, floats, and booleans, and performed basic operations on them"
+            ],
+            [
+              "para",
+              120.0,
+              "String objects. Strings are sequences of characters that can include letters, digits, special symbols, and spaces. In Python a string is created by enclosing the characters in either single or double quotation marks, and the interpreter treats the enclosed text as a string object. The variable high is bound to the string \"hello there\" using the assignment operator, so any later reference to high retrieves that string value"
+            ]
+          ],
+          "question": {
+            "q": "What must you include around characters to create a string object in Python?",
+            "answer": "Enclose the characters in single or double quotation marks."
+          },
+          "end": 180.0
+        },
+        "2": {
+          "title": "String concatenation and repetition",
+          "elements": [
+            [
+              "para",
+              190.0,
+              "String concatenation. The plus operator joins two string objects by placing their values side by side. When high and name are concatenated, Python evaluates their current values and outputs the combined sequence without any automatic spacing. To insert a space, the space character must be explicitly included in the expression"
+            ],
+            [
+              "example",
+              250.0,
+              "Example (Concatenation with space):  Code: high = \"hello there\"\nname = \"Anna\"\nprint(high + \" \" + name)"
+            ],
+            [
+              "para",
+              300.0,
+              "String Repetition. Python allows the star operator to repeat a string a given number of times. When a string is multiplied by an integer, the interpreter concatenates that string to itself the specified number of times"
+            ]
+          ],
+          "question": {
+            "q": "How do you ensure a space appears between two concatenated strings?",
+            "answer": "Include an explicit space character, e.g., string1 + \" \" + string2."
+          },
+          "end": 360.0
+        },
+        "3": {
+          "title": "Print: commas vs plus operator",
+          "elements": [
+            [
+              "para",
+              420.0,
+              "Print syntax. Print accepts a comma\u2011separated list of expressions inside its parentheses. Python automatically inserts a single space between each expression when using commas"
+            ],
+            [
+              "para",
+              430.0,
+              "Comma behavior. Using commas is convenient when you want spaces, but it adds a space after every comma, which may be unwanted"
+            ],
+            [
+              "para",
+              480.0,
+              "Plus behavior. The plus operator concatenates strings exactly as written, so no extra spaces are added, but every operand must already be a string object"
+            ],
+            [
+              "example",
+              440.0,
+              "Example (Comma vs plus): Compare two print statements that output the same characters. Steps: print('a', 'b', 1)  # prints a b 1 with spaces; print('a' + 'b' + str(1))  # prints ab1 without spaces."
+            ]
+          ],
+          "question": {
+            "q": "What extra character does Python insert automatically when you separate items with commas in a print statement?",
+            "answer": "A single space"
+          },
+          "end": 590.0
+        },
+        "4": {
+          "title": "Getting user input with input() and casting",
+          "elements": [
+            [
+              "para",
+              590.0,
+              "input() function. The input() function displays the prompt string given inside its parentheses, then pauses execution until the user types something and presses Enter"
+            ],
+            [
+              "para",
+              640.0,
+              "Returned value. When the user presses Enter, whatever they typed is returned as a string and can be bound to a variable"
+            ],
+            [
+              "example",
+              620.0,
+              "Example (Binding user input): Prompt the user and store the response in variable text. Steps: text = input('Type anything: ')."
+            ],
+            [
+              "para",
+              690.0,
+              "Casting input. To work with numbers, place a type constructor such as int() or float() in front of input(); the conversion succeeds only if the input can be interpreted as that numeric type"
+            ]
+          ],
+          "question": {
+            "q": "What type does input() return before any casting?",
+            "answer": "String"
+          },
+          "end": 720.0
+        },
+        "5": {
+          "title": "Casting input to numbers and comparison operators",
+          "elements": [
+            [
+              "para",
+              770.0,
+              "input returns a string. Python\u2019s input() always returns a string, so even if the user types 5 the value is the string \"5\". To perform numeric operations you must cast the string to an int or float"
+            ],
+            [
+              "para",
+              770.0,
+              "why cast a string. Casting converts the string representation of a number into an actual numeric type, allowing arithmetic operations such as multiplication or addition"
+            ],
+            [
+              "para",
+              830.0,
+              "comparison operators produce Booleans. Comparison operators (<, >, <=, >=, ==, !=) produce Boolean values. They work on ints with ints, floats with floats, and strings with strings, but comparing a string with a number raises a TypeError"
+            ],
+            [
+              "para",
+              880.0,
+              "equality vs assignment. A single equal sign (=) assigns a value to a variable, while a double equal sign (==) tests for equality and returns a Boolean result"
+            ],
+            [
+              "para",
+              960.0,
+              "logical operators overview. Logical operators operate on Boolean values: not inverts, and returns true only if both operands are true, or returns false only if both operands are false"
+            ],
+            [
+              "para",
+              970.0,
+              "truth table for and/or/not. The truth table for and, or, and not is: A and B true only when both true; A or B false only when both false; not A flips true to false and vice versa"
+            ],
+            [
+              "example",
+              1000.0,
+              "Example (String lexicographic comparison): Comparing two strings uses alphabetical order: \"a\" < \"b\" is true, \"b\" > \"a\" is false. Steps: Evaluate \"a\" < \"b\" \u2192 True; Evaluate \"b\" > \"a\" \u2192 False."
+            ]
+          ],
+          "question": {
+            "q": "What must you do to a value returned by input() before using it in arithmetic?",
+            "answer": "Cast the string to an int or float."
+          },
+          "end": 1020.0
+        },
+        "6": {
+          "title": "if\u2011else construct",
+          "elements": [
+            [
+              "para",
+              1020.0,
+              "Branching motivation. Branching allows the program to choose different execution paths based on test results, such as deciding the next move in a maze"
+            ],
+            [
+              "para",
+              1080.0,
+              "Wall\u2011following algorithm. The algorithm keeps the right hand on a wall and moves forward when possible. If walls surround the robot, it turns around and goes back"
+            ],
+            [
+              "para",
+              1220.0,
+              "If statements. An if statement evaluates a condition to true or false. If true, the indented block following the if is executed; if false, that block is skipped and execution continues after it"
+            ],
+            [
+              "para",
+              1240.0,
+              "Indentation as block delimiter. Python uses indentation to delimit the code block belonging to an if statement. Typically four spaces are used, and everything indented under the if is considered part of the block"
+            ],
+            [
+              "para",
+              1320.0,
+              "if\u2011else construct. An if\u2011else statement lets the program choose between two mutually exclusive blocks of code. If the condition inside the if evaluates to true, the indented block following the if is executed; otherwise, the block following else is executed. After one block runs, execution continues with the next statement after the entire if\u2011else construct"
+            ],
+            [
+              "para",
+              1370.0,
+              "if\u2011elif\u2011else flow. The if\u2011elif\u2011else construct lets a program test several conditions in order. It evaluates the first condition; if true, it executes that block and skips the rest. If false, it moves to the next elif, and so on, until an else block runs if none are true"
+            ],
+            [
+              "para",
+              1430.0,
+              "first match rule. Only the first true condition is executed; later true conditions are ignored. This guarantees a single path is taken even if multiple conditions evaluate to true"
+            ]
+          ],
+          "question": null,
+          "end": 1440.0
+        },
+        "7": {
+          "title": "While loops and indentation",
+          "elements": [
+            [
+              "para",
+              1440.0,
+              "Indentation and flow. Python uses indentation to delimit code blocks, so only the first block whose condition evaluates to true is executed. Nested conditionals are allowed, but the inner if is evaluated only when the outer if is true"
+            ],
+            [
+              "para",
+              1540.0,
+              "Equality operator. Using a single equal sign in a conditional creates an assignment, which causes a syntax error. The interpreter highlights the line and reports a syntax error, indicating that the double equal sign must be used for comparison"
+            ],
+            [
+              "para",
+              1680.0,
+              "While loop concept. A while loop can replace an arbitrarily deep chain of nested if statements. The loop repeats the same block as long as its condition remains true, eliminating the need for infinite nesting"
+            ],
+            [
+              "para",
+              1720.0,
+              "While loop mechanics. The keyword while is followed by a condition that evaluates to true or false. The indented block after it is executed repeatedly while the condition is true; after each pass Python checks the condition again and exits the loop when it becomes false"
+            ],
+            [
+              "example",
+              1620.0,
+              "Example (Zelda woods navigation): The program asks the user to go left or right in the Lost Woods. While the user chooses \"right\", the background stays the woods and the prompt repeats; if the user chooses \"left\", the loop ends and the exit background is shown. Steps: Prompt user for direction; If direction == \"right\": set background to woods and repeat loop; Else: set background to exit and exit loop."
+            ]
+          ],
+          "question": {
+            "q": "What happens when the condition of a while loop becomes false?",
+            "answer": "The loop stops executing and control moves to the statement after the loop."
+          },
+          "end": 1800.0
+        },
+        "8": {
+          "title": "While loops with counters and infinite loops",
+          "elements": [
+            [
+              "para",
+              1800.0,
+              "Loop behavior. A while loop can repeatedly call input() until the user provides a valid direction, exiting the loop and printing a message when an invalid option is entered"
+            ],
+            [
+              "example",
+              1870.0,
+              "Example (Loop expansion with counter): The loop counts invalid inputs; after two attempts it shows a sad face, and after more than two attempts it cuts down trees and builds a table. Steps: Initialize counter to 0; If choice is \"left\", print \"You got out of the forest\" and break; Elif choice is \"right\", increment counter; If counter > 2, print \"Cut down trees and build a table\" and break; Else, print \":(\"."
+            ],
+            [
+              "para",
+              1910.0,
+              "Counter initialization and increment. When a while loop depends on a counter, the counter must be initialized before the loop and incremented inside the loop; otherwise the loop condition never changes and the loop runs forever, repeatedly printing the same value"
+            ],
+            [
+              "example",
+              1950.0,
+              "Example (Infinite loop illustration): A loop without a terminating condition prints forever until manually stopped. Steps: Write while True:; print(0)."
+            ],
+            [
+              "para",
+              2000.0,
+              "Stopping infinite loops. An infinite loop that prints repeatedly can slow the computer; pressing Ctrl\u2011C (or Command\u2011C) in the console terminates the program"
+            ],
+            [
+              "para",
+              2030.0,
+              "For loop shortcut. A for loop can replace a while loop that increments a counter, removing the need for explicit initialization and increment statements"
+            ]
+          ],
+          "question": {
+            "q": "What must you do inside a while loop that uses a counter to avoid an infinite loop?",
+            "answer": "Initialize the counter before the loop and increment it inside the loop body."
+          },
+          "end": 2040.0
+        },
+        "9": {
+          "title": "For loops and the range function",
+          "elements": [
+            [
+              "example",
+              2040.0,
+              "Example (For loop with range): The loop prints numbers 0 through 4 using range(5). Steps: for n in range(5):; print(n)."
+            ],
+            [
+              "para",
+              2070.0,
+              "Range function. The range function creates an internal sequence of numbers starting at 0 up to the specified number minus one; the loop variable takes each value in turn"
+            ],
+            [
+              "para",
+              2190.0,
+              "Skipping values. You can skip values by setting step to 2, 3, etc., enabling loops that iterate over every other number or every third number"
+            ],
+            [
+              "para",
+              2210.0,
+              "Range defaults. The range function requires a stop value; if only one argument is given it is interpreted as stop, with start defaulting to 0 and step defaulting to 1"
+            ],
+            [
+              "para",
+              2220.0,
+              "Two\u2011argument form. When two arguments are supplied they are interpreted as start and stop, while step remains 1 by default"
+            ],
+            [
+              "para",
+              2230.0,
+              "Three\u2011argument form. Providing three arguments sets start, stop, and step in that order, allowing non\u2011unit increments or non\u2011zero starts"
+            ],
+            [
+              "para",
+              2250.0,
+              "Iteration rule. Range produces a sequence that begins at the start value and continues up to, but not including, the stop value, advancing by the step each time"
+            ],
+            [
+              "example",
+              2330.0,
+              "Example (Summing a range): Sum the integers 7, 8, and 9 using a for\u2011loop over range(7,10). Steps: Initialize sum = 0.; Iterate i over range(7,10):; Add i to sum (sum += i).; After the loop, print sum.."
+            ],
+            [
+              "para",
+              2360.0,
+              "Range arguments. The loop stops before reaching the stop value, as shown when 7, 8, 9 are summed and 10 is never processed"
+            ],
+            [
+              "example",
+              2450.0,
+              "Example (Early exit in a while loop):  Code: counter = 0\nwhile counter < 10:\n    if counter == 5:\n        break\n    counter += 1\nprint(counter)"
+            ],
+            [
+              "para",
+              2390.0,
+              "Integer requirement. The arguments to range must be integers; using non\u2011integer values such as 7.1 raises an error"
+            ],
+            [
+              "para",
+              2460.0,
+              "Early exit with break. The break statement terminates the innermost loop immediately when encountered, skipping any remaining statements in that iteration"
+            ],
+            [
+              "para",
+              2540.0,
+              "Loop choice. For loops are used when you know the number of iterations beforehand, while while loops are preferred when the number of iterations is unpredictable, such as when processing user input. Both loops can terminate early with a break statement. The for loop contains an internal counter, whereas a while loop requires the programmer to initialize and increment the counter manually to avoid an infinite loop"
+            ]
+          ],
+          "question": {
+            "q": "What values does range(5) produce for the loop variable?",
+            "answer": "0, 1, 2, 3, and 4."
+          },
+          "end": 2610.133
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "Recap of last lecture. The last lecture explained that a computer only executes instructions given by the programmer, it does not make spontaneous decisions. We reviewed simple objects of different types: integers, floats, and booleans, and performed basic operations on them"
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "String objects. Strings are a new object type that hold sequences of characters, including letters, digits, special characters, and spaces. They are defined by enclosing the characters in quotation marks, either single or double, and Python treats the enclosed text as a string object. The variable high is bound to the string \"hello there\" using the assignment operator, so subsequent references to high refer to that string value"
+            ],
+            [
+              "u1e1",
+              null,
+              "Variable binding. When a string is assigned to a variable, the variable becomes a reference to that string object, allowing the program to use the variable name to access the string value later in the code"
+            ]
+          ]
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "String concatenation. The plus operator joins two string objects by placing their values side by side. When high and name are concatenated, Python evaluates their current values and outputs the combined sequence without any automatic spacing. To insert a space, the space character must be explicitly included in the expression"
+            ],
+            [
+              "u2e1",
+              null,
+              "Example (Concatenation with space):  Code: high = \"hello there\"\nname = \"Anna\"\nprint(high + \" \" + name)"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "String Repetition. Python allows the star operator to repeat a string a given number of times. When a string is multiplied by an integer, the interpreter concatenates that string to itself the specified number of times"
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Print syntax. Print accepts a comma-separated list of expressions; Python inserts a single space between each when outputting"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "Comma vs Plus. When print receives a comma-separated list, Python inserts a single space between each expression, which can be convenient but adds unwanted spaces. Using the plus operator concatenates strings exactly as written, but requires all operands to be string objects, so numbers must be converted with str()"
+            ],
+            [
+              "u5e1",
+              null,
+              "Example (Concatenation vs Comma):  Code: print('a', 'b', 1)\nprint('a' + 'b' + str(1))"
+            ]
+          ]
+        },
+        {
+          "update": 6,
+          "generator": "llm",
+          "elements": [
+            [
+              "u6e0",
+              null,
+              "User input. The input() function pauses execution and displays a prompt string inside its parentheses. When the user presses Enter, the typed characters are returned as a string value"
+            ]
+          ]
+        },
+        {
+          "update": 7,
+          "generator": "llm",
+          "elements": [
+            [
+              "u7e0",
+              null,
+              "Input returns string. The input() function returns whatever the user types as a string. That string is then bound to the variable text. When the user types a number, it is still stored as a string until explicitly converted"
+            ],
+            [
+              "u7e1",
+              null,
+              "Casting to numeric types. To work with numbers, the string must be cast to a numeric type. This is done by placing a type constructor such as int() or float() in front of input(). The conversion succeeds only if the input can be interpreted as a number"
+            ]
+          ]
+        },
+        {
+          "update": 8,
+          "generator": "llm",
+          "elements": [
+            [
+              "u8e0",
+              null,
+              "Casting input to numbers. Python\u2019s input() always returns a string, so even if the user types 5, the value is the string \"5\". To perform numeric operations you must cast the string to an int or float"
+            ]
+          ]
+        },
+        {
+          "update": 9,
+          "generator": "llm",
+          "elements": [
+            [
+              "u9e0",
+              null,
+              "Comparison operators produce Boolean values. They work on ints, floats, and strings of the same type, but comparing a string with a number raises a TypeError. The double equal sign tests equality, while the single equal sign assigns a value to a variable."
+            ],
+            [
+              "u9e1",
+              null,
+              "Equality vs assignment. The single equal sign assigns a value to a variable; the double equal sign tests whether two values are equal, yielding a Boolean result"
+            ]
+          ]
+        },
+        {
+          "update": 10,
+          "generator": "llm",
+          "elements": [
+            [
+              "u10e0",
+              null,
+              "Comparison and logical operators. Boolean values are either true or false, and you can test for inequality with the exclamation equal sign. The double equal sign tests equality, yielding a Boolean result. Logical operators such as and, or, and not operate on Boolean variables, with not inverting the truth value, and and returning true only if both operands are true, while or returning false only if both operands are false"
+            ],
+            [
+              "u10e1",
+              null,
+              "Truth tables for and, or, not: True | True | True; True | False | False; False | True | False; False | False | False"
+            ]
+          ]
+        },
+        {
+          "update": 11,
+          "generator": "llm",
+          "elements": [
+            [
+              "u11e0",
+              null,
+              "String comparison uses lexicographic ordering, so \"a\" < \"b\" is true and \"b\" > \"a\" is false. The comparison operators work on strings of the same type and return Boolean values. Comparing a string with a number raises a TypeError."
+            ],
+            [
+              "u11e1",
+              null,
+              "Branching motivation. Branching allows the program to choose different execution paths based on test results, such as deciding the next move in a maze"
+            ]
+          ]
+        },
+        {
+          "update": 12,
+          "generator": "llm",
+          "elements": [
+            [
+              "u12e0",
+              null,
+              "Wall\u2011following algorithm. The algorithm keeps the right hand on a wall and moves forward when possible. If walls surround the robot, it turns around and goes back"
+            ]
+          ]
+        },
+        {
+          "update": 13,
+          "generator": "llm",
+          "elements": [
+            [
+              "u13e0",
+              null,
+              "If statements. An if statement evaluates a condition to true or false. If true, the indented block following the if is executed; if false, that block is skipped and execution continues after it"
+            ],
+            [
+              "u13e1",
+              null,
+              "Indentation as block delimiter. Python uses indentation to delimit the code block belonging to an if statement. Typically four spaces are used, and everything indented under the if is considered part of the block"
+            ]
+          ]
+        },
+        {
+          "update": 14,
+          "generator": "llm",
+          "elements": [
+            [
+              "u14e0",
+              null,
+              "if\u2011else construct. An if\u2011else statement lets the program choose between two mutually exclusive blocks of code. If the condition inside the if evaluates to true, the indented block following the if is executed; otherwise, the block following else is executed. After one block runs, execution continues with the next statement after the entire if\u2011else construct"
+            ]
+          ]
+        },
+        {
+          "update": 15,
+          "generator": "llm",
+          "elements": [
+            [
+              "u15e0",
+              null,
+              "if\u2011elif\u2011else flow. The if\u2011elif\u2011else construct lets a program test several conditions in order. It evaluates the first condition; if true, it executes that block and skips the rest. If false, it moves to the next elif, and so on, until an else block runs if none are true"
+            ],
+            [
+              "u15e1",
+              null,
+              "first match rule. Only the first true condition is executed; later true conditions are ignored. This guarantees a single path is taken even if multiple conditions evaluate to true"
+            ]
+          ]
+        },
+        {
+          "update": 16,
+          "generator": "llm",
+          "elements": [
+            [
+              "u16e0",
+              null,
+              "Indentation and flow. Python uses indentation to delimit code blocks, so only the first block whose condition evaluates to true is executed. Nested conditionals are allowed, but the inner if is evaluated only when the outer if is true"
+            ]
+          ]
+        },
+        {
+          "update": 17,
+          "generator": "llm",
+          "elements": [
+            [
+              "u17e0",
+              null,
+              "Equality operator. Using a single equal sign in a conditional creates an assignment, which is a syntax error in Python. The interpreter highlights the line and reports a syntax error, indicating a mistake. The correct operator for comparison is the double equal sign"
+            ]
+          ]
+        },
+        {
+          "update": 18,
+          "generator": "llm",
+          "elements": [
+            [
+              "u18e0",
+              null,
+              "While loop for navigation. A while loop replaces an arbitrarily deep chain of nested if statements. The loop condition is the same as the outermost if: while the user exits right, set the background to the woods background. Inside the loop, the program repeats the prompt and the background change until the condition becomes false. This eliminates the need for an infinite number of nested ifs"
+            ]
+          ]
+        },
+        {
+          "update": 19,
+          "generator": "llm",
+          "elements": [
+            [
+              "u19e0",
+              null,
+              "While loop mechanics. A while loop starts with the keyword while followed by a condition that evaluates to true or false. The indented block that follows is executed repeatedly as long as the condition remains true. After each full pass through the block, Python checks the condition again; if it is still true, the block runs again, otherwise control moves to the statement following the loop"
+            ]
+          ]
+        },
+        {
+          "update": 20,
+          "generator": "llm",
+          "elements": [
+            [
+              "u20e0",
+              null,
+              "Loop behavior. The loop repeatedly calls input() until the user types a valid direction; if the user types an invalid option, the loop exits and prints a message that the user has left the forest"
+            ],
+            [
+              "u20e1",
+              null,
+              "Example (Loop expansion):  Steps: Count invalid inputs; Show sad face after two attempts; Allow tree cutting after more attempts. Code: # pseudo-code\ncounter=0\nwhile True:\n    choice=input(\"Go left or right?\")\n    if choice==\"left\":\n        print(\"You got out of the forest\")\n        break\n    elif choice==\"right\":\n        counter+=1\n        if counter>2:\n            print(\"Cut down trees and build a table\")\n            break\n        else:\n            print(\":(\")"
+            ]
+          ]
+        },
+        {
+          "update": 21,
+          "generator": "llm",
+          "elements": [
+            [
+              "u21e0",
+              null,
+              "Loop counter handling. When using a while loop that depends on a counter, you must first initialize the counter before the loop starts and then increment it inside the loop body. Without the increment, the loop condition never changes and the loop runs forever, printing the same value each time"
+            ],
+            [
+              "u21e1",
+              null,
+              "Example (Infinite loop illustration): If you write while True: print(0), the program will keep printing 0 forever until it is manually stopped. Code: while True:\n    print(0)"
+            ]
+          ]
+        },
+        {
+          "update": 22,
+          "generator": "llm",
+          "elements": [
+            [
+              "u22e0",
+              null,
+              "Infinite loops. Printing a single letter repeatedly creates an infinite loop that can slow the computer. To stop it, press Ctrl C (or Command C) in the console, which terminates the program and prevents further slowdown"
+            ],
+            [
+              "u22e1",
+              null,
+              "For loop shortcut. A for loop can replace a while loop that increments a counter. For example, for n in range(5): print(n) prints numbers 0 through 4, eliminating the need to initialize and increment a counter manually"
+            ]
+          ]
+        },
+        {
+          "update": 23,
+          "generator": "llm",
+          "elements": [
+            [
+              "u23e0",
+              null,
+              "Range function. The range function creates an internal sequence of numbers starting from 0 up to the specified number minus one. The loop variable takes each value in turn, starting at 0, then 1, 2, 3, and 4 for range(5). After executing the code block for a value, the loop automatically moves to the next value until the sequence ends"
+            ]
+          ]
+        },
+        {
+          "update": 24,
+          "generator": "llm",
+          "elements": [
+            [
+              "u24e0",
+              null,
+              "Customizing range. The range function requires a stop value; start defaults to 0 and step defaults to 1 unless specified. By providing two arguments you set start and stop, and by providing three you set start, stop, and step, allowing non\u2011unit increments or non\u2011zero starts"
+            ],
+            [
+              "u24e1",
+              null,
+              "Skipping values. You can skip values by setting step to 2, 3, etc., enabling loops that iterate over every other number or every third number"
+            ]
+          ]
+        },
+        {
+          "update": 25,
+          "generator": "llm",
+          "elements": [
+            [
+              "u25e0",
+              null,
+              "Range iteration. The range function iterates from the start value up to but not including the stop value, stepping by the step value. When two arguments are supplied, they are interpreted as start and stop, with step defaulting to one. Thus a loop such as for i in range(7,10): runs with i equal to 7, 8, and 9, never reaching 10"
+            ],
+            [
+              "u25e1",
+              null,
+              "Example (Summing a range): In the example, sum starts at 0. On the first iteration i is 7, so sum becomes 0+7. On the next iteration i is 8, so sum becomes 7+8."
+            ]
+          ]
+        },
+        {
+          "update": 26,
+          "generator": "llm",
+          "elements": [
+            [
+              "u26e0",
+              null,
+              "Range arguments. The range function requires integer arguments for start, stop, and step. The loop stops before reaching the stop value, as shown when 7, 8, 9 are summed and 10 is never processed"
+            ],
+            [
+              "u26e1",
+              null,
+              "Example (Summing a range):  Code: sum = 0\nfor i in range(7,10):\n    sum += i\nprint(sum)"
+            ]
+          ]
+        },
+        {
+          "update": 27,
+          "generator": "llm",
+          "elements": [
+            [
+              "u27e0",
+              null,
+              "Example (Early exit in a while loop):  Code: counter = 0\nwhile counter < 10:\n    if counter == 5:\n        break\n    counter += 1\nprint(counter)"
+            ]
+          ]
+        },
+        {
+          "update": 28,
+          "generator": "llm",
+          "elements": [
+            [
+              "u28e0",
+              null,
+              "For vs While. For loops are used when the number of iterations is known beforehand, while while loops are preferred when the number of iterations is unpredictable, such as when processing user input. Both loops can terminate early with a break statement. For loops contain an internal counter; while loops require the programmer to initialize and increment the counter manually to avoid infinite loops"
+            ]
+          ]
+        },
+        {
+          "update": 29,
+          "generator": "llm",
+          "elements": []
+        }
+      ]
+    }
+  },
+  "alerts_by_type": {
+    "LOW_ASR_SCORE": 1
+  },
+  "counts": {
+    "transcriptions": 263,
+    "window_summaries": 88,
+    "final_notes": 38,
+    "alerts": 1,
+    "dlq": 0
+  }
+}

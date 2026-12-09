@@ -1,0 +1,126 @@
+{
+  "lectures": [
+    "hypothesis",
+    "ocw6001_l01",
+    "ocw6001_l02",
+    "ocw6006_l01",
+    "ocw6006_l02"
+  ],
+  "statements": 907,
+  "with_verdict": 907,
+  "by_judge": {
+    "qwen/qwen3.8-27b": {
+      "statements": 907,
+      "unsupported": 66,
+      "unsupported_pct": 7.3,
+      "lexical check (EduStream)": {
+        "rejected": 238,
+        "rejected_pct": 26.2,
+        "precision": 0.164,
+        "recall": 0.591,
+        "rejected_but_supported": 135,
+        "unsupported_left_pct": 4.0,
+        "unsupported_left_ci": [
+          2.8,
+          5.8
+        ]
+      },
+      "LLM verifier (gpt-oss-20b)": {
+        "rejected": 62,
+        "rejected_pct": 6.8,
+        "precision": 0.565,
+        "recall": 0.53,
+        "rejected_but_supported": 10,
+        "unsupported_left_pct": 3.7,
+        "unsupported_left_ci": [
+          2.6,
+          5.2
+        ]
+      },
+      "either (lexical, then verifier)": {
+        "rejected": 270,
+        "rejected_pct": 29.8,
+        "precision": 0.196,
+        "recall": 0.803,
+        "rejected_but_supported": 143,
+        "unsupported_left_pct": 2.0,
+        "unsupported_left_ci": [
+          1.2,
+          3.5
+        ]
+      },
+      "both must reject": {
+        "rejected": 30,
+        "rejected_pct": 3.3,
+        "precision": 0.7,
+        "recall": 0.318,
+        "rejected_but_supported": 2,
+        "unsupported_left_pct": 5.1,
+        "unsupported_left_ci": [
+          3.9,
+          6.8
+        ]
+      }
+    },
+    "openai/gpt-oss-120b": {
+      "statements": 890,
+      "unsupported": 42,
+      "unsupported_pct": 4.7,
+      "lexical check (EduStream)": {
+        "rejected": 230,
+        "rejected_pct": 25.8,
+        "precision": 0.074,
+        "recall": 0.405,
+        "rejected_but_supported": 172,
+        "unsupported_left_pct": 3.8,
+        "unsupported_left_ci": [
+          2.6,
+          5.5
+        ]
+      },
+      "LLM verifier (gpt-oss-20b)": {
+        "rejected": 61,
+        "rejected_pct": 6.9,
+        "precision": 0.41,
+        "recall": 0.595,
+        "rejected_but_supported": 17,
+        "unsupported_left_pct": 2.1,
+        "unsupported_left_ci": [
+          1.3,
+          3.3
+        ]
+      },
+      "either (lexical, then verifier)": {
+        "rejected": 261,
+        "rejected_pct": 29.3,
+        "precision": 0.103,
+        "recall": 0.643,
+        "rejected_but_supported": 186,
+        "unsupported_left_pct": 2.4,
+        "unsupported_left_ci": [
+          1.5,
+          3.9
+        ]
+      },
+      "both must reject": {
+        "rejected": 30,
+        "rejected_pct": 3.4,
+        "precision": 0.5,
+        "recall": 0.357,
+        "rejected_but_supported": 3,
+        "unsupported_left_pct": 3.1,
+        "unsupported_left_ci": [
+          2.2,
+          4.5
+        ]
+      }
+    }
+  },
+  "cost": {
+    "calls": 49,
+    "tokens": 128056,
+    "tokens_per_statement": 141.2,
+    "median_call_latency_s": 1.01,
+    "share_of_daily_free_tier_per_lecture_pct": 12.8
+  }
+}

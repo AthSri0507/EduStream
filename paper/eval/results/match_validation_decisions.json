@@ -1,0 +1,202 @@
+{
+ "inspector": "assistant (Claude), 3 Dec 2026; to be confirmed by an author before it is reported",
+ "rule": "same = the stored statement is the proposed statement retained (light edits allowed); different otherwise",
+ "decisions": {
+  "0": {
+   "decision": "same",
+   "note": ""
+  },
+  "1": {
+   "decision": "same",
+   "note": ""
+  },
+  "2": {
+   "decision": "same",
+   "note": ""
+  },
+  "3": {
+   "decision": "same",
+   "note": ""
+  },
+  "4": {
+   "decision": "same",
+   "note": ""
+  },
+  "5": {
+   "decision": "same",
+   "note": ""
+  },
+  "6": {
+   "decision": "same",
+   "note": ""
+  },
+  "7": {
+   "decision": "same",
+   "note": ""
+  },
+  "8": {
+   "decision": "same",
+   "note": ""
+  },
+  "9": {
+   "decision": "same",
+   "note": ""
+  },
+  "10": {
+   "decision": "same",
+   "note": ""
+  },
+  "11": {
+   "decision": "same",
+   "note": ""
+  },
+  "12": {
+   "decision": "same",
+   "note": ""
+  },
+  "13": {
+   "decision": "same",
+   "note": ""
+  },
+  "14": {
+   "decision": "same",
+   "note": ""
+  },
+  "15": {
+   "decision": "same",
+   "note": ""
+  },
+  "16": {
+   "decision": "same",
+   "note": ""
+  },
+  "17": {
+   "decision": "different",
+   "note": "value differs (i=0 vs i=1): a different statement that the 0.8 content-word threshold treats as the same"
+  },
+  "18": {
+   "decision": "same",
+   "note": ""
+  },
+  "19": {
+   "decision": "different",
+   "note": ""
+  },
+  "20": {
+   "decision": "different",
+   "note": ""
+  },
+  "21": {
+   "decision": "different",
+   "note": ""
+  },
+  "22": {
+   "decision": "different",
+   "note": ""
+  },
+  "23": {
+   "decision": "different",
+   "note": ""
+  },
+  "24": {
+   "decision": "different",
+   "note": ""
+  },
+  "25": {
+   "decision": "different",
+   "note": ""
+  },
+  "26": {
+   "decision": "different",
+   "note": ""
+  },
+  "27": {
+   "decision": "different",
+   "note": ""
+  },
+  "28": {
+   "decision": "different",
+   "note": ""
+  },
+  "29": {
+   "decision": "different",
+   "note": ""
+  },
+  "30": {
+   "decision": "different",
+   "note": ""
+  },
+  "31": {
+   "decision": "different",
+   "note": ""
+  },
+  "32": {
+   "decision": "different",
+   "note": ""
+  },
+  "33": {
+   "decision": "different",
+   "note": ""
+  },
+  "34": {
+   "decision": "different",
+   "note": ""
+  },
+  "35": {
+   "decision": "different",
+   "note": ""
+  },
+  "36": {
+   "decision": "different",
+   "note": ""
+  },
+  "37": {
+   "decision": "different",
+   "note": ""
+  },
+  "38": {
+   "decision": "different",
+   "note": ""
+  },
+  "39": {
+   "decision": "different",
+   "note": ""
+  },
+  "40": {
+   "decision": "different",
+   "note": ""
+  },
+  "41": {
+   "decision": "different",
+   "note": ""
+  },
+  "42": {
+   "decision": "different",
+   "note": ""
+  },
+  "43": {
+   "decision": "different",
+   "note": ""
+  },
+  "44": {
+   "decision": "different",
+   "note": ""
+  },
+  "45": {
+   "decision": "different",
+   "note": ""
+  },
+  "46": {
+   "decision": "different",
+   "note": ""
+  },
+  "47": {
+   "decision": "different",
+   "note": ""
+  },
+  "48": {
+   "decision": "different",
+   "note": ""
+  }
+ }
+}

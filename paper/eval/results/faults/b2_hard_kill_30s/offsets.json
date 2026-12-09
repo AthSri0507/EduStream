@@ -1,0 +1,36 @@
+{
+ "db-sink": {
+  "final_notes:2": 8,
+  "final_notes:0": 8,
+  "final_notes:1": 8,
+  "alerts:2": 2,
+  "alerts:0": 2,
+  "alerts:1": 3,
+  "transcriptions:0": 49,
+  "transcriptions:2": 49,
+  "transcriptions:1": 49,
+  "window_summaries:2": 16,
+  "window_summaries:0": 16,
+  "window_summaries:1": 16
+ },
+ "edustream-streams": {
+  "transcriptions:0": 49,
+  "transcriptions:2": 49,
+  "transcriptions:1": 49
+ },
+ "indexer": {
+  "transcriptions:0": 49,
+  "transcriptions:2": 49,
+  "transcriptions:1": 49
+ },
+ "note-agent": {
+  "window_summaries:2": 16,
+  "window_summaries:0": 16,
+  "window_summaries:1": 16
+ },
+ "transcription-workers": {
+  "video_audio:0": 49,
+  "video_audio:2": 49,
+  "video_audio:1": 49
+ }
+}

@@ -1,0 +1,22 @@
+- Mon 23 Nov 16:41  L2 ocw6001_l01_live_1123: playing (43.1 min); small model used 0 in 24 h; this lecture needs about 73,270
+- Mon 23 Nov 17:15  L2 ocw6001_l01_live_1123b: playing (43.1 min); small model used 52,664 in 24 h; this lecture needs about 81,890
+- Mon 23 Nov 18:01  L2 ocw6001_l01_live_1123b: DONE. checks: 28/29 checks passed -> bench\results\verify_live_ocw6001_l01_live_1123b.json. small model 83,046 tokens (41.5%), verifier answered 29/37, drafts median 24.32 s, extractive drafts 0/29
+- Mon 23 Nov 18:10  L2 ocw6001_l01_live_1123b: primary judge done
+- Tue 24 Nov 17:31  L3 ocw6001_l02_live_1124: playing (43.5 min); small model used 58,360 in 24 h; this lecture needs about 100,050
+- Tue 24 Nov 18:31  L3 ocw6001_l02_live_1124: FAILED, no final topic pass within 15 minutes of the end
+- Tue 24 Nov 21:20  L3 ocw6001_l02_live_1124: cause found: Task Scheduler ran the pipeline below normal priority, so Whisper took 11.6 s per 10 s chunk (normal 2.1 s). Not usable; redo. The runner now forces normal priority and aborts on slow transcription.
+- Wed 25 Nov 22:03  L3 ocw6001_l02_live_1125: playing (43.5 min); small model used 0 in 24 h; this lecture needs about 100,050
+- Wed 25 Nov 22:49  L3 ocw6001_l02_live_1125: DONE. checks: 19/19 checks passed -> bench\results\verify_live_ocw6001_l02_live_1125.json. small model 101,557 tokens (50.8%), verifier answered 38/38, drafts median 24.94 s, extractive drafts 0/30
+- Wed 25 Nov 22:58  L3 ocw6001_l02_live_1125: primary judge done
+- Thu 26 Nov 22:21  L4 ocw6006_l01_live_1126: playing (45.6 min); small model used 68,076 in 24 h; this lecture needs about 104,880
+- Thu 26 Nov 23:09  L4 ocw6006_l01_live_1126: DONE. checks: 29/29 checks passed -> bench\results\verify_live_ocw6006_l01_live_1126.json. small model 96,494 tokens (48.2%), verifier answered 39/40, drafts median 25.0 s, extractive drafts 0/31
+- Thu 26 Nov 23:17  L4 ocw6006_l01_live_1126: primary judge done
+- Fri 27 Nov 23:27  L5 ocw6006_l02_live_1127: playing (50.3 min); small model used 0 in 24 h; this lecture needs about 115,690
+- Sat 28 Nov 00:20  L5 ocw6006_l02_live_1127: DONE. checks: 39/39 checks passed -> bench\results\verify_live_ocw6006_l02_live_1127.json. small model 113,624 tokens (56.8%), verifier answered 43/45, drafts median 24.01 s, extractive drafts 0/34
+- Sat 28 Nov 00:28  L5 ocw6006_l02_live_1127: primary judge done
+- Sat 28 Nov 23:48  L2 ocw6001_l01_live_1128: playing (43.1 min); small model used 73,906 in 24 h; this lecture needs about 99,130
+- Sun 29 Nov 00:33  L2 ocw6001_l01_live_1128: DONE. checks: 49/49 checks passed -> bench\results\verify_live_ocw6001_l01_live_1128.json. small model 99,677 tokens (49.8%), verifier answered 37/38, drafts median 23.95 s, extractive drafts 0/29
+- Sun 29 Nov 00:42  L2 ocw6001_l01_live_1128: primary judge done
+- Mon 30 Nov 11:44  L1 hypothesis_live_1130: playing (67.3 min); small model used 0 in 24 h; this lecture needs about 154,790
+- Mon 30 Nov 12:54  L1 hypothesis_live_1130: DONE. checks: 59/59 checks passed -> bench\results\verify_live_hypothesis_live_1130.json. small model 103,491 tokens (51.7%), verifier answered 44/44, drafts median 23.36 s, extractive drafts 0/45
+- Mon 30 Nov 13:00  L1 hypothesis_live_1130: primary judge done

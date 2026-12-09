@@ -1,0 +1,90 @@
+{
+  "video_id": "ocw6001_l01_live_1128",
+  "title": "Python \u00b7 Lecture 1 (Bell)",
+  "lecture_min": 43.1,
+  "tokens_by_stage": {
+    "live (gpt-oss-20b)": 46269,
+    "verifier (gpt-oss-20b)": 53408,
+    "consolidation (gpt-oss-120b)": 28589,
+    "verifier (none)": 0
+  },
+  "calls_by_stage": {
+    "live (gpt-oss-20b)": 29,
+    "verifier (gpt-oss-20b)": 37,
+    "consolidation (gpt-oss-120b)": 8,
+    "verifier (none)": 1
+  },
+  "failed_calls": {
+    "verifier": 1
+  },
+  "tokens_by_model": {
+    "gpt-oss-20b": 99677,
+    "gpt-oss-120b": 28589
+  },
+  "share_of_daily_allowance_pct": {
+    "gpt-oss-20b": 49.8,
+    "gpt-oss-120b": 14.3
+  },
+  "small_model_tokens_per_lecture_min": 2313.0,
+  "verifier": {
+    "calls": 38,
+    "answered": 37,
+    "failure_reasons": {
+      "all_failed": 1
+    },
+    "tokens": 53408,
+    "median_latency_s": 0.754
+  },
+  "delays_s": {
+    "chunk_to_transcript": {
+      "median": 2.23,
+      "p95": 3.68
+    },
+    "block_to_draft": {
+      "median": 23.95,
+      "p95": 28.94
+    },
+    "stretch_to_topic": {
+      "median": 74.22,
+      "min": 71.25,
+      "max": 76.54
+    }
+  },
+  "notes": {
+    "updates": 29,
+    "passes": 8,
+    "topics": 7,
+    "elements": 47,
+    "worked_examples": 2,
+    "glossary_terms": 7
+  },
+  "checks": {
+    "drafts": {
+      "elements_not_grounded": 2,
+      "kept_example": 1,
+      "kept_para": 44,
+      "paragraphs_dropped": 4,
+      "proposed_example": 2,
+      "proposed_para": 50,
+      "sentences_cascade": 2,
+      "sentences_filler": 10,
+      "sentences_kept": 100,
+      "sentences_proposed": 121,
+      "sentences_repeat": 1,
+      "sentences_verifier_rejected": 7
+    },
+    "topics": {
+      "drafts_carried": 20,
+      "proposed_example": 2,
+      "proposed_para": 25,
+      "sentences_filler": 2,
+      "sentences_kept": 40,
+      "sentences_proposed": 43,
+      "sentences_verifier_rejected": 1
+    },
+    "generators": {
+      "consolidated:llm": 8,
+      "update:llm": 29
+    }
+  }
+}

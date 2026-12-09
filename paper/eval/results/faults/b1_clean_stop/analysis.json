@@ -1,0 +1,451 @@
+{
+ "fault": "clean_stop",
+ "t_fault_after_session_start_s": 180.1,
+ "broker": {
+  "stop_signal_to_port_closed_s": 2.38,
+  "jvm_exit_s": 2.38,
+  "restart_command_s": 30.21,
+  "port_open_s": 45.39,
+  "restart_command_to_port_open_s": 15.18,
+  "shutdown_log": {
+   "controlled_shutdown_logged": [
+    0.14,
+    "[2026-12-03 13:54:00,244] INFO [BrokerLifecycleManager id=1] Beginning controlled shutdown. (org.apache.kafka.server.BrokerLifecycleManager)"
+   ],
+   "shutdown_completed_logged": [
+    0.39,
+    "[2026-12-03 13:54:00,493] INFO [ReplicaFetcherManager on broker 1] shutdown completed (kafka.server.ReplicaFetcherManager)"
+   ]
+  },
+  "startup_log": {
+   "jvm_start_logged": [
+    38.33,
+    "[2026-12-03 13:54:38,439] INFO [raft-expiration-reaper]: Starting (org.apache.kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)"
+   ],
+   "recovery_state": [
+    39.32,
+    "[2026-12-03 13:54:39,421] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (org.apache.kafka.server.BrokerLifecycleManager)"
+   ],
+   "running_state": [
+    40.17,
+    "[2026-12-03 13:54:40,279] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (org.apache.kafka.server.BrokerLifecycleManager)"
+   ],
+   "server_started": [
+    40.18,
+    "[2026-12-03 13:54:40,284] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)"
+   ]
+  },
+  "log_recovery_lines_after_restart": [
+   "[2026-12-03 13:54:39,438] INFO Skipping recovery of 75 logs from C:\\edustream-kafka\\single since clean shutdown file was found (kafka.log.LogManager)"
+  ],
+  "log_recovery_lines_total": 1
+ },
+ "application": {
+  "lectures": {
+   "algorithms_demaine_l2": {
+    "status": "flushed",
+    "last_chunk_sent": 47,
+    "chunks": 48
+   },
+   "algorithms_ku_l1": {
+    "status": "flushed",
+    "last_chunk_sent": 47,
+    "chunks": 48
+   },
+   "python_l1": {
+    "status": "flushed",
+    "last_chunk_sent": 47,
+    "chunks": 48
+   }
+  },
+  "components": {
+   "broker-single": {
+    "events": {},
+    "levels": {},
+    "process_starts": [],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "db-sink": {
+    "events": {
+     "started": 1,
+     "batch": 223,
+     "lag_sample_failed": 3,
+     "consumer_lag": 8
+    },
+    "levels": {
+     "info": 224,
+     "warn": 11
+    },
+    "process_starts": [
+     1796286030.834
+    ],
+    "warnings_errors": [
+     {
+      "t": 1796286250.452,
+      "event": "lag_sample_failed",
+      "level": "warn",
+      "error": "KafkaConnectionError('Connection timed out')"
+     },
+     {
+      "t": 1796286262.492,
+      "event": "lag_sample_failed",
+      "level": "warn",
+      "error": "KafkaConnectionError('Connection timed out')"
+     },
+     {
+      "t": 1796286280.606,
+      "event": "lag_sample_failed",
+      "level": "warn",
+      "error": "CoordinatorLoadInProgressError(\"OffsetFetchResponse failed for group 'transcription-workers'.\")"
+     },
+     {
+      "t": 1796286291.099,
+      "event": "consumer_lag",
+      "level": "warn"
+     },
+     {
+      "t": 1796286291.344,
+      "event": "consumer_lag",
+      "level": "warn"
+     },
+     {
+      "t": 1796286291.581,
+      "event": "consumer_lag",
+      "level": "warn"
+     },
+     {
+      "t": 1796286301.936,
+      "event": "consumer_lag",
+      "level": "warn"
+     },
+     {
+      "t": 1796286302.312,
+      "event": "consumer_lag",
+      "level": "warn"
+     },
+     {
+      "t": 1796286302.701,
+      "event": "consumer_lag",
+      "level": "warn"
+     },
+     {
+      "t": 1796286363.625,
+      "event": "consumer_lag",
+      "level": "warn"
+     },
+     {
+      "t": 1796286424.642,
+      "event": "consumer_lag",
+      "level": "warn"
+     }
+    ],
+    "warnings_errors_total": 11
+   },
+   "indexer": {
+    "events": {
+     "started": 1,
+     "batch": 145
+    },
+    "levels": {
+     "info": 146
+    },
+    "process_starts": [
+     1796286032.805
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "note-agent": {
+    "events": {
+     "started": 1,
+     "memory_rebuilt": 1,
+     "update": 18,
+     "consolidated": 6
+    },
+    "levels": {
+     "info": 26
+    },
+    "process_starts": [
+     1796286031.141
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "source-algorithms_demaine_l2": {
+    "events": {
+     "lecture_ready": 1,
+     "flushed": 1
+    },
+    "levels": {
+     "info": 2
+    },
+    "process_starts": [
+     1796286080.739
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "source-algorithms_ku_l1": {
+    "events": {
+     "lecture_ready": 1,
+     "flushed": 1
+    },
+    "levels": {
+     "info": 2
+    },
+    "process_starts": [
+     1796286079.773
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "source-python_l1": {
+    "events": {
+     "lecture_ready": 1,
+     "flushed": 1
+    },
+    "levels": {
+     "info": 2
+    },
+    "process_starts": [
+     1796286078.831
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "streams": {
+    "events": {
+     "starting": 1,
+     "state": 4,
+     "restore_start": 6,
+     "restore_end": 6
+    },
+    "levels": {
+     "info": 17
+    },
+    "process_starts": [
+     1796286031.743
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "worker-w1": {
+    "events": {
+     "loading_model": 1,
+     "started": 1,
+     "transcribed": 48,
+     "flush_forwarded": 1
+    },
+    "levels": {
+     "info": 51
+    },
+    "process_starts": [
+     1796286030.841
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "worker-w2": {
+    "events": {
+     "loading_model": 1,
+     "started": 1,
+     "transcribed": 48,
+     "flush_forwarded": 1
+    },
+    "levels": {
+     "info": 51
+    },
+    "process_starts": [
+     1796286030.945
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   },
+   "worker-w3": {
+    "events": {
+     "loading_model": 1,
+     "started": 1,
+     "transcribed": 48,
+     "flush_forwarded": 1
+    },
+    "levels": {
+     "info": 51
+    },
+    "process_starts": [
+     1796286030.87
+    ],
+    "warnings_errors": [],
+    "warnings_errors_total": 0
+   }
+  },
+  "chunk_delay_before_fault_steady_median_s": 5.16,
+  "chunk_delay_before_fault_steady_max_s": 10.32,
+  "backlog_cleared_after_fault_s (first chunk back within pre-fault max + 5 s)": 259.9,
+  "backlog_cleared_after_port_open_s": 214.5,
+  "chunk_delay_after_fault_max_s": 61.42,
+  "per_lecture": {
+   "algorithms_demaine_l2": {
+    "max_delay_s": 61.42,
+    "chunks_elevated": 26,
+    "cleared_after_fault_s": 259.9,
+    "cleared_after_port_open_s": 214.5
+   },
+   "algorithms_ku_l1": {
+    "max_delay_s": 47.27,
+    "chunks_elevated": 10,
+    "cleared_after_fault_s": 159.9,
+    "cleared_after_port_open_s": 114.5
+   },
+   "python_l1": {
+    "max_delay_s": 48.87,
+    "chunks_elevated": 12,
+    "cleared_after_fault_s": 119.9,
+    "cleared_after_port_open_s": 74.5
+   }
+  },
+  "chunks_delayed_more_than_5s_over_pre_fault_max": 48,
+  "last_elevated_chunk_due_after_fault_s": 249.9,
+  "first_transcription_after_port_open_s": 1.77,
+  "first_notebook_record_after_port_open_s": 11.95,
+  "windows_observed_by_harness": 48
+ },
+ "records": {
+  "accounting": {
+   "algorithms_demaine_l2": {
+    "status": "flushed",
+    "chunks_planned": 48,
+    "acknowledged": 48,
+    "transcribed": 48,
+    "acknowledged_not_transcribed": [],
+    "not_sent": 0,
+    "transcribed_not_in_emitted_window": [],
+    "flush_record": true
+   },
+   "algorithms_ku_l1": {
+    "status": "flushed",
+    "chunks_planned": 48,
+    "acknowledged": 48,
+    "transcribed": 48,
+    "acknowledged_not_transcribed": [],
+    "not_sent": 0,
+    "transcribed_not_in_emitted_window": [],
+    "flush_record": true
+   },
+   "python_l1": {
+    "status": "flushed",
+    "chunks_planned": 48,
+    "acknowledged": 48,
+    "transcribed": 48,
+    "acknowledged_not_transcribed": [],
+    "not_sent": 0,
+    "transcribed_not_in_emitted_window": [],
+    "flush_record": true
+   }
+  },
+  "duplicates": {
+   "notebook_update_records_more_than_once": {},
+   "notebook_pass_records_more_than_once": {},
+   "transcription_records_more_than_once": {},
+   "window_records_more_than_once": {},
+   "counts": {
+    "notebook": 24,
+    "transcriptions": 147,
+    "windows": 48
+   }
+  },
+  "ordering": {
+   "python_l1": {
+    "updates_in_offset_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "updates_increasing": true,
+    "passes_in_offset_order": [
+     0,
+     1
+    ],
+    "passes_increasing": true,
+    "draft_after_the_pass_covering_it": []
+   },
+   "algorithms_ku_l1": {
+    "updates_in_offset_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "updates_increasing": true,
+    "passes_in_offset_order": [
+     0,
+     1
+    ],
+    "passes_increasing": true,
+    "draft_after_the_pass_covering_it": []
+   },
+   "algorithms_demaine_l2": {
+    "updates_in_offset_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "updates_increasing": true,
+    "passes_in_offset_order": [
+     0,
+     1
+    ],
+    "passes_increasing": true,
+    "draft_after_the_pass_covering_it": []
+   }
+  },
+  "offsets_at_end": {
+   "db-sink": {
+    "partitions_compared": 9,
+    "committed_not_at_end": {}
+   },
+   "edustream-streams": {
+    "partitions_compared": 3,
+    "committed_not_at_end": {}
+   },
+   "indexer": {
+    "partitions_compared": 3,
+    "committed_not_at_end": {}
+   },
+   "note-agent": {
+    "partitions_compared": 3,
+    "committed_not_at_end": {}
+   },
+   "transcription-workers": {
+    "partitions_compared": 0,
+    "committed_not_at_end": {}
+   }
+  },
+  "verify_run": {
+   "passed": 39,
+   "checks": 39,
+   "not_passed": []
+  }
+ },
+ "classification": {
+  "temporary_interruption": {
+   "max_chunk_delay_s": 61.42
+  },
+  "producer_timeout": {},
+  "application_termination": {
+   "component_restarts": {},
+   "lectures_not_flushed (source aborted)": []
+  },
+  "record_loss (acknowledged by the broker, missing downstream)": "none",
+  "not_sent (source stopped before sending)": {},
+  "transcribed_but_never_windowed (window left open, no flush)": {}
+ }
+}

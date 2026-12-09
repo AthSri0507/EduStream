@@ -1,0 +1,133 @@
+[
+ {
+  "n": 1,
+  "spec": "draft_inference",
+  "t_kill": 1796294604.105,
+  "pids": [
+   7660,
+   29344
+  ],
+  "trigger": {
+   "kind": "window",
+   "video": "algorithms_ku_l1",
+   "partition": 1,
+   "offset": 2,
+   "window_start": 1796294550000,
+   "chunk_ids": [
+    6,
+    7,
+    8
+   ],
+   "completes_block": true
+  },
+  "committed_after_kill": {},
+  "t_offsets": 1796294604.133
+ },
+ {
+  "n": 2,
+  "spec": "draft_verification",
+  "t_kill": 1796294695.492,
+  "pids": [
+   36032,
+   36620
+  ],
+  "trigger": {
+   "kind": "raw",
+   "video": "algorithms_ku_l1",
+   "stage": "live",
+   "update": 1,
+   "pass_end": null,
+   "ok": true,
+   "ts": 1796294695.19,
+   "wall_s": 0.535
+  },
+  "committed_after_kill": {
+   "window_summaries:0": 3,
+   "window_summaries:2": 3,
+   "window_summaries:1": 3
+  },
+  "t_offsets": 1796294695.495
+ },
+ {
+  "n": 3,
+  "spec": "publication",
+  "t_kill": 1796294785.774,
+  "pids": [
+   18384,
+   35596
+  ],
+  "trigger": {
+   "kind": "raw",
+   "video": "python_l1",
+   "stage": "verifier",
+   "update": 2,
+   "pass_end": null,
+   "ok": true,
+   "ts": 1796294785.615,
+   "wall_s": 0.755
+  },
+  "committed_after_kill": {
+   "window_summaries:0": 9,
+   "window_summaries:2": 6,
+   "window_summaries:1": 6
+  },
+  "t_offsets": 1796294785.778
+ },
+ {
+  "n": 4,
+  "spec": "idle",
+  "t_kill": 1796294903.909,
+  "pids": [
+   19548,
+   31872
+  ],
+  "trigger": {
+   "kind": "log",
+   "event": "update",
+   "ts": 1796294878742,
+   "video_id": "python_l1",
+   "update": 3,
+   "pass_index": null,
+   "final": null,
+   "generator": "llm",
+   "records": null,
+   "partitions": null,
+   "llm_enabled": null,
+   "reason": "complete"
+  },
+  "committed_after_kill": {
+   "window_summaries:0": 12,
+   "window_summaries:2": 12,
+   "window_summaries:1": 12
+  },
+  "t_offsets": 1796294903.912
+ },
+ {
+  "n": 5,
+  "spec": "draft_inference",
+  "t_kill": 1796294965.128,
+  "pids": [
+   27236,
+   36580
+  ],
+  "trigger": {
+   "kind": "window",
+   "video": "python_l1",
+   "partition": 0,
+   "offset": 14,
+   "window_start": 1796294910000,
+   "chunk_ids": [
+    42,
+    43,
+    44
+   ],
+   "completes_block": true
+  },
+  "committed_after_kill": {
+   "window_summaries:0": 12,
+   "window_summaries:2": 12,
+   "window_summaries:1": 12
+  },
+  "t_offsets": 1796294965.131
+ }
+]

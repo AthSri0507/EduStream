@@ -1,0 +1,85 @@
+{
+  "video_id": "ocw6001_l02_live_1125",
+  "title": "Python \u00b7 Lecture 2 (Bell)",
+  "lecture_min": 43.5,
+  "tokens_by_stage": {
+    "live (gpt-oss-20b)": 46848,
+    "verifier (gpt-oss-20b)": 54709,
+    "consolidation (gpt-oss-120b)": 28487
+  },
+  "calls_by_stage": {
+    "live (gpt-oss-20b)": 30,
+    "verifier (gpt-oss-20b)": 38,
+    "consolidation (gpt-oss-120b)": 8
+  },
+  "failed_calls": {},
+  "tokens_by_model": {
+    "gpt-oss-20b": 101557,
+    "gpt-oss-120b": 28487
+  },
+  "share_of_daily_allowance_pct": {
+    "gpt-oss-20b": 50.8,
+    "gpt-oss-120b": 14.2
+  },
+  "small_model_tokens_per_lecture_min": 2335.0,
+  "verifier": {
+    "calls": 38,
+    "answered": 38,
+    "failure_reasons": {},
+    "tokens": 54709,
+    "median_latency_s": 0.74
+  },
+  "delays_s": {
+    "chunk_to_transcript": {
+      "median": 3.11,
+      "p95": 6.55
+    },
+    "block_to_draft": {
+      "median": 24.94,
+      "p95": 51.67
+    },
+    "stretch_to_topic": {
+      "median": 77.0,
+      "min": 74.97,
+      "max": 135.32
+    }
+  },
+  "notes": {
+    "updates": 30,
+    "passes": 8,
+    "topics": 9,
+    "elements": 51,
+    "worked_examples": 10,
+    "glossary_terms": 2
+  },
+  "checks": {
+    "drafts": {
+      "kept_example": 7,
+      "kept_para": 36,
+      "kept_table": 1,
+      "paragraphs_dropped": 6,
+      "proposed_example": 7,
+      "proposed_para": 38,
+      "proposed_table": 1,
+      "sentences_cascade": 1,
+      "sentences_filler": 4,
+      "sentences_kept": 86,
+      "sentences_number_unsaid": 1,
+      "sentences_proposed": 104,
+      "sentences_verifier_rejected": 11
+    },
+    "topics": {
+      "drafts_carried": 7,
+      "elements_not_grounded": 1,
+      "proposed_example": 9,
+      "proposed_para": 29,
+      "sentences_kept": 49,
+      "sentences_proposed": 49
+    },
+    "generators": {
+      "consolidated:fallback": 1,
+      "consolidated:llm": 7,
+      "update:llm": 30
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "fixed_settings": {
+    "MIN_SIMILARITY": 0.55,
+    "RRF_K": 60,
+    "TOP_EACH": 20
+  },
+  "bm25": {
+    "n": 30,
+    "recall@5": 0.967,
+    "recall@5_paraphrase": 0.923,
+    "mrr": 0.883
+  },
+  "threshold": {
+    "0.00": {
+      "vector": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.901
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.944
+      }
+    },
+    "0.40": {
+      "vector": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.901
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.944
+      }
+    },
+    "0.45": {
+      "vector": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.901
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.944
+      }
+    },
+    "0.50": {
+      "vector": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.901
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.944
+      }
+    },
+    "0.55": {
+      "vector": {
+        "n": 30,
+        "recall@5": 0.967,
+        "recall@5_paraphrase": 0.923,
+        "mrr": 0.89
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.944
+      }
+    },
+    "0.60": {
+      "vector": {
+        "n": 30,
+        "recall@5": 0.967,
+        "recall@5_paraphrase": 0.923,
+        "mrr": 0.89
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.961
+      }
+    },
+    "0.65": {
+      "vector": {
+        "n": 30,
+        "recall@5": 0.967,
+        "recall@5_paraphrase": 0.923,
+        "mrr": 0.89
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.961
+      }
+    },
+    "0.70": {
+      "vector": {
+        "n": 30,
+        "recall@5": 0.9,
+        "recall@5_paraphrase": 0.846,
+        "mrr": 0.823
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.961
+      }
+    },
+    "0.75": {
+      "vector": {
+        "n": 30,
+        "recall@5": 0.8,
+        "recall@5_paraphrase": 0.692,
+        "mrr": 0.723
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.922
+      }
+    },
+    "0.80": {
+      "vector": {
+        "n": 30,
+        "recall@5": 0.3,
+        "recall@5_paraphrase": 0.308,
+        "mrr": 0.283
+      },
+      "hybrid": {
+        "n": 30,
+        "recall@5": 0.967,
+        "recall@5_paraphrase": 0.923,
+        "mrr": 0.928
+      }
+    }
+  },
+  "rrf_k": {
+    "1": {
+      "n": 30,
+      "recall@5": 0.967,
+      "recall@5_paraphrase": 0.923,
+      "mrr": 0.933
+    },
+    "10": {
+      "n": 30,
+      "recall@5": 1.0,
+      "recall@5_paraphrase": 1.0,
+      "mrr": 0.961
+    },
+    "30": {
+      "n": 30,
+      "recall@5": 1.0,
+      "recall@5_paraphrase": 1.0,
+      "mrr": 0.944
+    },
+    "60": {
+      "n": 30,
+      "recall@5": 1.0,
+      "recall@5_paraphrase": 1.0,
+      "mrr": 0.944
+    },
+    "100": {
+      "n": 30,
+      "recall@5": 1.0,
+      "recall@5_paraphrase": 1.0,
+      "mrr": 0.944
+    }
+  },
+  "cross_lecture": {
+    "tune algorithms_ku_l1 -> test python_l1": {
+      "chosen_threshold": 0.8,
+      "tune": {
+        "n": 10,
+        "recall@5": 0.9,
+        "recall@5_paraphrase": 0.8,
+        "mrr": 0.9
+      },
+      "test": {
+        "n": 20,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.942
+      },
+      "test_at_0.55": {
+        "n": 20,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.975
+      }
+    },
+    "tune python_l1 -> test algorithms_ku_l1": {
+      "chosen_threshold": 0.6,
+      "tune": {
+        "n": 20,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 1.0
+      },
+      "test": {
+        "n": 10,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.883
+      },
+      "test_at_0.55": {
+        "n": 10,
+        "recall@5": 1.0,
+        "recall@5_paraphrase": 1.0,
+        "mrr": 0.883
+      }
+    }
+  }
+}

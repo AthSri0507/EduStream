@@ -1,0 +1,1772 @@
+{
+ "b1_clean_stop": {
+  "fault": "clean_stop",
+  "t_fault_after_session_start_s": 180.1,
+  "broker": {
+   "stop_signal_to_port_closed_s": 2.38,
+   "jvm_exit_s": 2.38,
+   "restart_command_s": 30.21,
+   "port_open_s": 45.39,
+   "restart_command_to_port_open_s": 15.18,
+   "shutdown_log": {
+    "controlled_shutdown_logged": [
+     0.14,
+     "[2026-12-03 13:54:00,244] INFO [BrokerLifecycleManager id=1] Beginning controlled shutdown. (org.apache.kafka.server.BrokerLifecycleManager)"
+    ],
+    "shutdown_completed_logged": [
+     0.39,
+     "[2026-12-03 13:54:00,493] INFO [ReplicaFetcherManager on broker 1] shutdown completed (kafka.server.ReplicaFetcherManager)"
+    ]
+   },
+   "startup_log": {
+    "jvm_start_logged": [
+     38.33,
+     "[2026-12-03 13:54:38,439] INFO [raft-expiration-reaper]: Starting (org.apache.kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)"
+    ],
+    "recovery_state": [
+     39.32,
+     "[2026-12-03 13:54:39,421] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (org.apache.kafka.server.BrokerLifecycleManager)"
+    ],
+    "running_state": [
+     40.17,
+     "[2026-12-03 13:54:40,279] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (org.apache.kafka.server.BrokerLifecycleManager)"
+    ],
+    "server_started": [
+     40.18,
+     "[2026-12-03 13:54:40,284] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)"
+    ]
+   },
+   "log_recovery_lines_after_restart": [
+    "[2026-12-03 13:54:39,438] INFO Skipping recovery of 75 logs from C:\\edustream-kafka\\single since clean shutdown file was found (kafka.log.LogManager)"
+   ],
+   "log_recovery_lines_total": 1
+  },
+  "application": {
+   "lectures": {
+    "algorithms_demaine_l2": {
+     "status": "flushed",
+     "last_chunk_sent": 47,
+     "chunks": 48
+    },
+    "algorithms_ku_l1": {
+     "status": "flushed",
+     "last_chunk_sent": 47,
+     "chunks": 48
+    },
+    "python_l1": {
+     "status": "flushed",
+     "last_chunk_sent": 47,
+     "chunks": 48
+    }
+   },
+   "components": {
+    "broker-single": {
+     "events": {},
+     "levels": {},
+     "process_starts": [],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "db-sink": {
+     "events": {
+      "started": 1,
+      "batch": 223,
+      "lag_sample_failed": 3,
+      "consumer_lag": 8
+     },
+     "levels": {
+      "info": 224,
+      "warn": 11
+     },
+     "process_starts": [
+      1796286030.834
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796286250.452,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796286262.492,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796286280.606,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "CoordinatorLoadInProgressError(\"OffsetFetchResponse failed for group 'transcription-workers'.\")"
+      },
+      {
+       "t": 1796286291.099,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796286291.344,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796286291.581,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796286301.936,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796286302.312,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796286302.701,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796286363.625,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796286424.642,
+       "event": "consumer_lag",
+       "level": "warn"
+      }
+     ],
+     "warnings_errors_total": 11
+    },
+    "indexer": {
+     "events": {
+      "started": 1,
+      "batch": 145
+     },
+     "levels": {
+      "info": 146
+     },
+     "process_starts": [
+      1796286032.805
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "note-agent": {
+     "events": {
+      "started": 1,
+      "memory_rebuilt": 1,
+      "update": 18,
+      "consolidated": 6
+     },
+     "levels": {
+      "info": 26
+     },
+     "process_starts": [
+      1796286031.141
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "source-algorithms_demaine_l2": {
+     "events": {
+      "lecture_ready": 1,
+      "flushed": 1
+     },
+     "levels": {
+      "info": 2
+     },
+     "process_starts": [
+      1796286080.739
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "source-algorithms_ku_l1": {
+     "events": {
+      "lecture_ready": 1,
+      "flushed": 1
+     },
+     "levels": {
+      "info": 2
+     },
+     "process_starts": [
+      1796286079.773
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "source-python_l1": {
+     "events": {
+      "lecture_ready": 1,
+      "flushed": 1
+     },
+     "levels": {
+      "info": 2
+     },
+     "process_starts": [
+      1796286078.831
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "streams": {
+     "events": {
+      "starting": 1,
+      "state": 4,
+      "restore_start": 6,
+      "restore_end": 6
+     },
+     "levels": {
+      "info": 17
+     },
+     "process_starts": [
+      1796286031.743
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "worker-w1": {
+     "events": {
+      "loading_model": 1,
+      "started": 1,
+      "transcribed": 48,
+      "flush_forwarded": 1
+     },
+     "levels": {
+      "info": 51
+     },
+     "process_starts": [
+      1796286030.841
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "worker-w2": {
+     "events": {
+      "loading_model": 1,
+      "started": 1,
+      "transcribed": 48,
+      "flush_forwarded": 1
+     },
+     "levels": {
+      "info": 51
+     },
+     "process_starts": [
+      1796286030.945
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "worker-w3": {
+     "events": {
+      "loading_model": 1,
+      "started": 1,
+      "transcribed": 48,
+      "flush_forwarded": 1
+     },
+     "levels": {
+      "info": 51
+     },
+     "process_starts": [
+      1796286030.87
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    }
+   },
+   "chunk_delay_before_fault_steady_median_s": 5.16,
+   "chunk_delay_before_fault_steady_max_s": 10.32,
+   "backlog_cleared_after_fault_s (first chunk back within pre-fault max + 5 s)": 259.9,
+   "backlog_cleared_after_port_open_s": 214.5,
+   "chunk_delay_after_fault_max_s": 61.42,
+   "per_lecture": {
+    "algorithms_demaine_l2": {
+     "max_delay_s": 61.42,
+     "chunks_elevated": 26,
+     "cleared_after_fault_s": 259.9,
+     "cleared_after_port_open_s": 214.5
+    },
+    "algorithms_ku_l1": {
+     "max_delay_s": 47.27,
+     "chunks_elevated": 10,
+     "cleared_after_fault_s": 159.9,
+     "cleared_after_port_open_s": 114.5
+    },
+    "python_l1": {
+     "max_delay_s": 48.87,
+     "chunks_elevated": 12,
+     "cleared_after_fault_s": 119.9,
+     "cleared_after_port_open_s": 74.5
+    }
+   },
+   "chunks_delayed_more_than_5s_over_pre_fault_max": 48,
+   "last_elevated_chunk_due_after_fault_s": 249.9,
+   "first_transcription_after_port_open_s": 1.77,
+   "first_notebook_record_after_port_open_s": 11.95,
+   "windows_observed_by_harness": 48
+  },
+  "records": {
+   "accounting": {
+    "algorithms_demaine_l2": {
+     "status": "flushed",
+     "chunks_planned": 48,
+     "acknowledged": 48,
+     "transcribed": 48,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 0,
+     "transcribed_not_in_emitted_window": [],
+     "flush_record": true
+    },
+    "algorithms_ku_l1": {
+     "status": "flushed",
+     "chunks_planned": 48,
+     "acknowledged": 48,
+     "transcribed": 48,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 0,
+     "transcribed_not_in_emitted_window": [],
+     "flush_record": true
+    },
+    "python_l1": {
+     "status": "flushed",
+     "chunks_planned": 48,
+     "acknowledged": 48,
+     "transcribed": 48,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 0,
+     "transcribed_not_in_emitted_window": [],
+     "flush_record": true
+    }
+   },
+   "duplicates": {
+    "notebook_update_records_more_than_once": {},
+    "notebook_pass_records_more_than_once": {},
+    "transcription_records_more_than_once": {},
+    "window_records_more_than_once": {},
+    "counts": {
+     "notebook": 24,
+     "transcriptions": 147,
+     "windows": 48
+    }
+   },
+   "ordering": {
+    "python_l1": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0,
+      1
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    },
+    "algorithms_ku_l1": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0,
+      1
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    },
+    "algorithms_demaine_l2": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0,
+      1
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    }
+   },
+   "offsets_at_end": {
+    "db-sink": {
+     "partitions_compared": 9,
+     "committed_not_at_end": {}
+    },
+    "edustream-streams": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "indexer": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "note-agent": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "transcription-workers": {
+     "partitions_compared": 0,
+     "committed_not_at_end": {}
+    }
+   },
+   "verify_run": {
+    "passed": 39,
+    "checks": 39,
+    "not_passed": []
+   }
+  },
+  "classification": {
+   "temporary_interruption": {
+    "max_chunk_delay_s": 61.42
+   },
+   "producer_timeout": {},
+   "application_termination": {
+    "component_restarts": {},
+    "lectures_not_flushed (source aborted)": []
+   },
+   "record_loss (acknowledged by the broker, missing downstream)": "none",
+   "not_sent (source stopped before sending)": {},
+   "transcribed_but_never_windowed (window left open, no flush)": {}
+  }
+ },
+ "b2_hard_kill_30s": {
+  "fault": "hard_kill",
+  "t_fault_after_session_start_s": 180.1,
+  "broker": {
+   "stop_signal_to_port_closed_s": 2.45,
+   "jvm_exit_s": 2.45,
+   "restart_command_s": 30.32,
+   "port_open_s": 55.59,
+   "restart_command_to_port_open_s": 25.26,
+   "shutdown_log": {
+    "controlled_shutdown_logged": null,
+    "shutdown_completed_logged": null
+   },
+   "startup_log": {
+    "jvm_start_logged": [
+     39.52,
+     "[2026-12-03 15:46:09,594] INFO [raft-expiration-reaper]: Starting (org.apache.kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)"
+    ],
+    "recovery_state": [
+     50.71,
+     "[2026-12-03 15:46:20,780] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (org.apache.kafka.server.BrokerLifecycleManager)"
+    ],
+    "running_state": [
+     50.79,
+     "[2026-12-03 15:46:20,861] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (org.apache.kafka.server.BrokerLifecycleManager)"
+    ],
+    "server_started": [
+     50.79,
+     "[2026-12-03 15:46:20,863] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)"
+    ]
+   },
+   "log_recovery_lines_after_restart": [
+    "[2026-12-03 15:46:10,766] INFO Recovering 75 logs from C:\\edustream-kafka\\single since no clean shutdown file was found (kafka.log.LogManager)"
+   ],
+   "log_recovery_lines_total": 1
+  },
+  "application": {
+   "lectures": {
+    "algorithms_demaine_l2": {
+     "status": "flushed",
+     "last_chunk_sent": 47,
+     "chunks": 48
+    },
+    "algorithms_ku_l1": {
+     "status": "flushed",
+     "last_chunk_sent": 47,
+     "chunks": 48
+    },
+    "python_l1": {
+     "status": "flushed",
+     "last_chunk_sent": 47,
+     "chunks": 48
+    }
+   },
+   "components": {
+    "broker-single": {
+     "events": {},
+     "levels": {},
+     "process_starts": [],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "db-sink": {
+     "events": {
+      "started": 1,
+      "batch": 217,
+      "lag_sample_failed": 3,
+      "consumer_lag": 6
+     },
+     "levels": {
+      "info": 218,
+      "warn": 9
+     },
+     "process_starts": [
+      1796292706.98
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796292940.523,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796292950.684,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796292973.949,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796292991.852,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796292992.075,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796292992.418,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796293023.075,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796293023.296,
+       "event": "consumer_lag",
+       "level": "warn"
+      },
+      {
+       "t": 1796293109.449,
+       "event": "consumer_lag",
+       "level": "warn"
+      }
+     ],
+     "warnings_errors_total": 9
+    },
+    "indexer": {
+     "events": {
+      "started": 1,
+      "batch": 142
+     },
+     "levels": {
+      "info": 143
+     },
+     "process_starts": [
+      1796292709.294
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "note-agent": {
+     "events": {
+      "started": 1,
+      "memory_rebuilt": 1,
+      "update": 18,
+      "consolidated": 6
+     },
+     "levels": {
+      "info": 26
+     },
+     "process_starts": [
+      1796292707.133
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "source-algorithms_demaine_l2": {
+     "events": {
+      "lecture_ready": 1,
+      "flushed": 1
+     },
+     "levels": {
+      "info": 2
+     },
+     "process_starts": [
+      1796292759.985
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "source-algorithms_ku_l1": {
+     "events": {
+      "lecture_ready": 1,
+      "flushed": 1
+     },
+     "levels": {
+      "info": 2
+     },
+     "process_starts": [
+      1796292759.327
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "source-python_l1": {
+     "events": {
+      "lecture_ready": 1,
+      "flushed": 1
+     },
+     "levels": {
+      "info": 2
+     },
+     "process_starts": [
+      1796292758.176
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "streams": {
+     "events": {
+      "starting": 1,
+      "state": 4,
+      "restore_start": 6,
+      "restore_end": 6
+     },
+     "levels": {
+      "info": 17
+     },
+     "process_starts": [
+      1796292707.933
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "worker-w1": {
+     "events": {
+      "loading_model": 1,
+      "started": 1,
+      "transcribed": 48,
+      "flush_forwarded": 1
+     },
+     "levels": {
+      "info": 51
+     },
+     "process_starts": [
+      1796292707.266
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "worker-w2": {
+     "events": {
+      "loading_model": 1,
+      "started": 1,
+      "transcribed": 48,
+      "flush_forwarded": 1
+     },
+     "levels": {
+      "info": 51
+     },
+     "process_starts": [
+      1796292707.259
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "worker-w3": {
+     "events": {
+      "loading_model": 1,
+      "started": 1,
+      "transcribed": 48,
+      "flush_forwarded": 1
+     },
+     "levels": {
+      "info": 51
+     },
+     "process_starts": [
+      1796292707.234
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    }
+   },
+   "chunk_delay_before_fault_steady_median_s": 5.18,
+   "chunk_delay_before_fault_steady_max_s": 10.71,
+   "backlog_cleared_after_fault_s (first chunk back within pre-fault max + 5 s)": 239.9,
+   "backlog_cleared_after_port_open_s": 184.3,
+   "chunk_delay_after_fault_max_s": 65.61,
+   "per_lecture": {
+    "algorithms_demaine_l2": {
+     "max_delay_s": 65.61,
+     "chunks_elevated": 23,
+     "cleared_after_fault_s": 239.9,
+     "cleared_after_port_open_s": 184.3
+    },
+    "algorithms_ku_l1": {
+     "max_delay_s": 46.62,
+     "chunks_elevated": 20,
+     "cleared_after_fault_s": 209.9,
+     "cleared_after_port_open_s": 154.3
+    },
+    "python_l1": {
+     "max_delay_s": 58.63,
+     "chunks_elevated": 16,
+     "cleared_after_fault_s": 169.9,
+     "cleared_after_port_open_s": 114.3
+    }
+   },
+   "chunks_delayed_more_than_5s_over_pre_fault_max": 59,
+   "last_elevated_chunk_due_after_fault_s": 229.9,
+   "first_transcription_after_port_open_s": 0.97,
+   "first_notebook_record_after_port_open_s": 6.64,
+   "windows_observed_by_harness": 48
+  },
+  "records": {
+   "accounting": {
+    "algorithms_demaine_l2": {
+     "status": "flushed",
+     "chunks_planned": 48,
+     "acknowledged": 48,
+     "transcribed": 48,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 0,
+     "transcribed_not_in_emitted_window": [],
+     "flush_record": true
+    },
+    "algorithms_ku_l1": {
+     "status": "flushed",
+     "chunks_planned": 48,
+     "acknowledged": 48,
+     "transcribed": 48,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 0,
+     "transcribed_not_in_emitted_window": [],
+     "flush_record": true
+    },
+    "python_l1": {
+     "status": "flushed",
+     "chunks_planned": 48,
+     "acknowledged": 48,
+     "transcribed": 48,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 0,
+     "transcribed_not_in_emitted_window": [],
+     "flush_record": true
+    }
+   },
+   "duplicates": {
+    "notebook_update_records_more_than_once": {},
+    "notebook_pass_records_more_than_once": {},
+    "transcription_records_more_than_once": {},
+    "window_records_more_than_once": {},
+    "counts": {
+     "notebook": 24,
+     "transcriptions": 147,
+     "windows": 48
+    }
+   },
+   "ordering": {
+    "python_l1": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0,
+      1
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    },
+    "algorithms_ku_l1": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0,
+      1
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    },
+    "algorithms_demaine_l2": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0,
+      1
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    }
+   },
+   "offsets_at_end": {
+    "db-sink": {
+     "partitions_compared": 9,
+     "committed_not_at_end": {}
+    },
+    "edustream-streams": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "indexer": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "note-agent": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "transcription-workers": {
+     "partitions_compared": 0,
+     "committed_not_at_end": {}
+    }
+   },
+   "verify_run": {
+    "passed": 39,
+    "checks": 39,
+    "not_passed": []
+   }
+  },
+  "classification": {
+   "temporary_interruption": {
+    "max_chunk_delay_s": 65.61
+   },
+   "producer_timeout": {},
+   "application_termination": {
+    "component_restarts": {},
+    "lectures_not_flushed (source aborted)": []
+   },
+   "record_loss (acknowledged by the broker, missing downstream)": "none",
+   "not_sent (source stopped before sending)": {},
+   "transcribed_but_never_windowed (window left open, no flush)": {}
+  }
+ },
+ "b3_hard_kill_150s": {
+  "fault": "hard_kill",
+  "t_fault_after_session_start_s": 180.1,
+  "broker": {
+   "stop_signal_to_port_closed_s": 2.45,
+   "jvm_exit_s": 2.45,
+   "restart_command_s": 150.51,
+   "port_open_s": 177.82,
+   "restart_command_to_port_open_s": 27.3,
+   "shutdown_log": {
+    "controlled_shutdown_logged": null,
+    "shutdown_completed_logged": null
+   },
+   "startup_log": {
+    "jvm_start_logged": [
+     159.74,
+     "[2026-12-03 15:59:39,829] INFO [raft-expiration-reaper]: Starting (org.apache.kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)"
+    ],
+    "recovery_state": [
+     170.74,
+     "[2026-12-03 15:59:50,827] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (org.apache.kafka.server.BrokerLifecycleManager)"
+    ],
+    "running_state": [
+     170.82,
+     "[2026-12-03 15:59:50,915] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (org.apache.kafka.server.BrokerLifecycleManager)"
+    ],
+    "server_started": [
+     170.83,
+     "[2026-12-03 15:59:50,919] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)"
+    ]
+   },
+   "log_recovery_lines_after_restart": [
+    "[2026-12-03 15:59:40,845] INFO Recovering 75 logs from C:\\edustream-kafka\\single since no clean shutdown file was found (kafka.log.LogManager)"
+   ],
+   "log_recovery_lines_total": 1
+  },
+  "application": {
+   "lectures": {
+    "algorithms_demaine_l2": {
+     "status": "aborted",
+     "last_chunk_sent": 17,
+     "chunks": 48
+    },
+    "algorithms_ku_l1": {
+     "status": "aborted",
+     "last_chunk_sent": 17,
+     "chunks": 48
+    },
+    "python_l1": {
+     "status": "aborted",
+     "last_chunk_sent": 17,
+     "chunks": 48
+    }
+   },
+   "components": {
+    "broker-single": {
+     "events": {},
+     "levels": {},
+     "process_starts": [],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "db-sink": {
+     "events": {
+      "started": 1,
+      "batch": 75,
+      "lag_sample_failed": 6
+     },
+     "levels": {
+      "info": 76,
+      "warn": 6
+     },
+     "process_starts": [
+      1796293405.879
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796293630.536,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796293642.502,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796293666.368,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796293694.382,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796293727.572,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      },
+      {
+       "t": 1796293758.079,
+       "event": "lag_sample_failed",
+       "level": "warn",
+       "error": "KafkaConnectionError('Connection timed out')"
+      }
+     ],
+     "warnings_errors_total": 6
+    },
+    "indexer": {
+     "events": {
+      "started": 1,
+      "batch": 54
+     },
+     "levels": {
+      "info": 55
+     },
+     "process_starts": [
+      1796293407.713
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "note-agent": {
+     "events": {
+      "started": 1,
+      "memory_rebuilt": 1,
+      "update": 6
+     },
+     "levels": {
+      "info": 8
+     },
+     "process_starts": [
+      1796293406.107
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "source-algorithms_demaine_l2": {
+     "events": {
+      "lecture_ready": 1,
+      "produce_failed": 1
+     },
+     "levels": {
+      "info": 1,
+      "error": 1
+     },
+     "process_starts": [
+      1796293456.33
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796293750.237,
+       "event": "produce_failed",
+       "level": "error",
+       "error": "send to video_audio failed: KafkaTimeoutError: KafkaTimeoutError: Expiring 1 record(s) for TopicPartition(topic='video_audio', partition=2): 120187 ms has passed since batch creation",
+       "video_id": "algorithms_demaine_l2"
+      }
+     ],
+     "warnings_errors_total": 1
+    },
+    "source-algorithms_ku_l1": {
+     "events": {
+      "lecture_ready": 1,
+      "produce_failed": 1
+     },
+     "levels": {
+      "info": 1,
+      "error": 1
+     },
+     "process_starts": [
+      1796293455.46
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796293750.211,
+       "event": "produce_failed",
+       "level": "error",
+       "error": "send to video_audio failed: KafkaTimeoutError: KafkaTimeoutError: Expiring 1 record(s) for TopicPartition(topic='video_audio', partition=1): 120157 ms has passed since batch creation",
+       "video_id": "algorithms_ku_l1"
+      }
+     ],
+     "warnings_errors_total": 1
+    },
+    "source-python_l1": {
+     "events": {
+      "lecture_ready": 1,
+      "produce_failed": 1
+     },
+     "levels": {
+      "info": 1,
+      "error": 1
+     },
+     "process_starts": [
+      1796293454.587
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796293750.211,
+       "event": "produce_failed",
+       "level": "error",
+       "error": "send to video_audio failed: KafkaTimeoutError: KafkaTimeoutError: Expiring 1 record(s) for TopicPartition(topic='video_audio', partition=0): 120139 ms has passed since batch creation",
+       "video_id": "python_l1"
+      }
+     ],
+     "warnings_errors_total": 1
+    },
+    "streams": {
+     "events": {
+      "starting": 1,
+      "state": 4,
+      "restore_start": 6,
+      "restore_end": 6
+     },
+     "levels": {
+      "info": 17
+     },
+     "process_starts": [
+      1796293406.695
+     ],
+     "warnings_errors": [],
+     "warnings_errors_total": 0
+    },
+    "worker-w1": {
+     "events": {
+      "loading_model": 3,
+      "started": 2,
+      "transcribed": 18,
+      "produce_failed_exiting": 1
+     },
+     "levels": {
+      "info": 23,
+      "error": 1
+     },
+     "process_starts": [
+      1796293405.775,
+      1796293747.842,
+      1796293782.65
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796293743.991,
+       "event": "produce_failed_exiting",
+       "level": "error",
+       "error": "send to transcriptions failed: KafkaTimeoutError: KafkaTimeoutError: Expiring 1 record(s) for TopicPartition(topic='transcriptions', partition=0): 120000 ms has passed since batch creation"
+      }
+     ],
+     "warnings_errors_total": 1
+    },
+    "worker-w2": {
+     "events": {
+      "loading_model": 3,
+      "started": 2,
+      "transcribed": 18,
+      "produce_failed_exiting": 1
+     },
+     "levels": {
+      "info": 23,
+      "error": 1
+     },
+     "process_starts": [
+      1796293405.858,
+      1796293748.016,
+      1796293782.649
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796293744.272,
+       "event": "produce_failed_exiting",
+       "level": "error",
+       "error": "send to transcriptions failed: KafkaTimeoutError: KafkaTimeoutError: Expiring 1 record(s) for TopicPartition(topic='transcriptions', partition=1): 120000 ms has passed since batch creation"
+      }
+     ],
+     "warnings_errors_total": 1
+    },
+    "worker-w3": {
+     "events": {
+      "loading_model": 3,
+      "started": 2,
+      "transcribed": 18,
+      "produce_failed_exiting": 1
+     },
+     "levels": {
+      "info": 23,
+      "error": 1
+     },
+     "process_starts": [
+      1796293405.913,
+      1796293750.516,
+      1796293785.151
+     ],
+     "warnings_errors": [
+      {
+       "t": 1796293746.694,
+       "event": "produce_failed_exiting",
+       "level": "error",
+       "error": "send to transcriptions failed: KafkaTimeoutError: KafkaTimeoutError: Expiring 1 record(s) for TopicPartition(topic='transcriptions', partition=2): 120000 ms has passed since batch creation"
+      }
+     ],
+     "warnings_errors_total": 1
+    }
+   },
+   "chunk_delay_before_fault_steady_median_s": 5.15,
+   "chunk_delay_before_fault_steady_max_s": 10.1,
+   "backlog_cleared_after_fault_s (first chunk back within pre-fault max + 5 s)": null,
+   "backlog_cleared_after_port_open_s": null,
+   "chunk_delay_after_fault_max_s": 188.09,
+   "per_lecture": {
+    "algorithms_demaine_l2": {
+     "max_delay_s": 188.09,
+     "chunks_elevated": 1,
+     "cleared_after_fault_s": null,
+     "cleared_after_port_open_s": null
+    },
+    "algorithms_ku_l1": {
+     "max_delay_s": 186.56,
+     "chunks_elevated": 1,
+     "cleared_after_fault_s": null,
+     "cleared_after_port_open_s": null
+    },
+    "python_l1": {
+     "max_delay_s": 184.92,
+     "chunks_elevated": 1,
+     "cleared_after_fault_s": null,
+     "cleared_after_port_open_s": null
+    }
+   },
+   "chunks_delayed_more_than_5s_over_pre_fault_max": 3,
+   "last_elevated_chunk_due_after_fault_s": -0.1,
+   "first_transcription_after_port_open_s": 7.01,
+   "first_notebook_record_after_port_open_s": 87.43,
+   "windows_observed_by_harness": 15
+  },
+  "records": {
+   "accounting": {
+    "algorithms_demaine_l2": {
+     "status": "aborted",
+     "chunks_planned": 48,
+     "acknowledged": 18,
+     "transcribed": 18,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 30,
+     "transcribed_not_in_emitted_window": [
+      15,
+      16,
+      17
+     ],
+     "flush_record": false
+    },
+    "algorithms_ku_l1": {
+     "status": "aborted",
+     "chunks_planned": 48,
+     "acknowledged": 18,
+     "transcribed": 18,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 30,
+     "transcribed_not_in_emitted_window": [
+      15,
+      16,
+      17
+     ],
+     "flush_record": false
+    },
+    "python_l1": {
+     "status": "aborted",
+     "chunks_planned": 48,
+     "acknowledged": 18,
+     "transcribed": 18,
+     "acknowledged_not_transcribed": [],
+     "not_sent": 30,
+     "transcribed_not_in_emitted_window": [
+      15,
+      16,
+      17
+     ],
+     "flush_record": false
+    }
+   },
+   "duplicates": {
+    "notebook_update_records_more_than_once": {},
+    "notebook_pass_records_more_than_once": {},
+    "transcription_records_more_than_once": {},
+    "window_records_more_than_once": {},
+    "counts": {
+     "notebook": 6,
+     "transcriptions": 54,
+     "windows": 15
+    }
+   },
+   "ordering": {
+    "python_l1": {
+     "updates_in_offset_order": [
+      0,
+      1
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    },
+    "algorithms_ku_l1": {
+     "updates_in_offset_order": [
+      0,
+      1
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    },
+    "algorithms_demaine_l2": {
+     "updates_in_offset_order": [
+      0,
+      1
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    }
+   },
+   "offsets_at_end": {
+    "db-sink": {
+     "partitions_compared": 9,
+     "committed_not_at_end": {}
+    },
+    "edustream-streams": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "indexer": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "note-agent": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "transcription-workers": {
+     "partitions_compared": 0,
+     "committed_not_at_end": {}
+    }
+   },
+   "verify_run": {
+    "passed": 23,
+    "checks": 39,
+    "not_passed": [
+     "[FAIL] algorithms_demaine_l2: flush forwarded once: 0 flush record(s) in transcriptions",
+     "[FAIL] algorithms_demaine_l2: complete: 15/18 chunks across 5 windows",
+     "[FAIL] algorithms_demaine_l2: last window closed by its own flush: emitted None ms after the flush's event time",
+     "[FAIL] algorithms_demaine_l2: consolidation passes 0..n-1, each once, back to back: 0 passes, 0 records: ",
+     "[FAIL] algorithms_demaine_l2: finished once, by the last pass, covering all live notes: 0 final pass(es); notes reach 150 s, last cut 0 s",
+     "[FAIL] algorithms_ku_l1: flush forwarded once: 0 flush record(s) in transcriptions",
+     "[FAIL] algorithms_ku_l1: complete: 15/18 chunks across 5 windows",
+     "[FAIL] algorithms_ku_l1: last window closed by its own flush: emitted None ms after the flush's event time",
+     "[FAIL] algorithms_ku_l1: consolidation passes 0..n-1, each once, back to back: 0 passes, 0 records: ",
+     "[FAIL] algorithms_ku_l1: finished once, by the last pass, covering all live notes: 0 final pass(es); notes reach 150 s, last cut 0 s",
+     "[FAIL] python_l1: flush forwarded once: 0 flush record(s) in transcriptions",
+     "[FAIL] python_l1: complete: 15/18 chunks across 5 windows",
+     "[FAIL] python_l1: last window closed by its own flush: emitted None ms after the flush's event time",
+     "[FAIL] python_l1: consolidation passes 0..n-1, each once, back to back: 0 passes, 0 records: ",
+     "[FAIL] python_l1: finished once, by the last pass, covering all live notes: 0 final pass(es); notes reach 150 s, last cut 0 s",
+     "[FAIL] db: no draft left in the search index of a finished lecture: 6 draft rows"
+    ]
+   }
+  },
+  "classification": {
+   "temporary_interruption": {
+    "max_chunk_delay_s": 188.09
+   },
+   "producer_timeout": {
+    "source-algorithms_demaine_l2": 1,
+    "source-algorithms_ku_l1": 1,
+    "source-python_l1": 1,
+    "worker-w1": 1,
+    "worker-w2": 1,
+    "worker-w3": 1
+   },
+   "application_termination": {
+    "component_restarts": {
+     "worker-w1": 2,
+     "worker-w2": 2,
+     "worker-w3": 2
+    },
+    "lectures_not_flushed (source aborted)": [
+     "algorithms_demaine_l2",
+     "algorithms_ku_l1",
+     "python_l1"
+    ]
+   },
+   "record_loss (acknowledged by the broker, missing downstream)": "none",
+   "not_sent (source stopped before sending)": {
+    "algorithms_demaine_l2": 30,
+    "algorithms_ku_l1": 30,
+    "python_l1": 30
+   },
+   "transcribed_but_never_windowed (window left open, no flush)": {
+    "algorithms_demaine_l2": [
+     15,
+     16,
+     17
+    ],
+    "algorithms_ku_l1": [
+     15,
+     16,
+     17
+    ],
+    "python_l1": [
+     15,
+     16,
+     17
+    ]
+   }
+  }
+ },
+ "e2_note_agent_kills": {
+  "kills": [
+   {
+    "n": 1,
+    "planned_stage": "draft_inference",
+    "trigger": {
+     "kind": "window",
+     "video": "algorithms_ku_l1",
+     "partition": 1,
+     "offset": 2,
+     "window_start": 1796294550000,
+     "chunk_ids": [
+      6,
+      7,
+      8
+     ],
+     "completes_block": true
+    },
+    "t_kill_after_source_start_s": 138.4,
+    "in_flight_at_kill (from evidence)": [
+     {
+      "unit": "algorithms_ku_l1:u0",
+      "stage": "verification (draft reply logged, no verdicts)",
+      "window_arrived_s_before": 0.63
+     }
+    ],
+    "ambiguous": false,
+    "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+    "restart_after_s": 4.48,
+    "memory_rebuilt": {
+     "after_s": 9.04,
+     "records": 0,
+     "notebook_records_at_rebuild_time": 0,
+     "notebook_records_before_kill": 0
+    },
+    "committed_after_kill": {},
+    "model_calls_repeated_after_restart": [
+     {
+      "unit": "algorithms_ku_l1:u0:live",
+      "pass_end": null
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "planned_stage": "draft_verification",
+    "trigger": {
+     "kind": "raw",
+     "video": "algorithms_ku_l1",
+     "stage": "live",
+     "update": 1,
+     "pass_end": null,
+     "ok": true,
+     "ts": 1796294695.19,
+     "wall_s": 0.535
+    },
+    "t_kill_after_source_start_s": 229.8,
+    "in_flight_at_kill (from evidence)": [
+     {
+      "unit": "algorithms_ku_l1:u1",
+      "stage": "verification (draft reply logged, no verdicts)",
+      "window_arrived_s_before": 0.81
+     }
+    ],
+    "ambiguous": false,
+    "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+    "restart_after_s": 3.89,
+    "memory_rebuilt": {
+     "after_s": 9.16,
+     "records": 3,
+     "notebook_records_at_rebuild_time": 3,
+     "notebook_records_before_kill": 3
+    },
+    "committed_after_kill": {
+     "window_summaries:0": 3,
+     "window_summaries:2": 3,
+     "window_summaries:1": 3
+    },
+    "model_calls_repeated_after_restart": [
+     {
+      "unit": "algorithms_ku_l1:u1:live",
+      "pass_end": null
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "planned_stage": "publication",
+    "trigger": {
+     "kind": "raw",
+     "video": "python_l1",
+     "stage": "verifier",
+     "update": 2,
+     "pass_end": null,
+     "ok": true,
+     "ts": 1796294785.615,
+     "wall_s": 0.755
+    },
+    "t_kill_after_source_start_s": 320.1,
+    "in_flight_at_kill (from evidence)": [
+     {
+      "stage": "idle (no open draft unit, no unpublished pass reply)"
+     }
+    ],
+    "ambiguous": false,
+    "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+    "restart_after_s": 4.01,
+    "memory_rebuilt": {
+     "after_s": 10.27,
+     "records": 7,
+     "notebook_records_at_rebuild_time": 7,
+     "notebook_records_before_kill": 7
+    },
+    "committed_after_kill": {
+     "window_summaries:0": 9,
+     "window_summaries:2": 6,
+     "window_summaries:1": 6
+    },
+    "model_calls_repeated_after_restart": []
+   },
+   {
+    "n": 4,
+    "planned_stage": "idle",
+    "trigger": {
+     "kind": "log",
+     "event": "update",
+     "ts": 1796294878742,
+     "video_id": "python_l1",
+     "update": 3,
+     "pass_index": null,
+     "final": null,
+     "generator": "llm",
+     "records": null,
+     "partitions": null,
+     "llm_enabled": null,
+     "reason": "complete"
+    },
+    "t_kill_after_source_start_s": 438.2,
+    "in_flight_at_kill (from evidence)": [
+     {
+      "stage": "idle (no open draft unit, no unpublished pass reply)"
+     }
+    ],
+    "ambiguous": false,
+    "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+    "restart_after_s": 4.3,
+    "memory_rebuilt": {
+     "after_s": 7.67,
+     "records": 12,
+     "notebook_records_at_rebuild_time": 12,
+     "notebook_records_before_kill": 12
+    },
+    "committed_after_kill": {
+     "window_summaries:0": 12,
+     "window_summaries:2": 12,
+     "window_summaries:1": 12
+    },
+    "model_calls_repeated_after_restart": []
+   },
+   {
+    "n": 5,
+    "planned_stage": "draft_inference",
+    "trigger": {
+     "kind": "window",
+     "video": "python_l1",
+     "partition": 0,
+     "offset": 14,
+     "window_start": 1796294910000,
+     "chunk_ids": [
+      42,
+      43,
+      44
+     ],
+     "completes_block": true
+    },
+    "t_kill_after_source_start_s": 499.5,
+    "in_flight_at_kill (from evidence)": [
+     {
+      "unit": "python_l1:u4",
+      "stage": "inference (block complete, no draft reply logged)",
+      "window_arrived_s_before": 0.51
+     }
+    ],
+    "ambiguous": false,
+    "caveat": "a call in flight (or waiting for the local token budget) is not in the raw log, so 'idle' means only: no open draft unit and no unpublished pass reply",
+    "restart_after_s": 4.1,
+    "memory_rebuilt": {
+     "after_s": 7.76,
+     "records": 13,
+     "notebook_records_at_rebuild_time": 13,
+     "notebook_records_before_kill": 13
+    },
+    "committed_after_kill": {
+     "window_summaries:0": 12,
+     "window_summaries:2": 12,
+     "window_summaries:1": 12
+    },
+    "model_calls_repeated_after_restart": []
+   }
+  ],
+  "process_starts": 5,
+  "model_calls": {
+   "total": 47,
+   "by_stage": {
+    "live": 20,
+    "verifier": 22,
+    "consolidation": 5
+   },
+   "units_called_more_than_once": {
+    "algorithms_ku_l1:live:u0:peNone": 2,
+    "algorithms_ku_l1:live:u1:peNone": 2
+   },
+   "failed_calls": 4
+  },
+  "generators": {
+   "updates": {
+    "llm": 17,
+    "extractive": 1
+   },
+   "passes": {
+    "llm": 5
+   }
+  },
+  "records": {
+   "duplicates": {
+    "notebook_update_records_more_than_once": {},
+    "notebook_pass_records_more_than_once": {},
+    "transcription_records_more_than_once": {},
+    "window_records_more_than_once": {},
+    "counts": {
+     "notebook": 23,
+     "transcriptions": 147,
+     "windows": 48
+    }
+   },
+   "ordering": {
+    "python_l1": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    },
+    "algorithms_ku_l1": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0,
+      1
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    },
+    "algorithms_demaine_l2": {
+     "updates_in_offset_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "updates_increasing": true,
+     "passes_in_offset_order": [
+      0,
+      1
+     ],
+     "passes_increasing": true,
+     "draft_after_the_pass_covering_it": []
+    }
+   },
+   "offsets_at_end": {
+    "db-sink": {
+     "partitions_compared": 9,
+     "committed_not_at_end": {}
+    },
+    "edustream-streams": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "indexer": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "note-agent": {
+     "partitions_compared": 3,
+     "committed_not_at_end": {}
+    },
+    "transcription-workers": {
+     "partitions_compared": 0,
+     "committed_not_at_end": {}
+    }
+   },
+   "verify_run": {
+    "passed": 39,
+    "checks": 39,
+    "not_passed": []
+   }
+  },
+  "components": {
+   "note-agent": {
+    "events": {
+     "started": 6,
+     "memory_rebuilt": 6,
+     "llm_call": 43,
+     "update": 18,
+     "llm_all_failed": 4,
+     "consolidated": 5
+    },
+    "levels": {
+     "info": 78,
+     "warn": 4
+    },
+    "process_starts": [
+     1796294444.535,
+     1796294608.589,
+     1796294699.379,
+     1796294789.779,
+     1796294908.207,
+     1796294969.231
+    ],
+    "warnings_errors": [
+     {
+      "t": 1796294887.102,
+      "event": "llm_all_failed",
+      "level": "warn"
+     },
+     {
+      "t": 1796294984.659,
+      "event": "llm_all_failed",
+      "level": "warn"
+     },
+     {
+      "t": 1796295001.05,
+      "event": "llm_all_failed",
+      "level": "warn"
+     },
+     {
+      "t": 1796295021.27,
+      "event": "llm_all_failed",
+      "level": "warn"
+     }
+    ],
+    "warnings_errors_total": 4
+   }
+  }
+ }
+}

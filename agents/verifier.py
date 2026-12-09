@@ -28,9 +28,12 @@ SYSTEM = (
     'Reply as a JSON object {"verdicts": [{"id": 1, "verdict": "SUPPORTED"}, ...]} with one entry per statement.')
 BATCH = 30
 WAIT_S = 5.0
-PASS_WAIT_S = 30.0               # a topic pass runs 45 s after the last live call: waiting lets that minute's
-                                 # live-model tokens expire (live run 22 Nov: one pass fell back to the lexical rule)
+PASS_WAIT_S = WAIT_S             # a topic pass may not wait longer: 30 s (live run 23 Nov) moved its tokens into the
+                                 # minute of the next live update, which then found both models' budgets used and fell
+                                 # back to extractive notes every six minutes; a pass checked lexically now and then is
+                                 # the smaller loss (live run 22 Nov: 1 of 12 passes)
 TEMPERATURE = 0.0                # repeatable verdicts, as in the offline comparison
+RETRY_TOKENS = 1500              # reply budget for the one retry after an HTTP 400
 CONTEXT_S = 360.0                # transcript a live update's verifier reads: the last six minutes, as far as kept
 
 
@@ -83,9 +86,14 @@ def check(client, reply: dict, chunks: list[dict], wait_s: float = WAIT_S) -> di
 
     def ask(part: list[str], max_tokens: int) -> bool:
         notes = "\n".join(f"{j + 1}. {t}" for j, t in enumerate(part))
-        result = client.complete_json(SYSTEM, f"TRANSCRIPT:\n{said}\n\nNOTE STATEMENTS:\n{notes}",
-                                      max_tokens=max_tokens, wait_s=wait_s, first_only=True, prefer=LIVE_MODEL,
-                                      temperature=TEMPERATURE)
+        user = f"TRANSCRIPT:\n{said}\n\nNOTE STATEMENTS:\n{notes}"
+        result = client.complete_json(SYSTEM, user, max_tokens=max_tokens, wait_s=wait_s, first_only=True,
+                                      prefer=LIVE_MODEL, temperature=TEMPERATURE)
+        if not result.ok and any(r == "HTTP 400" for _, r in result.attempts or []):
+            # the provider rejects a reply whose JSON was cut off, mostly when hidden reasoning used up the budget
+            # (live run 23 Nov: 2 of 37 calls); once more with room to finish
+            result = client.complete_json(SYSTEM, user, max_tokens=RETRY_TOKENS + 80 * len(part), wait_s=wait_s,
+                                          first_only=True, prefer=LIVE_MODEL, temperature=TEMPERATURE)
         if not result.ok:
             return False
         for x in (result.data or {}).get("verdicts") or []:

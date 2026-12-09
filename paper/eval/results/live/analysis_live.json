@@ -1,0 +1,416 @@
+{
+  "runs": {
+    "L1": "hypothesis_live_1130",
+    "L2": "ocw6001_l01_live_1128",
+    "L3": "ocw6001_l02_live_1125",
+    "L4": "ocw6006_l01_live_1126",
+    "L5": "ocw6006_l02_live_1127"
+  },
+  "per_lecture": {
+    "L1": {
+      "live_raw": {
+        "unsupported": 22,
+        "labelled": 87
+      },
+      "live_checked": {
+        "unsupported": 4,
+        "labelled": 43
+      },
+      "final_raw": {
+        "unsupported": 3,
+        "labelled": 43
+      },
+      "final_checked": {
+        "unsupported": 1,
+        "labelled": 45
+      }
+    },
+    "L2": {
+      "live_raw": {
+        "unsupported": 4,
+        "labelled": 130
+      },
+      "live_checked": {
+        "unsupported": 1,
+        "labelled": 105
+      },
+      "final_raw": {
+        "unsupported": 1,
+        "labelled": 50
+      },
+      "final_checked": {
+        "unsupported": 0,
+        "labelled": 90
+      }
+    },
+    "L3": {
+      "live_raw": {
+        "unsupported": 16,
+        "labelled": 114
+      },
+      "live_checked": {
+        "unsupported": 12,
+        "labelled": 100
+      },
+      "final_raw": {
+        "unsupported": 9,
+        "labelled": 76
+      },
+      "final_checked": {
+        "unsupported": 4,
+        "labelled": 94
+      }
+    },
+    "L4": {
+      "live_raw": {
+        "unsupported": 11,
+        "labelled": 102
+      },
+      "live_checked": {
+        "unsupported": 3,
+        "labelled": 68
+      },
+      "final_raw": {
+        "unsupported": 0,
+        "labelled": 43
+      },
+      "final_checked": {
+        "unsupported": 0,
+        "labelled": 56
+      }
+    },
+    "L5": {
+      "live_raw": {
+        "unsupported": 7,
+        "labelled": 137
+      },
+      "live_checked": {
+        "unsupported": 2,
+        "labelled": 93
+      },
+      "final_raw": {
+        "unsupported": 3,
+        "labelled": 88
+      },
+      "final_checked": {
+        "unsupported": 0,
+        "labelled": 82
+      }
+    }
+  },
+  "pooled": {
+    "live_raw": {
+      "unsupported": 60,
+      "labelled": 570,
+      "pct": 10.5,
+      "ci": [
+        8.3,
+        13.3
+      ]
+    },
+    "live_checked": {
+      "unsupported": 22,
+      "labelled": 409,
+      "pct": 5.4,
+      "ci": [
+        3.6,
+        8.0
+      ]
+    },
+    "final_raw": {
+      "unsupported": 16,
+      "labelled": 300,
+      "pct": 5.3,
+      "ci": [
+        3.3,
+        8.5
+      ]
+    },
+    "final_checked": {
+      "unsupported": 5,
+      "labelled": 367,
+      "pct": 1.4,
+      "ci": [
+        0.6,
+        3.1
+      ]
+    }
+  },
+  "tests": [
+    {
+      "compare": "live_raw vs live_checked",
+      "cmh_odds_ratio": 2.036,
+      "cmh_p": 0.01004
+    },
+    {
+      "compare": "final_raw vs final_checked",
+      "cmh_odds_ratio": 4.114,
+      "cmh_p": 0.00865
+    }
+  ],
+  "detector": {
+    "raw": 870,
+    "rejected": 199,
+    "rejected_supported": 91,
+    "rejected_partial": 53,
+    "rejected_unsupported": 55,
+    "unsupported_raw": 76,
+    "unsupported_caught": 55
+  },
+  "operations": {
+    "L1": {
+      "lecture_min": 67.3,
+      "small_pct": 51.7,
+      "large_pct": 14.0,
+      "verifier": [
+        44,
+        44
+      ],
+      "verifier_tokens": 43053,
+      "verifier_latency_s": 0.686,
+      "delays": {
+        "chunk_to_transcript": {
+          "median": 1.89,
+          "p95": 3.5
+        },
+        "block_to_draft": {
+          "median": 23.36,
+          "p95": 24.31
+        },
+        "stretch_to_topic": {
+          "median": 72.13,
+          "min": 70.81,
+          "max": 75.16
+        }
+      },
+      "generators": {
+        "consolidated:fallback": 3,
+        "consolidated:llm": 9,
+        "update:llm": 45
+      },
+      "updates": 45,
+      "passes": 12
+    },
+    "L2": {
+      "lecture_min": 43.1,
+      "small_pct": 49.8,
+      "large_pct": 14.3,
+      "verifier": [
+        37,
+        38
+      ],
+      "verifier_tokens": 53408,
+      "verifier_latency_s": 0.754,
+      "delays": {
+        "chunk_to_transcript": {
+          "median": 2.23,
+          "p95": 3.68
+        },
+        "block_to_draft": {
+          "median": 23.95,
+          "p95": 28.94
+        },
+        "stretch_to_topic": {
+          "median": 74.22,
+          "min": 71.25,
+          "max": 76.54
+        }
+      },
+      "generators": {
+        "consolidated:llm": 8,
+        "update:llm": 29
+      },
+      "updates": 29,
+      "passes": 8
+    },
+    "L3": {
+      "lecture_min": 43.5,
+      "small_pct": 50.8,
+      "large_pct": 14.2,
+      "verifier": [
+        38,
+        38
+      ],
+      "verifier_tokens": 54709,
+      "verifier_latency_s": 0.74,
+      "delays": {
+        "chunk_to_transcript": {
+          "median": 3.11,
+          "p95": 6.55
+        },
+        "block_to_draft": {
+          "median": 24.94,
+          "p95": 51.67
+        },
+        "stretch_to_topic": {
+          "median": 77.0,
+          "min": 74.97,
+          "max": 135.32
+        }
+      },
+      "generators": {
+        "consolidated:fallback": 1,
+        "consolidated:llm": 7,
+        "update:llm": 30
+      },
+      "updates": 30,
+      "passes": 8
+    },
+    "L4": {
+      "lecture_min": 45.6,
+      "small_pct": 48.2,
+      "large_pct": 13.2,
+      "verifier": [
+        39,
+        40
+      ],
+      "verifier_tokens": 50463,
+      "verifier_latency_s": 0.718,
+      "delays": {
+        "chunk_to_transcript": {
+          "median": 3.14,
+          "p95": 8.9
+        },
+        "block_to_draft": {
+          "median": 25.0,
+          "p95": 28.98
+        },
+        "stretch_to_topic": {
+          "median": 76.47,
+          "min": 72.74,
+          "max": 78.74
+        }
+      },
+      "generators": {
+        "consolidated:llm": 8,
+        "update:llm": 31
+      },
+      "updates": 31,
+      "passes": 8
+    },
+    "L5": {
+      "lecture_min": 50.3,
+      "small_pct": 56.8,
+      "large_pct": 15.5,
+      "verifier": [
+        43,
+        45
+      ],
+      "verifier_tokens": 61846,
+      "verifier_latency_s": 0.737,
+      "delays": {
+        "chunk_to_transcript": {
+          "median": 2.35,
+          "p95": 6.83
+        },
+        "block_to_draft": {
+          "median": 24.01,
+          "p95": 26.25
+        },
+        "stretch_to_topic": {
+          "median": 76.48,
+          "min": 71.7,
+          "max": 83.52
+        }
+      },
+      "generators": {
+        "consolidated:llm": 9,
+        "update:llm": 34
+      },
+      "updates": 34,
+      "passes": 9
+    }
+  },
+  "replay_per_lecture": {
+    "L1": {
+      "live_raw": {
+        "unsupported": 14,
+        "labelled": 86
+      },
+      "live_checked": {
+        "unsupported": 5,
+        "labelled": 43
+      },
+      "final_raw": {
+        "unsupported": 15,
+        "labelled": 73
+      },
+      "final_checked": {
+        "unsupported": 4,
+        "labelled": 50
+      }
+    },
+    "L2": {
+      "live_raw": {
+        "unsupported": 4,
+        "labelled": 114
+      },
+      "live_checked": {
+        "unsupported": 1,
+        "labelled": 89
+      },
+      "final_raw": {
+        "unsupported": 8,
+        "labelled": 61
+      },
+      "final_checked": {
+        "unsupported": 6,
+        "labelled": 78
+      }
+    },
+    "L3": {
+      "live_raw": {
+        "unsupported": 4,
+        "labelled": 111
+      },
+      "live_checked": {
+        "unsupported": 1,
+        "labelled": 82
+      },
+      "final_raw": {
+        "unsupported": 4,
+        "labelled": 94
+      },
+      "final_checked": {
+        "unsupported": 1,
+        "labelled": 82
+      }
+    },
+    "L4": {
+      "live_raw": {
+        "unsupported": 6,
+        "labelled": 105
+      },
+      "live_checked": {
+        "unsupported": 4,
+        "labelled": 77
+      },
+      "final_raw": {
+        "unsupported": 0,
+        "labelled": 58
+      },
+      "final_checked": {
+        "unsupported": 0,
+        "labelled": 61
+      }
+    },
+    "L5": {
+      "live_raw": {
+        "unsupported": 9,
+        "labelled": 132
+      },
+      "live_checked": {
+        "unsupported": 3,
+        "labelled": 89
+      },
+      "final_raw": {
+        "unsupported": 2,
+        "labelled": 73
+      },
+      "final_checked": {
+        "unsupported": 3,
+        "labelled": 84
+      }
+    }
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "lectures": [
+    "hypothesis",
+    "ocw6001_l01",
+    "ocw6001_l02",
+    "ocw6006_l01",
+    "ocw6006_l02"
+  ],
+  "per_lecture": {
+    "hypothesis": {
+      "live_raw": {
+        "n": 86,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 14,
+          "labelled": 86
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 10,
+          "labelled": 86
+        }
+      },
+      "live_checked": {
+        "n": 43,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 5,
+          "labelled": 43
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 5,
+          "labelled": 43
+        }
+      },
+      "final_raw": {
+        "n": 73,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 15,
+          "labelled": 73
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 14,
+          "labelled": 56
+        }
+      },
+      "final_checked": {
+        "n": 50,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 4,
+          "labelled": 50
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 7,
+          "labelled": 41
+        }
+      },
+      "posthoc": {
+        "n": 101,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 13,
+          "labelled": 101
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 13,
+          "labelled": 84
+        }
+      },
+      "extractive": {
+        "n": 120,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 0,
+          "labelled": 120
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 55
+        }
+      }
+    },
+    "ocw6001_l01": {
+      "live_raw": {
+        "n": 114,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 4,
+          "labelled": 114
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 2,
+          "labelled": 114
+        }
+      },
+      "live_checked": {
+        "n": 89,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 1,
+          "labelled": 89
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 89
+        }
+      },
+      "final_raw": {
+        "n": 61,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 8,
+          "labelled": 61
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 6,
+          "labelled": 61
+        }
+      },
+      "final_checked": {
+        "n": 78,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 6,
+          "labelled": 78
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 4,
+          "labelled": 78
+        }
+      },
+      "posthoc": {
+        "n": 114,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 0,
+          "labelled": 114
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 1,
+          "labelled": 114
+        }
+      },
+      "extractive": {
+        "n": 87,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 1,
+          "labelled": 87
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 87
+        }
+      }
+    },
+    "ocw6001_l02": {
+      "live_raw": {
+        "n": 111,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 4,
+          "labelled": 111
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 111
+        }
+      },
+      "live_checked": {
+        "n": 82,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 1,
+          "labelled": 82
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 82
+        }
+      },
+      "final_raw": {
+        "n": 94,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 4,
+          "labelled": 94
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 94
+        }
+      },
+      "final_checked": {
+        "n": 82,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 1,
+          "labelled": 82
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 82
+        }
+      },
+      "posthoc": {
+        "n": 95,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 5,
+          "labelled": 95
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 2,
+          "labelled": 95
+        }
+      },
+      "extractive": {
+        "n": 87,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 0,
+          "labelled": 87
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 15
+        }
+      }
+    },
+    "ocw6006_l01": {
+      "live_raw": {
+        "n": 105,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 6,
+          "labelled": 105
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 3,
+          "labelled": 105
+        }
+      },
+      "live_checked": {
+        "n": 77,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 4,
+          "labelled": 77
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 3,
+          "labelled": 77
+        }
+      },
+      "final_raw": {
+        "n": 58,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 0,
+          "labelled": 58
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 58
+        }
+      },
+      "final_checked": {
+        "n": 61,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 0,
+          "labelled": 61
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 61
+        }
+      },
+      "posthoc": {
+        "n": 92,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 1,
+          "labelled": 92
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 92
+        }
+      },
+      "extractive": {
+        "n": 93,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 0,
+          "labelled": 93
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 0
+        }
+      }
+    },
+    "ocw6006_l02": {
+      "live_raw": {
+        "n": 132,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 9,
+          "labelled": 132
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 4,
+          "labelled": 132
+        }
+      },
+      "live_checked": {
+        "n": 89,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 3,
+          "labelled": 89
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 3,
+          "labelled": 89
+        }
+      },
+      "final_raw": {
+        "n": 73,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 2,
+          "labelled": 73
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 3,
+          "labelled": 73
+        }
+      },
+      "final_checked": {
+        "n": 84,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 3,
+          "labelled": 84
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 3,
+          "labelled": 84
+        }
+      },
+      "posthoc": {
+        "n": 105,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 1,
+          "labelled": 105
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 2,
+          "labelled": 105
+        }
+      },
+      "extractive": {
+        "n": 102,
+        "qwen/qwen3.8-27b": {
+          "unsupported": 0,
+          "labelled": 102
+        },
+        "openai/gpt-oss-120b": {
+          "unsupported": 0,
+          "labelled": 0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "live_raw": {
+      "n": 548,
+      "words": 10134,
+      "qwen/qwen3.8-27b": {
+        "labelled": 548,
+        "unsupported_pct": 6.8,
+        "unsupported_ci": [
+          4.9,
+          9.2
+        ],
+        "partial_pct": 17.5,
+        "supported_pct": 75.7
+      },
+      "openai/gpt-oss-120b": {
+        "labelled": 548,
+        "unsupported_pct": 3.5,
+        "unsupported_ci": [
+          2.2,
+          5.4
+        ],
+        "partial_pct": 8.6,
+        "supported_pct": 88.0
+      }
+    },
+    "live_checked": {
+      "n": 380,
+      "words": 6949,
+      "qwen/qwen3.8-27b": {
+        "labelled": 380,
+        "unsupported_pct": 3.7,
+        "unsupported_ci": [
+          2.2,
+          6.1
+        ],
+        "partial_pct": 13.9,
+        "supported_pct": 82.4
+      },
+      "openai/gpt-oss-120b": {
+        "labelled": 380,
+        "unsupported_pct": 2.9,
+        "unsupported_ci": [
+          1.6,
+          5.1
+        ],
+        "partial_pct": 5.5,
+        "supported_pct": 91.6
+      }
+    },
+    "final_raw": {
+      "n": 359,
+      "words": 6834,
+      "qwen/qwen3.8-27b": {
+        "labelled": 359,
+        "unsupported_pct": 8.1,
+        "unsupported_ci": [
+          5.7,
+          11.4
+        ],
+        "partial_pct": 21.2,
+        "supported_pct": 70.8
+      },
+      "openai/gpt-oss-120b": {
+        "labelled": 342,
+        "unsupported_pct": 6.7,
+        "unsupported_ci": [
+          4.5,
+          9.9
+        ],
+        "partial_pct": 9.1,
+        "supported_pct": 84.2
+      }
+    },
+    "final_checked": {
+      "n": 355,
+      "words": 6969,
+      "qwen/qwen3.8-27b": {
+        "labelled": 355,
+        "unsupported_pct": 3.9,
+        "unsupported_ci": [
+          2.4,
+          6.5
+        ],
+        "partial_pct": 18.6,
+        "supported_pct": 77.5
+      },
+      "openai/gpt-oss-120b": {
+        "labelled": 346,
+        "unsupported_pct": 4.0,
+        "unsupported_ci": [
+          2.4,
+          6.7
+        ],
+        "partial_pct": 6.1,
+        "supported_pct": 89.9
+      }
+    },
+    "posthoc": {
+      "n": 507,
+      "words": 10182,
+      "qwen/qwen3.8-27b": {
+        "labelled": 507,
+        "unsupported_pct": 3.9,
+        "unsupported_ci": [
+          2.6,
+          6.0
+        ],
+        "partial_pct": 19.7,
+        "supported_pct": 76.3
+      },
+      "openai/gpt-oss-120b": {
+        "labelled": 490,
+        "unsupported_pct": 3.7,
+        "unsupported_ci": [
+          2.3,
+          5.7
+        ],
+        "partial_pct": 5.7,
+        "supported_pct": 90.6
+      }
+    },
+    "extractive": {
+      "n": 489,
+      "words": 7475,
+      "qwen/qwen3.8-27b": {
+        "labelled": 489,
+        "unsupported_pct": 0.2,
+        "unsupported_ci": [
+          0.0,
+          1.1
+        ],
+        "partial_pct": 2.2,
+        "supported_pct": 97.5
+      },
+      "openai/gpt-oss-120b": {
+        "labelled": 157,
+        "unsupported_pct": 0.0,
+        "unsupported_ci": [
+          0.0,
+          2.4
+        ],
+        "partial_pct": 0.6,
+        "supported_pct": 99.4
+      }
+    }
+  },
+  "tests": [
+    {
+      "compare": "live_raw vs live_checked",
+      "judge": "qwen/qwen3.8-27b",
+      "unsupported": [
+        37,
+        548,
+        14,
+        380
+      ],
+      "cmh_odds_ratio": 1.739,
+      "cmh_p": 0.11753,
+      "pooled_fisher_p": 0.05597
+    },
+    {
+      "compare": "live_raw vs live_checked",
+      "judge": "openai/gpt-oss-120b",
+      "unsupported": [
+        19,
+        548,
+        11,
+        380
+      ],
+      "cmh_odds_ratio": 1.037,
+      "cmh_p": 0.91713,
+      "pooled_fisher_p": 0.70815
+    },
+    {
+      "compare": "final_raw vs final_checked",
+      "judge": "qwen/qwen3.8-27b",
+      "unsupported": [
+        29,
+        359,
+        14,
+        355
+      ],
+      "cmh_odds_ratio": 2.09,
+      "cmh_p": 0.04788,
+      "pooled_fisher_p": 0.02671
+    },
+    {
+      "compare": "final_raw vs final_checked",
+      "judge": "openai/gpt-oss-120b",
+      "unsupported": [
+        23,
+        342,
+        14,
+        346
+      ],
+      "cmh_odds_ratio": 1.621,
+      "cmh_p": 0.25229,
+      "pooled_fisher_p": 0.13061
+    },
+    {
+      "compare": "posthoc vs final_checked",
+      "judge": "qwen/qwen3.8-27b",
+      "unsupported": [
+        20,
+        507,
+        14,
+        355
+      ],
+      "cmh_odds_ratio": 0.879,
+      "cmh_p": 0.86106,
+      "pooled_fisher_p": 1.0
+    },
+    {
+      "compare": "posthoc vs final_checked",
+      "judge": "openai/gpt-oss-120b",
+      "unsupported": [
+        18,
+        490,
+        14,
+        346
+      ],
+      "cmh_odds_ratio": 0.716,
+      "cmh_p": 0.49384,
+      "pooled_fisher_p": 0.85537
+    },
+    {
+      "compare": "posthoc vs live_checked",
+      "judge": "qwen/qwen3.8-27b",
+      "unsupported": [
+        20,
+        507,
+        14,
+        380
+      ],
+      "cmh_odds_ratio": 0.836,
+      "cmh_p": 0.76746,
+      "pooled_fisher_p": 1.0
+    },
+    {
+      "compare": "posthoc vs live_checked",
+      "judge": "openai/gpt-oss-120b",
+      "unsupported": [
+        18,
+        490,
+        11,
+        380
+      ],
+      "cmh_odds_ratio": 1.02,
+      "cmh_p": 0.87854,
+      "pooled_fisher_p": 0.57267
+    }
+  ],
+  "check_as_detector": {
+    "qwen/qwen3.8-27b": {
+      "statements": 907,
+      "rejected": 238,
+      "precision": 0.164,
+      "recall": 0.591,
+      "rejected_but_supported": 135
+    },
+    "openai/gpt-oss-120b": {
+      "statements": 890,
+      "rejected": 230,
+      "precision": 0.074,
+      "recall": 0.405,
+      "rejected_but_supported": 172
+    }
+  },
+  "agreement": {
+    "pairs": 1603,
+    "raw_pct": 82.2,
+    "kappa_3class": 0.401,
+    "kappa_binary": 0.478
+  }
+}

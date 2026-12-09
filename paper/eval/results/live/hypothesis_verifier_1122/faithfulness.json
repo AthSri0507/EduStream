@@ -1,0 +1,105 @@
+{
+  "variants": {
+    "Live drafts, no checks (gpt-oss-20b)": {
+      "statements": 91,
+      "words": 1695,
+      "unsaid_number_pct": 4.4,
+      "lexical_below_0.40_pct": 12.1,
+      "examples": 0,
+      "qwen/qwen3.8-27b": {
+        "labelled": 91,
+        "supported_pct": 61.5,
+        "partial_pct": 18.7,
+        "unsupported_pct": 19.8,
+        "contradicts_pct": 4.4
+      }
+    },
+    "Live drafts, EduStream checks": {
+      "statements": 43,
+      "words": 753,
+      "unsaid_number_pct": 0.0,
+      "lexical_below_0.40_pct": 4.7,
+      "examples": 0,
+      "qwen/qwen3.8-27b": {
+        "labelled": 43,
+        "supported_pct": 69.8,
+        "partial_pct": 23.3,
+        "unsupported_pct": 7.0,
+        "contradicts_pct": 4.7
+      }
+    },
+    "Consolidated notes, no checks (gpt-oss-120b)": {
+      "statements": 59,
+      "words": 1104,
+      "unsaid_number_pct": 5.1,
+      "lexical_below_0.40_pct": 11.9,
+      "examples": 22,
+      "qwen/qwen3.8-27b": {
+        "labelled": 59,
+        "supported_pct": 66.1,
+        "partial_pct": 25.4,
+        "unsupported_pct": 8.5,
+        "contradicts_pct": 1.7
+      }
+    },
+    "Consolidated notes, EduStream checks": {
+      "statements": 49,
+      "words": 863,
+      "unsaid_number_pct": 0.0,
+      "lexical_below_0.40_pct": 6.1,
+      "examples": 13,
+      "qwen/qwen3.8-27b": {
+        "labelled": 49,
+        "supported_pct": 77.6,
+        "partial_pct": 18.4,
+        "unsupported_pct": 4.1,
+        "contradicts_pct": 0.0
+      }
+    },
+    "Post-lecture LLM summary (baseline)": {
+      "statements": 0,
+      "words": 0,
+      "unsaid_number_pct": null,
+      "lexical_below_0.40_pct": null,
+      "examples": 0,
+      "qwen/qwen3.8-27b": {
+        "labelled": 0,
+        "supported_pct": null,
+        "partial_pct": null,
+        "unsupported_pct": null,
+        "contradicts_pct": null
+      }
+    },
+    "Extractive fallback (no LLM)": {
+      "statements": 0,
+      "words": 0,
+      "unsaid_number_pct": null,
+      "lexical_below_0.40_pct": null,
+      "examples": 0,
+      "qwen/qwen3.8-27b": {
+        "labelled": 0,
+        "supported_pct": null,
+        "partial_pct": null,
+        "unsupported_pct": null,
+        "contradicts_pct": null
+      }
+    }
+  },
+  "rejected_by_checks": {
+    "statements": 69,
+    "words": 1315,
+    "unsaid_number_pct": 10.1,
+    "lexical_below_0.40_pct": 21.7,
+    "examples": 9,
+    "qwen/qwen3.8-27b": {
+      "labelled": 69,
+      "supported_pct": 52.2,
+      "partial_pct": 21.7,
+      "unsupported_pct": 26.1,
+      "contradicts_pct": 4.3
+    }
+  },
+  "posthoc_generation": {},
+  "transcript_words": 4243,
+  "lecture_s": 4040.725
+}

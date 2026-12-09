@@ -1,0 +1,92 @@
+{
+  "video_id": "ocw6006_l02_live_1127",
+  "title": "Algorithms \u00b7 Lecture 2 (Demaine)",
+  "lecture_min": 50.3,
+  "tokens_by_stage": {
+    "live (gpt-oss-20b)": 51778,
+    "verifier (gpt-oss-20b)": 61846,
+    "consolidation (gpt-oss-120b)": 30908,
+    "verifier (none)": 0,
+    "consolidation (none)": 0
+  },
+  "calls_by_stage": {
+    "live (gpt-oss-20b)": 34,
+    "verifier (gpt-oss-20b)": 43,
+    "consolidation (gpt-oss-120b)": 9,
+    "verifier (none)": 2,
+    "consolidation (none)": 2
+  },
+  "failed_calls": {
+    "verifier": 2,
+    "consolidation": 2
+  },
+  "tokens_by_model": {
+    "gpt-oss-20b": 113624,
+    "gpt-oss-120b": 30908
+  },
+  "share_of_daily_allowance_pct": {
+    "gpt-oss-20b": 56.8,
+    "gpt-oss-120b": 15.5
+  },
+  "small_model_tokens_per_lecture_min": 2259.0,
+  "verifier": {
+    "calls": 45,
+    "answered": 43,
+    "failure_reasons": {
+      "all_failed": 2
+    },
+    "tokens": 61846,
+    "median_latency_s": 0.737
+  },
+  "delays_s": {
+    "chunk_to_transcript": {
+      "median": 2.35,
+      "p95": 6.83
+    },
+    "block_to_draft": {
+      "median": 24.01,
+      "p95": 26.25
+    },
+    "stretch_to_topic": {
+      "median": 76.48,
+      "min": 71.7,
+      "max": 83.52
+    }
+  },
+  "notes": {
+    "updates": 34,
+    "passes": 9,
+    "topics": 6,
+    "elements": 53,
+    "worked_examples": 4,
+    "glossary_terms": 3
+  },
+  "checks": {
+    "drafts": {
+      "elements_not_grounded": 2,
+      "kept_para": 43,
+      "paragraphs_dropped": 9,
+      "proposed_example": 2,
+      "proposed_para": 54,
+      "sentences_cascade": 7,
+      "sentences_filler": 11,
+      "sentences_kept": 91,
+      "sentences_number_unsaid": 1,
+      "sentences_proposed": 131,
+      "sentences_repeat": 3,
+      "sentences_verifier_rejected": 15
+    },
+    "topics": {
+      "drafts_carried": 1,
+      "proposed_example": 4,
+      "proposed_para": 48,
+      "sentences_kept": 77,
+      "sentences_proposed": 79,
+      "sentences_verifier_rejected": 2
+    },
+    "generators": {
+      "consolidated:llm": 9,
+      "update:llm": 34
+    }
+  }
+}

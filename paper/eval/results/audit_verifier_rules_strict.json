@@ -1,0 +1,244 @@
+{
+  "statements_total": 907,
+  "by_pool": {
+    "live_raw": 548,
+    "final_raw": 359
+  },
+  "removal_reasons": {
+    "kept": 664,
+    "sentence_unsupported": 105,
+    "filler": 39,
+    "repeat": 12,
+    "element-level": 49,
+    "number_unsaid": 11,
+    "cascade": 17,
+    "item_unsupported": 10
+  },
+  "with_verdict": 907,
+  "unsaid_eval": 23,
+  "unsaid_op": 32,
+  "unsaid_eval_not_op": 0,
+  "unsaid_op_not_eval": 9,
+  "by_judge": {
+    "qwen/qwen3.8-27b": {
+      "statements": 907,
+      "unsupported": 66,
+      "rules": {
+        "ORIGINAL lexical + value": {
+          "rejected": 132,
+          "rejected_pct": 14.6,
+          "rejected_unsupported": 28,
+          "rejected_partial": 35,
+          "rejected_supported": 69,
+          "precision": 0.212,
+          "recall": 0.424,
+          "retained": 775,
+          "unsupported_retained_pct": 4.9,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 5
+        },
+        "verifier alone": {
+          "rejected": 62,
+          "rejected_pct": 6.8,
+          "rejected_unsupported": 35,
+          "rejected_partial": 17,
+          "rejected_supported": 10,
+          "precision": 0.565,
+          "recall": 0.53,
+          "retained": 845,
+          "unsupported_retained_pct": 3.7,
+          "unsaid_eval_retained": 12,
+          "unsaid_op_retained": 20
+        },
+        "ORIGINAL verifier + value": {
+          "rejected": 74,
+          "rejected_pct": 8.2,
+          "rejected_unsupported": 35,
+          "rejected_partial": 21,
+          "rejected_supported": 18,
+          "precision": 0.473,
+          "recall": 0.53,
+          "retained": 833,
+          "unsupported_retained_pct": 3.7,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 8
+        },
+        "full check as run (observed)": {
+          "rejected": 243,
+          "rejected_pct": 26.8,
+          "rejected_unsupported": 40,
+          "rejected_partial": 65,
+          "rejected_supported": 138,
+          "precision": 0.165,
+          "recall": 0.606,
+          "retained": 664,
+          "unsupported_retained_pct": 3.9,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 1
+        },
+        "ORIGINAL full check with verifier": {
+          "rejected": 179,
+          "rejected_pct": 19.7,
+          "rejected_unsupported": 43,
+          "rejected_partial": 51,
+          "rejected_supported": 85,
+          "precision": 0.24,
+          "recall": 0.652,
+          "retained": 728,
+          "unsupported_retained_pct": 3.2,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 4
+        },
+        "OPERATIONAL lexical + value": {
+          "rejected": 181,
+          "rejected_pct": 20.0,
+          "rejected_unsupported": 36,
+          "rejected_partial": 50,
+          "rejected_supported": 95,
+          "precision": 0.199,
+          "recall": 0.545,
+          "retained": 726,
+          "unsupported_retained_pct": 4.1,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 0
+        },
+        "OPERATIONAL verifier + value": {
+          "rejected": 82,
+          "rejected_pct": 9.0,
+          "rejected_unsupported": 35,
+          "rejected_partial": 22,
+          "rejected_supported": 25,
+          "precision": 0.427,
+          "recall": 0.53,
+          "retained": 825,
+          "unsupported_retained_pct": 3.8,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 0
+        },
+        "OPERATIONAL full check with verifier": {
+          "rejected": 183,
+          "rejected_pct": 20.2,
+          "rejected_unsupported": 43,
+          "rejected_partial": 52,
+          "rejected_supported": 88,
+          "precision": 0.235,
+          "recall": 0.652,
+          "retained": 724,
+          "unsupported_retained_pct": 3.2,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 0
+        }
+      }
+    },
+    "openai/gpt-oss-120b": {
+      "statements": 890,
+      "unsupported": 42,
+      "rules": {
+        "ORIGINAL lexical + value": {
+          "rejected": 126,
+          "rejected_pct": 14.2,
+          "rejected_unsupported": 14,
+          "rejected_partial": 26,
+          "rejected_supported": 86,
+          "precision": 0.111,
+          "recall": 0.333,
+          "retained": 764,
+          "unsupported_retained_pct": 3.7,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 4
+        },
+        "verifier alone": {
+          "rejected": 61,
+          "rejected_pct": 6.9,
+          "rejected_unsupported": 25,
+          "rejected_partial": 19,
+          "rejected_supported": 17,
+          "precision": 0.41,
+          "recall": 0.595,
+          "retained": 829,
+          "unsupported_retained_pct": 2.1,
+          "unsaid_eval_retained": 9,
+          "unsaid_op_retained": 15
+        },
+        "ORIGINAL verifier + value": {
+          "rejected": 70,
+          "rejected_pct": 7.9,
+          "rejected_unsupported": 25,
+          "rejected_partial": 21,
+          "rejected_supported": 24,
+          "precision": 0.357,
+          "recall": 0.595,
+          "retained": 820,
+          "unsupported_retained_pct": 2.1,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 6
+        },
+        "full check as run (observed)": {
+          "rejected": 235,
+          "rejected_pct": 26.4,
+          "rejected_unsupported": 18,
+          "rejected_partial": 41,
+          "rejected_supported": 176,
+          "precision": 0.077,
+          "recall": 0.429,
+          "retained": 655,
+          "unsupported_retained_pct": 3.7,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 1
+        },
+        "ORIGINAL full check with verifier": {
+          "rejected": 173,
+          "rejected_pct": 19.4,
+          "rejected_unsupported": 27,
+          "rejected_partial": 33,
+          "rejected_supported": 113,
+          "precision": 0.156,
+          "recall": 0.643,
+          "retained": 717,
+          "unsupported_retained_pct": 2.1,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 3
+        },
+        "OPERATIONAL lexical + value": {
+          "rejected": 172,
+          "rejected_pct": 19.3,
+          "rejected_unsupported": 18,
+          "rejected_partial": 36,
+          "rejected_supported": 118,
+          "precision": 0.105,
+          "recall": 0.429,
+          "retained": 718,
+          "unsupported_retained_pct": 3.3,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 0
+        },
+        "OPERATIONAL verifier + value": {
+          "rejected": 76,
+          "rejected_pct": 8.5,
+          "rejected_unsupported": 25,
+          "rejected_partial": 21,
+          "rejected_supported": 30,
+          "precision": 0.329,
+          "recall": 0.595,
+          "retained": 814,
+          "unsupported_retained_pct": 2.1,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 0
+        },
+        "OPERATIONAL full check with verifier": {
+          "rejected": 176,
+          "rejected_pct": 19.8,
+          "rejected_unsupported": 27,
+          "rejected_partial": 33,
+          "rejected_supported": 116,
+          "precision": 0.153,
+          "recall": 0.643,
+          "retained": 714,
+          "unsupported_retained_pct": 2.1,
+          "unsaid_eval_retained": 0,
+          "unsaid_op_retained": 0
+        }
+      }
+    }
+  }
+}

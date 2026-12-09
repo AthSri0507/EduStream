@@ -1,0 +1,324 @@
+{
+  "checks": [
+    {
+      "name": "all records match the JSON Schemas",
+      "ok": true,
+      "detail": "77 records"
+    },
+    {
+      "name": "algorithms_demaine_l2: flush forwarded once",
+      "ok": false,
+      "detail": "0 flush record(s) in transcriptions"
+    },
+    {
+      "name": "algorithms_demaine_l2: complete",
+      "ok": false,
+      "detail": "15/18 chunks across 5 windows"
+    },
+    {
+      "name": "algorithms_demaine_l2: each window emitted once",
+      "ok": true,
+      "detail": "5 distinct windows, 5 records"
+    },
+    {
+      "name": "algorithms_demaine_l2: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "algorithms_demaine_l2: last window closed by its own flush",
+      "ok": false,
+      "detail": "emitted None ms after the flush's event time"
+    },
+    {
+      "name": "algorithms_demaine_l2: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "2/2 updates, 2 records"
+    },
+    {
+      "name": "algorithms_demaine_l2: every window in exactly one update",
+      "ok": true,
+      "detail": "5 windows in updates, 5 windows emitted"
+    },
+    {
+      "name": "algorithms_demaine_l2: consolidation passes 0..n-1, each once, back to back",
+      "ok": false,
+      "detail": "0 passes, 0 records: "
+    },
+    {
+      "name": "algorithms_demaine_l2: finished once, by the last pass, covering all live notes",
+      "ok": false,
+      "detail": "0 final pass(es); notes reach 150 s, last cut 0 s"
+    },
+    {
+      "name": "algorithms_demaine_l2: topics numbered 1..N",
+      "ok": true,
+      "detail": "0 topics"
+    },
+    {
+      "name": "algorithms_ku_l1: flush forwarded once",
+      "ok": false,
+      "detail": "0 flush record(s) in transcriptions"
+    },
+    {
+      "name": "algorithms_ku_l1: complete",
+      "ok": false,
+      "detail": "15/18 chunks across 5 windows"
+    },
+    {
+      "name": "algorithms_ku_l1: each window emitted once",
+      "ok": true,
+      "detail": "5 distinct windows, 5 records"
+    },
+    {
+      "name": "algorithms_ku_l1: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "algorithms_ku_l1: last window closed by its own flush",
+      "ok": false,
+      "detail": "emitted None ms after the flush's event time"
+    },
+    {
+      "name": "algorithms_ku_l1: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "2/2 updates, 2 records"
+    },
+    {
+      "name": "algorithms_ku_l1: every window in exactly one update",
+      "ok": true,
+      "detail": "5 windows in updates, 5 windows emitted"
+    },
+    {
+      "name": "algorithms_ku_l1: consolidation passes 0..n-1, each once, back to back",
+      "ok": false,
+      "detail": "0 passes, 0 records: "
+    },
+    {
+      "name": "algorithms_ku_l1: finished once, by the last pass, covering all live notes",
+      "ok": false,
+      "detail": "0 final pass(es); notes reach 150 s, last cut 0 s"
+    },
+    {
+      "name": "algorithms_ku_l1: topics numbered 1..N",
+      "ok": true,
+      "detail": "0 topics"
+    },
+    {
+      "name": "python_l1: flush forwarded once",
+      "ok": false,
+      "detail": "0 flush record(s) in transcriptions"
+    },
+    {
+      "name": "python_l1: complete",
+      "ok": false,
+      "detail": "15/18 chunks across 5 windows"
+    },
+    {
+      "name": "python_l1: each window emitted once",
+      "ok": true,
+      "detail": "5 distinct windows, 5 records"
+    },
+    {
+      "name": "python_l1: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "python_l1: last window closed by its own flush",
+      "ok": false,
+      "detail": "emitted None ms after the flush's event time"
+    },
+    {
+      "name": "python_l1: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "2/2 updates, 2 records"
+    },
+    {
+      "name": "python_l1: every window in exactly one update",
+      "ok": true,
+      "detail": "5 windows in updates, 5 windows emitted"
+    },
+    {
+      "name": "python_l1: consolidation passes 0..n-1, each once, back to back",
+      "ok": false,
+      "detail": "0 passes, 0 records: "
+    },
+    {
+      "name": "python_l1: finished once, by the last pass, covering all live notes",
+      "ok": false,
+      "detail": "0 final pass(es); notes reach 150 s, last cut 0 s"
+    },
+    {
+      "name": "python_l1: topics numbered 1..N",
+      "ok": true,
+      "detail": "0 topics"
+    },
+    {
+      "name": "no LATE_DROP alerts",
+      "ok": true,
+      "detail": "0 LATE_DROP"
+    },
+    {
+      "name": "DLQ as expected",
+      "ok": true,
+      "detail": "0 DLQ record(s), expected 0"
+    },
+    {
+      "name": "db: chunks == distinct transcripts",
+      "ok": true,
+      "detail": "54 in SQLite, 54 in Kafka"
+    },
+    {
+      "name": "db: windows == topic windows (keys and content)",
+      "ok": true,
+      "detail": "15 in SQLite, 15 distinct in Kafka"
+    },
+    {
+      "name": "db: live updates == topic updates, with all their drafts",
+      "ok": true,
+      "detail": "6 updates and 6 drafts in SQLite, 6 distinct updates in Kafka"
+    },
+    {
+      "name": "db: passes == topic passes, with all their topics and elements",
+      "ok": true,
+      "detail": "0 passes, 0 topics, 0 elements in SQLite"
+    },
+    {
+      "name": "db: no draft left in the search index of a finished lecture",
+      "ok": false,
+      "detail": "6 draft rows"
+    },
+    {
+      "name": "db: alerts == distinct topic alerts",
+      "ok": true,
+      "detail": "2 in SQLite"
+    }
+  ],
+  "lectures": {
+    "algorithms_demaine_l2": {
+      "partition": 2,
+      "chunks_sent": 18,
+      "windows": 5,
+      "last_window_emitted_after_flush_ms": null,
+      "updates": {
+        "extractive": 2
+      },
+      "passes": {}
+    },
+    "algorithms_ku_l1": {
+      "partition": 1,
+      "chunks_sent": 18,
+      "windows": 5,
+      "last_window_emitted_after_flush_ms": null,
+      "updates": {
+        "extractive": 2
+      },
+      "passes": {}
+    },
+    "python_l1": {
+      "partition": 0,
+      "chunks_sent": 18,
+      "windows": 5,
+      "last_window_emitted_after_flush_ms": null,
+      "updates": {
+        "extractive": 2
+      },
+      "passes": {}
+    }
+  },
+  "notebooks": {
+    "algorithms_demaine_l2": {
+      "topics": {},
+      "live": [
+        {
+          "update": 0,
+          "generator": "extractive",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "There's lots of algorithms in each data structure. if you're a programmer or an ADT, if you're an ancient algorithms person like me, versus a data structure. And in the context of data structures, we're trying to store some data."
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "extractive",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "OK, what data you can store, whereas the data structure will give you an actual representation and tell you. What makes it interesting is having operations on that data. And the data structure actually gives you algorithms."
+            ]
+          ]
+        }
+      ]
+    },
+    "algorithms_ku_l1": {
+      "topics": {},
+      "live": [
+        {
+          "update": 0,
+          "generator": "extractive",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "this class in Introduction to Algorithms with two other instructors here, faculty in the department, Eric Domen, and Justin Solomon. teaching the first lecture, and we'll have each of them teach one of the next two lectures, And then we'll go from there. algorithms, really, what the course is about is teaching you to solve computational problems."
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "extractive",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "those solutions to others and being able to communicate that your way of solving the problem is correct and efficient. And you'll find that over the course of this class, you'll be doing a lot more writing than you do in a lot of your other courses. be a CI kind of class, because you'll be doing a lot more writing than you will be coding, for sure."
+            ]
+          ]
+        }
+      ]
+    },
+    "python_l1": {
+      "topics": {},
+      "live": [
+        {
+          "update": 0,
+          "generator": "extractive",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "So first of all, wow what a crowd you guys, we're finally in 26-100, 6-100, made it. First name Anna, last name Bell. And I'll be giving some of the lectures for today along with"
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "extractive",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "We're going to talk a little bit about mathematical operations. And then we're going to talk about python When I was first starting the program, you know what helped me get through my first, very first programming course."
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "alerts_by_type": {
+    "LOW_ASR_SCORE": 2
+  },
+  "counts": {
+    "transcriptions": 54,
+    "window_summaries": 15,
+    "final_notes": 6,
+    "alerts": 2,
+    "dlq": 0
+  }
+}

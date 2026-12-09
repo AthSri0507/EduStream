@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "L1": {
+      "verifier_calls": 44,
+      "verifier_calls_ok": 44,
+      "calls_verified_completely": 57,
+      "calls_with_reply": 57
+    },
+    "L2": {
+      "verifier_calls": 38,
+      "verifier_calls_ok": 37,
+      "calls_verified_completely": 37,
+      "calls_with_reply": 37
+    },
+    "L3": {
+      "verifier_calls": 38,
+      "verifier_calls_ok": 38,
+      "calls_verified_completely": 38,
+      "calls_with_reply": 38
+    },
+    "L4": {
+      "verifier_calls": 40,
+      "verifier_calls_ok": 39,
+      "calls_verified_completely": 39,
+      "calls_with_reply": 39
+    },
+    "L5": {
+      "verifier_calls": 45,
+      "verifier_calls_ok": 43,
+      "calls_verified_completely": 43,
+      "calls_with_reply": 43
+    }
+  },
+  "coverage": {
+    "statements": 870,
+    "with_live_verdict": 866,
+    "table_rows": 4,
+    "non_table_without_verdict": 0,
+    "in_calls_without_complete_verdicts": 0
+  },
+  "removal_reasons": {
+    "kept": 664,
+    "filler": 49,
+    "sentence_unsupported(verifier)": 77,
+    "cascade": 22,
+    "number_unsaid": 9,
+    "repeat": 7,
+    "element-level": 31,
+    "item_unsupported(verifier)": 11
+  },
+  "removed_by_reason_and_label": {
+    "cascade / PARTIAL": 4,
+    "cascade / SUPPORTED": 10,
+    "cascade / UNSUPPORTED": 8,
+    "element-level / PARTIAL": 3,
+    "element-level / SUPPORTED": 23,
+    "element-level / UNSUPPORTED": 5,
+    "filler / PARTIAL": 13,
+    "filler / SUPPORTED": 31,
+    "filler / UNSUPPORTED": 5,
+    "item_unsupported(verifier) / PARTIAL": 2,
+    "item_unsupported(verifier) / UNSUPPORTED": 9,
+    "number_unsaid / PARTIAL": 4,
+    "number_unsaid / SUPPORTED": 5,
+    "repeat / SUPPORTED": 7,
+    "sentence_unsupported(verifier) / PARTIAL": 27,
+    "sentence_unsupported(verifier) / SUPPORTED": 22,
+    "sentence_unsupported(verifier) / UNSUPPORTED": 28
+  },
+  "all": {
+    "statements": 870,
+    "unsupported": 72,
+    "rules": {
+      "full check as run: verifier + value + other rules (OBSERVED)": {
+        "rejected": 206,
+        "rejected_pct": 23.7,
+        "unsupported": 55,
+        "partial": 53,
+        "supported": 98,
+        "precision": 0.27,
+        "recall": 0.76,
+        "unsupported_retained_pct": 2.6,
+        "value_unsaid_retained": 3
+      },
+      "verifier alone, live context (OBSERVED verdicts)": {
+        "rejected": 107,
+        "rejected_pct": 12.3,
+        "unsupported": 52,
+        "partial": 32,
+        "supported": 23,
+        "precision": 0.49,
+        "recall": 0.72,
+        "unsupported_retained_pct": 2.6,
+        "value_unsaid_retained": 13
+      },
+      "verifier + value rule (verdicts observed, value rule recomputed)": {
+        "rejected": 120,
+        "rejected_pct": 13.8,
+        "unsupported": 52,
+        "partial": 37,
+        "supported": 31,
+        "precision": 0.43,
+        "recall": 0.72,
+        "unsupported_retained_pct": 2.7,
+        "value_unsaid_retained": 0
+      },
+      "lexical + value rule (COUNTERFACTUAL)": {
+        "rejected": 177,
+        "rejected_pct": 20.3,
+        "unsupported": 40,
+        "partial": 42,
+        "supported": 95,
+        "precision": 0.23,
+        "recall": 0.56,
+        "unsupported_retained_pct": 4.6,
+        "value_unsaid_retained": 0
+      },
+      "full check with the lexical rule in place of the verifier (COUNTERFACTUAL)": {
+        "rejected": 241,
+        "rejected_pct": 27.7,
+        "unsupported": 46,
+        "partial": 52,
+        "supported": 143,
+        "precision": 0.19,
+        "recall": 0.64,
+        "unsupported_retained_pct": 4.1,
+        "value_unsaid_retained": 0
+      }
+    }
+  },
+  "drafts": {
+    "statements": 570,
+    "unsupported": 56,
+    "rules": {
+      "full check as run: verifier + value + other rules (OBSERVED)": {
+        "rejected": 175,
+        "rejected_pct": 30.7,
+        "unsupported": 42,
+        "partial": 45,
+        "supported": 88,
+        "precision": 0.24,
+        "recall": 0.75,
+        "unsupported_retained_pct": 3.5,
+        "value_unsaid_retained": 0
+      },
+      "verifier alone, live context (OBSERVED verdicts)": {
+        "rejected": 84,
+        "rejected_pct": 14.7,
+        "unsupported": 39,
+        "partial": 26,
+        "supported": 19,
+        "precision": 0.46,
+        "recall": 0.7,
+        "unsupported_retained_pct": 3.5,
+        "value_unsaid_retained": 9
+      },
+      "verifier + value rule (verdicts observed, value rule recomputed)": {
+        "rejected": 93,
+        "rejected_pct": 16.3,
+        "unsupported": 39,
+        "partial": 29,
+        "supported": 25,
+        "precision": 0.42,
+        "recall": 0.7,
+        "unsupported_retained_pct": 3.6,
+        "value_unsaid_retained": 0
+      },
+      "lexical + value rule (COUNTERFACTUAL)": {
+        "rejected": 128,
+        "rejected_pct": 22.5,
+        "unsupported": 30,
+        "partial": 27,
+        "supported": 71,
+        "precision": 0.23,
+        "recall": 0.54,
+        "unsupported_retained_pct": 5.9,
+        "value_unsaid_retained": 0
+      },
+      "full check with the lexical rule in place of the verifier (COUNTERFACTUAL)": {
+        "rejected": 184,
+        "rejected_pct": 32.3,
+        "unsupported": 33,
+        "partial": 37,
+        "supported": 114,
+        "precision": 0.18,
+        "recall": 0.59,
+        "unsupported_retained_pct": 6.0,
+        "value_unsaid_retained": 0
+      }
+    }
+  },
+  "topics": {
+    "statements": 300,
+    "unsupported": 16,
+    "rules": {
+      "full check as run: verifier + value + other rules (OBSERVED)": {
+        "rejected": 31,
+        "rejected_pct": 10.3,
+        "unsupported": 13,
+        "partial": 8,
+        "supported": 10,
+        "precision": 0.42,
+        "recall": 0.81,
+        "unsupported_retained_pct": 1.1,
+        "value_unsaid_retained": 3
+      },
+      "verifier alone, live context (OBSERVED verdicts)": {
+        "rejected": 23,
+        "rejected_pct": 7.7,
+        "unsupported": 13,
+        "partial": 6,
+        "supported": 4,
+        "precision": 0.57,
+        "recall": 0.81,
+        "unsupported_retained_pct": 1.1,
+        "value_unsaid_retained": 4
+      },
+      "verifier + value rule (verdicts observed, value rule recomputed)": {
+        "rejected": 27,
+        "rejected_pct": 9.0,
+        "unsupported": 13,
+        "partial": 8,
+        "supported": 6,
+        "precision": 0.48,
+        "recall": 0.81,
+        "unsupported_retained_pct": 1.1,
+        "value_unsaid_retained": 0
+      },
+      "lexical + value rule (COUNTERFACTUAL)": {
+        "rejected": 49,
+        "rejected_pct": 16.3,
+        "unsupported": 10,
+        "partial": 15,
+        "supported": 24,
+        "precision": 0.2,
+        "recall": 0.62,
+        "unsupported_retained_pct": 2.4,
+        "value_unsaid_retained": 0
+      },
+      "full check with the lexical rule in place of the verifier (COUNTERFACTUAL)": {
+        "rejected": 57,
+        "rejected_pct": 19.0,
+        "unsupported": 13,
+        "partial": 15,
+        "supported": 29,
+        "precision": 0.23,
+        "recall": 0.81,
+        "unsupported_retained_pct": 1.2,
+        "value_unsaid_retained": 0
+      }
+    }
+  },
+  "verdict_vs_lexical": {
+    "SUPPORTED / lexical pass": 645,
+    "SUPPORTED / lexical fail": 114,
+    "UNSUPPORTED / lexical pass": 60,
+    "UNSUPPORTED / lexical fail": 47
+  }
+}

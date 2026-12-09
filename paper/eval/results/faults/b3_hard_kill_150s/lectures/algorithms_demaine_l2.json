@@ -1,0 +1,15 @@
+{
+  "video_id": "algorithms_demaine_l2",
+  "item_id": "ocw6006_l02",
+  "partition": 2,
+  "status": "aborted",
+  "session_start": 1796293440000,
+  "chunk_wall_ms": 10000,
+  "last_chunk_sent": 17,
+  "chunks": 48,
+  "window_s": 30,
+  "grace_s": 10,
+  "flush_formula": "tight",
+  "updated_ts": 1796293750238,
+  "error": "send to video_audio failed: KafkaTimeoutError: KafkaTimeoutError: Expiring 1 record(s) for TopicPartition(topic='video_audio', partition=2): 120187 ms has passed since batch creation"
+}

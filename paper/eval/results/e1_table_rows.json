@@ -1,0 +1,206 @@
+{
+  "raw_element": {
+    "caption": "Truth tables for and, or, not",
+    "columns": [
+      "A",
+      "B",
+      "A and B",
+      "A or B",
+      "not A"
+    ],
+    "rows": [
+      [
+        "True",
+        "True",
+        "True",
+        "True",
+        "False"
+      ],
+      [
+        "True",
+        "False",
+        "False",
+        "True",
+        "False"
+      ],
+      [
+        "False",
+        "True",
+        "False",
+        "True",
+        "True"
+      ],
+      [
+        "False",
+        "False",
+        "False",
+        "False",
+        "True"
+      ]
+    ]
+  },
+  "stored_element": {
+    "caption": "Truth tables for and, or, not",
+    "columns": [
+      "A",
+      "B",
+      "A and B"
+    ],
+    "rows": [
+      [
+        "True",
+        "True",
+        "True"
+      ],
+      [
+        "True",
+        "False",
+        "False"
+      ],
+      [
+        "False",
+        "True",
+        "False"
+      ],
+      [
+        "False",
+        "False",
+        "False"
+      ]
+    ]
+  },
+  "original_statements_file": [
+    {
+      "pool": "live_raw",
+      "text": "True | True | True | True | False",
+      "kept": true,
+      "J1": "UNSUPPORTED"
+    },
+    {
+      "pool": "live_raw",
+      "text": "True | False | False | True | False",
+      "kept": true,
+      "J1": "UNSUPPORTED"
+    },
+    {
+      "pool": "live_raw",
+      "text": "False | True | False | True | True",
+      "kept": true,
+      "J1": "UNSUPPORTED"
+    },
+    {
+      "pool": "live_raw",
+      "text": "False | False | False | False | True",
+      "kept": true,
+      "J1": "UNSUPPORTED"
+    },
+    {
+      "pool": "live_extra",
+      "text": "True | True | True",
+      "kept": null,
+      "J1": "UNSUPPORTED"
+    },
+    {
+      "pool": "live_extra",
+      "text": "True | False | False",
+      "kept": null,
+      "J1": "UNSUPPORTED"
+    },
+    {
+      "pool": "live_extra",
+      "text": "False | False | False",
+      "kept": null,
+      "J1": "UNSUPPORTED"
+    }
+  ],
+  "relabelled": {
+    "proposed_headers": [
+      {
+        "text": "Truth tables for and, or, not: A = True, B = True, A and B = True, A or B = True, not A = False",
+        "J1": "SUPPORTED",
+        "J2": "PARTIAL"
+      },
+      {
+        "text": "Truth tables for and, or, not: A = True, B = False, A and B = False, A or B = True, not A = False",
+        "J1": "SUPPORTED",
+        "J2": "PARTIAL"
+      },
+      {
+        "text": "Truth tables for and, or, not: A = False, B = True, A and B = False, A or B = True, not A = True",
+        "J1": "SUPPORTED",
+        "J2": "PARTIAL"
+      },
+      {
+        "text": "Truth tables for and, or, not: A = False, B = False, A and B = False, A or B = False, not A = True",
+        "J1": "SUPPORTED",
+        "J2": "PARTIAL"
+      }
+    ],
+    "stored_headers": [
+      {
+        "text": "Truth tables for and, or, not: A = True, B = True, A and B = True",
+        "J1": "SUPPORTED",
+        "J2": "SUPPORTED"
+      },
+      {
+        "text": "Truth tables for and, or, not: A = True, B = False, A and B = False",
+        "J1": "SUPPORTED",
+        "J2": "SUPPORTED"
+      },
+      {
+        "text": "Truth tables for and, or, not: A = False, B = True, A and B = False",
+        "J1": "SUPPORTED",
+        "J2": "SUPPORTED"
+      },
+      {
+        "text": "Truth tables for and, or, not: A = False, B = False, A and B = False",
+        "J1": "SUPPORTED",
+        "J2": "SUPPORTED"
+      }
+    ],
+    "proposed_bare": [
+      {
+        "text": "True | True | True | True | False",
+        "J1": null,
+        "J2": "UNSUPPORTED"
+      },
+      {
+        "text": "True | False | False | True | False",
+        "J1": null,
+        "J2": "UNSUPPORTED"
+      },
+      {
+        "text": "False | True | False | True | True",
+        "J1": null,
+        "J2": "UNSUPPORTED"
+      },
+      {
+        "text": "False | False | False | False | True",
+        "J1": null,
+        "J2": "UNSUPPORTED"
+      }
+    ],
+    "stored_bare": [
+      {
+        "text": "True | True | True",
+        "J1": "UNSUPPORTED",
+        "J2": "UNSUPPORTED"
+      },
+      {
+        "text": "True | False | False",
+        "J1": "UNSUPPORTED",
+        "J2": "UNSUPPORTED"
+      },
+      {
+        "text": "False | True | False",
+        "J1": "UNSUPPORTED",
+        "J2": "UNSUPPORTED"
+      },
+      {
+        "text": "False | False | False",
+        "J1": "UNSUPPORTED",
+        "J2": "UNSUPPORTED"
+      }
+    ]
+  }
+}

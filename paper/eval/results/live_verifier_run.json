@@ -1,0 +1,166 @@
+{
+  "run": "hypothesis_verifier_1122",
+  "compared_with": "hypothesis_testing_0208 on 2026-10-31 (lexical rule only)",
+  "tokens_by_stage": {
+    "live (gpt-oss-20b)": 57740,
+    "consolidation (gpt-oss-120b)": 30804,
+    "verifier (gpt-oss-20b)": 42367,
+    "verifier (no model)": 0
+  },
+  "calls_by_stage": {
+    "live (gpt-oss-20b)": 45,
+    "consolidation (gpt-oss-120b)": 12,
+    "verifier (gpt-oss-20b)": 43,
+    "verifier (no model)": 1
+  },
+  "failed_calls_by_stage": {
+    "live": 0,
+    "consolidation": 0,
+    "verifier": 1
+  },
+  "tokens_by_model": {
+    "gpt-oss-20b": 100107,
+    "gpt-oss-120b": 30804
+  },
+  "share_of_daily_allowance_pct": {
+    "gpt-oss-20b": 50.1,
+    "gpt-oss-120b": 15.4
+  },
+  "verifier": {
+    "calls_for_drafts": 34,
+    "calls_for_topics": 10,
+    "failed": 1,
+    "failure_reasons": {
+      "all_failed": 1
+    },
+    "tokens": 42367,
+    "share_of_small_model_daily_pct": 21.2,
+    "median_latency_s": 0.715
+  },
+  "quality_flags": {
+    "term_dropped_no_definition": 43,
+    "term_dropped_unsaid": 29,
+    "sentence_unsupported(verifier)": 24,
+    "filler": 16,
+    "paragraph_dropped(0/1)": 13,
+    "quote_near_verbatim": 9,
+    "all_elements_dropped": 7,
+    "repeat": 6,
+    "cascade": 5,
+    "paragraph_dropped(0/2)": 4,
+    "nothing_survived": 4,
+    "term_dropped_symbol": 3,
+    "continues": 3,
+    "item_unsupported(verifier)": 3,
+    "number_unsaid(95)": 2,
+    "remember_demoted": 2,
+    "located_by_support": 2,
+    "carried_from_live(1)": 2,
+    "number_unsaid(0.01)": 2,
+    "paragraph_dropped(0/3)": 1,
+    "number_unsaid(96)": 1,
+    "number_unsaid(16)": 1,
+    "number_unsaid(0.5,64)": 1,
+    "number_unsaid(7.84)": 1,
+    "number_unsaid(2.5)": 1,
+    "continues_refused": 1,
+    "verifier_unavailable": 1,
+    "carried_from_live(2)": 1,
+    "example_empty": 1,
+    "question_unsupported(0.29)": 1,
+    "carried_from_live(3, thin pass)": 1,
+    "logistics_paragraph": 1,
+    "not_grounded(0.38)": 1,
+    "number_unsaid(111)": 1,
+    "question_unsupported(0.00)": 1
+  },
+  "delays_s": {
+    "chunk_to_transcript_stored": {
+      "median": 2.12,
+      "p95": 4.34
+    },
+    "block_end_to_draft_stored": {
+      "median": 23.66,
+      "p95": 25.25
+    },
+    "stretch_end_to_topic_stored": {
+      "median": 72.71,
+      "p95": 77.64,
+      "min": 69.44,
+      "max": 77.64
+    }
+  },
+  "notes": {
+    "topics": 8,
+    "elements": 32,
+    "worked_examples": 4,
+    "glossary_terms": 5,
+    "words": 3566,
+    "words_per_lecture_minute": 53.0
+  },
+  "checks_verifier_run": {
+    "drafts": {
+      "kept_para": 29,
+      "paragraphs_dropped": 13,
+      "proposed_para": 42,
+      "proposed_remember": 2,
+      "remember_demoted": 2,
+      "sentences_cascade": 5,
+      "sentences_filler": 14,
+      "sentences_kept": 41,
+      "sentences_number_unsaid": 5,
+      "sentences_proposed": 91,
+      "sentences_repeat": 6,
+      "sentences_verifier_rejected": 20
+    },
+    "topics": {
+      "drafts_carried": 7,
+      "elements_not_grounded": 1,
+      "paragraphs_dropped": 4,
+      "proposed_example": 5,
+      "proposed_para": 23,
+      "sentences_filler": 2,
+      "sentences_kept": 30,
+      "sentences_number_unsaid": 3,
+      "sentences_proposed": 38,
+      "sentences_verifier_rejected": 3
+    },
+    "generators": {
+      "update:llm": 45,
+      "consolidated:fallback": 4,
+      "consolidated:llm": 8
+    }
+  },
+  "checks_lexical_run_31_oct": {
+    "drafts": {
+      "kept_example": 2,
+      "kept_para": 29,
+      "paragraphs_dropped": 10,
+      "proposed_example": 2,
+      "proposed_para": 40,
+      "sentences_cascade": 4,
+      "sentences_filler": 8,
+      "sentences_kept": 47,
+      "sentences_number_unsaid": 6,
+      "sentences_proposed": 98,
+      "sentences_repeat": 4,
+      "sentences_unsupported": 25
+    },
+    "topics": {
+      "drafts_carried": 7,
+      "elements_not_grounded": 2,
+      "paragraphs_dropped": 4,
+      "proposed_example": 6,
+      "proposed_para": 24,
+      "sentences_kept": 33,
+      "sentences_number_unsaid": 1,
+      "sentences_proposed": 42,
+      "sentences_unsupported": 8
+    },
+    "generators": {
+      "update:llm": 45,
+      "consolidated:fallback": 2,
+      "consolidated:llm": 9
+    }
+  }
+}

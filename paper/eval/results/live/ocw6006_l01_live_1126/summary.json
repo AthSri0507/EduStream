@@ -1,0 +1,88 @@
+{
+  "video_id": "ocw6006_l01_live_1126",
+  "title": "Algorithms \u00b7 Lecture 1 (Ku)",
+  "lecture_min": 45.6,
+  "tokens_by_stage": {
+    "live (gpt-oss-20b)": 46031,
+    "verifier (gpt-oss-20b)": 50463,
+    "consolidation (gpt-oss-120b)": 26310,
+    "consolidation (none)": 0,
+    "verifier (none)": 0
+  },
+  "calls_by_stage": {
+    "live (gpt-oss-20b)": 31,
+    "verifier (gpt-oss-20b)": 39,
+    "consolidation (gpt-oss-120b)": 8,
+    "consolidation (none)": 2,
+    "verifier (none)": 1
+  },
+  "failed_calls": {
+    "consolidation": 2,
+    "verifier": 1
+  },
+  "tokens_by_model": {
+    "gpt-oss-20b": 96494,
+    "gpt-oss-120b": 26310
+  },
+  "share_of_daily_allowance_pct": {
+    "gpt-oss-20b": 48.2,
+    "gpt-oss-120b": 13.2
+  },
+  "small_model_tokens_per_lecture_min": 2114.0,
+  "verifier": {
+    "calls": 40,
+    "answered": 39,
+    "failure_reasons": {
+      "all_failed": 1
+    },
+    "tokens": 50463,
+    "median_latency_s": 0.718
+  },
+  "delays_s": {
+    "chunk_to_transcript": {
+      "median": 3.14,
+      "p95": 8.9
+    },
+    "block_to_draft": {
+      "median": 25.0,
+      "p95": 28.98
+    },
+    "stretch_to_topic": {
+      "median": 76.47,
+      "min": 72.74,
+      "max": 78.74
+    }
+  },
+  "notes": {
+    "updates": 31,
+    "passes": 8,
+    "topics": 8,
+    "elements": 39,
+    "worked_examples": 0,
+    "glossary_terms": 8
+  },
+  "checks": {
+    "drafts": {
+      "kept_para": 37,
+      "paragraphs_dropped": 7,
+      "proposed_para": 46,
+      "sentences_cascade": 6,
+      "sentences_filler": 15,
+      "sentences_kept": 68,
+      "sentences_proposed": 102,
+      "sentences_repeat": 1,
+      "sentences_verifier_rejected": 11
+    },
+    "topics": {
+      "drafts_carried": 10,
+      "elements_not_grounded": 1,
+      "proposed_para": 30,
+      "sentences_kept": 42,
+      "sentences_proposed": 42
+    },
+    "generators": {
+      "consolidated:llm": 8,
+      "update:llm": 31
+    }
+  }
+}

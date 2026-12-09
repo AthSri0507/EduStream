@@ -1,0 +1,590 @@
+{
+  "checks": [
+    {
+      "name": "all records match the JSON Schemas",
+      "ok": true,
+      "detail": "219 records"
+    },
+    {
+      "name": "algorithms_demaine_l2: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "algorithms_demaine_l2: complete",
+      "ok": true,
+      "detail": "48/48 chunks across 16 windows"
+    },
+    {
+      "name": "algorithms_demaine_l2: each window emitted once",
+      "ok": true,
+      "detail": "16 distinct windows, 16 records"
+    },
+    {
+      "name": "algorithms_demaine_l2: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "algorithms_demaine_l2: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10046 ms after the flush's event time"
+    },
+    {
+      "name": "algorithms_demaine_l2: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "6/6 updates, 6 records"
+    },
+    {
+      "name": "algorithms_demaine_l2: every window in exactly one update",
+      "ok": true,
+      "detail": "16 windows in updates, 16 windows emitted"
+    },
+    {
+      "name": "algorithms_demaine_l2: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "2 passes, 2 records: 0-360 llm, 360-480 llm"
+    },
+    {
+      "name": "algorithms_demaine_l2: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 480 s, last cut 480 s"
+    },
+    {
+      "name": "algorithms_demaine_l2: topics numbered 1..N",
+      "ok": true,
+      "detail": "2 topics"
+    },
+    {
+      "name": "algorithms_ku_l1: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "algorithms_ku_l1: complete",
+      "ok": true,
+      "detail": "48/48 chunks across 16 windows"
+    },
+    {
+      "name": "algorithms_ku_l1: each window emitted once",
+      "ok": true,
+      "detail": "16 distinct windows, 16 records"
+    },
+    {
+      "name": "algorithms_ku_l1: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "algorithms_ku_l1: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10042 ms after the flush's event time"
+    },
+    {
+      "name": "algorithms_ku_l1: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "6/6 updates, 6 records"
+    },
+    {
+      "name": "algorithms_ku_l1: every window in exactly one update",
+      "ok": true,
+      "detail": "16 windows in updates, 16 windows emitted"
+    },
+    {
+      "name": "algorithms_ku_l1: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "2 passes, 2 records: 0-360 llm, 360-480 llm"
+    },
+    {
+      "name": "algorithms_ku_l1: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 480 s, last cut 480 s"
+    },
+    {
+      "name": "algorithms_ku_l1: topics numbered 1..N",
+      "ok": true,
+      "detail": "2 topics"
+    },
+    {
+      "name": "python_l1: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "python_l1: complete",
+      "ok": true,
+      "detail": "48/48 chunks across 16 windows"
+    },
+    {
+      "name": "python_l1: each window emitted once",
+      "ok": true,
+      "detail": "16 distinct windows, 16 records"
+    },
+    {
+      "name": "python_l1: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "python_l1: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10059 ms after the flush's event time"
+    },
+    {
+      "name": "python_l1: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "6/6 updates, 6 records"
+    },
+    {
+      "name": "python_l1: every window in exactly one update",
+      "ok": true,
+      "detail": "16 windows in updates, 16 windows emitted"
+    },
+    {
+      "name": "python_l1: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "1 passes, 1 records: 0-480 llm"
+    },
+    {
+      "name": "python_l1: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 480 s, last cut 480 s"
+    },
+    {
+      "name": "python_l1: topics numbered 1..N",
+      "ok": true,
+      "detail": "1 topics"
+    },
+    {
+      "name": "no LATE_DROP alerts",
+      "ok": true,
+      "detail": "0 LATE_DROP"
+    },
+    {
+      "name": "DLQ as expected",
+      "ok": true,
+      "detail": "0 DLQ record(s), expected 0"
+    },
+    {
+      "name": "db: chunks == distinct transcripts",
+      "ok": true,
+      "detail": "144 in SQLite, 144 in Kafka"
+    },
+    {
+      "name": "db: windows == topic windows (keys and content)",
+      "ok": true,
+      "detail": "48 in SQLite, 48 distinct in Kafka"
+    },
+    {
+      "name": "db: live updates == topic updates, with all their drafts",
+      "ok": true,
+      "detail": "18 updates and 19 drafts in SQLite, 18 distinct updates in Kafka"
+    },
+    {
+      "name": "db: passes == topic passes, with all their topics and elements",
+      "ok": true,
+      "detail": "5 passes, 5 topics, 15 elements in SQLite"
+    },
+    {
+      "name": "db: no draft left in the search index of a finished lecture",
+      "ok": true,
+      "detail": "0 draft rows"
+    },
+    {
+      "name": "db: alerts == distinct topic alerts",
+      "ok": true,
+      "detail": "1 in SQLite"
+    }
+  ],
+  "lectures": {
+    "algorithms_demaine_l2": {
+      "partition": 2,
+      "chunks_sent": 48,
+      "windows": 16,
+      "last_window_emitted_after_flush_ms": 10046,
+      "updates": {
+        "llm": 5,
+        "extractive": 1
+      },
+      "passes": {
+        "llm": 2
+      }
+    },
+    "algorithms_ku_l1": {
+      "partition": 1,
+      "chunks_sent": 48,
+      "windows": 16,
+      "last_window_emitted_after_flush_ms": 10042,
+      "updates": {
+        "llm": 6
+      },
+      "passes": {
+        "llm": 2
+      }
+    },
+    "python_l1": {
+      "partition": 0,
+      "chunks_sent": 48,
+      "windows": 16,
+      "last_window_emitted_after_flush_ms": 10059,
+      "updates": {
+        "llm": 6
+      },
+      "passes": {
+        "llm": 1
+      }
+    }
+  },
+  "notebooks": {
+    "algorithms_demaine_l2": {
+      "topics": {
+        "1": {
+          "title": "Interface vs Data Structure",
+          "elements": [
+            [
+              "para",
+              70.0,
+              "Interface vs Data Structure. An interface, also called an API or abstract data type, specifies what operations you want to perform on data, without describing how they are carried out. A data structure provides the concrete representation and algorithms that implement those operations. In this sense the interface is a specification, while the data structure is the actual implementation that stores the data"
+            ]
+          ],
+          "question": {
+            "q": "What is the key distinction between an interface and a data structure?",
+            "answer": "An interface specifies what operations you want to perform, while a data structure specifies how those operations are implemented."
+          },
+          "end": 220.0
+        },
+        "2": {
+          "title": "Sets and Sequences \u2013 Interfaces and Static Sequence",
+          "elements": [
+            [
+              "para",
+              220.0,
+              "Sets and Sequences. A set is a collection where only the values matter; it is often kept in sorted order to enable fast search by key. A sequence preserves the exact order of elements, so the arrangement 5, 2, 9, 7 is significant"
+            ],
+            [
+              "para",
+              340.0,
+              "Static Sequence Interface. The static sequence interface describes sequences whose length does not change, although the individual items may be updated. It assumes a fixed number N of items, labeled x\u2080,\u2026,x_{N\u20111}, and provides operations to read or write each position"
+            ],
+            [
+              "para",
+              390.0,
+              "Build operation. Build creates a static sequence of size n from an iterable, preserving the order of the items supplied. The method receives the items in some order\u2014Python would pass an iterable\u2014and returns a new data structure of length n containing those items in that order"
+            ],
+            [
+              "para",
+              410.0,
+              "Length operation. Length returns the fixed value n, the number of elements in the sequence, and never changes because the static sequence does not allow resizing"
+            ],
+            [
+              "para",
+              430.0,
+              "Iteration outputs x0 through x_{n-1} in the order they were built, taking linear time because each element must be visited."
+            ],
+            [
+              "para",
+              440.0,
+              "Random access. Set replaces x_i with a new item, allowing in\u2011place modification"
+            ]
+          ],
+          "question": {
+            "q": "In a static sequence interface, can the number of items change during execution?",
+            "answer": "No, the number of items is fixed; only the individual items may be updated."
+          },
+          "end": 480.0
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "Interface vs Data Structure. An interface, or API, specifies what operations you want to perform on data, while a data structure describes how those operations are implemented. In the context of data structures, the interface defines the set of operations, and the data structure provides the concrete implementation that stores the data"
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "Set vs Sequence. A set is a collection where only the values matter, often stored in sorted order to allow fast search by key. A sequence preserves the order of elements, so the exact arrangement 5, 2, 9, 7 is significant. Both can expose the same interface but differ in performance for operations such as membership test or indexing"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "Lists preserve order. In Python a list stores elements in a fixed order, so the first, second, and last items can be accessed by their positions. This makes a list a concrete example of a sequence data structure, where the order of values matters"
+            ],
+            [
+              "u3e1",
+              null,
+              "Static sequence interface. The static sequence interface describes sequences whose length does not change, although the individual items may be updated"
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Build and Length. Build creates a static sequence of size n from an iterable, preserving the order of items. Length returns the fixed value n, the number of elements in the sequence"
+            ],
+            [
+              "u4e1",
+              null,
+              "Access and Iteration. Iteration outputs x0 through xn\u20111 in the order they were built, taking linear time. Get retrieves the i\u2011th item xi, allowing random access within the fixed sequence"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "extractive",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "change xi to a given new item. So that's called get at and set at, pretty straightforward. I prefer to call it an array, but to each their own we're going to use list list could mean"
+            ]
+          ]
+        }
+      ]
+    },
+    "algorithms_ku_l1": {
+      "topics": {
+        "1": {
+          "title": "Course Goals and Communication",
+          "elements": [
+            [
+              "para",
+              10.0,
+              "Instructor team. Jason Ku teaches the first lecture, followed by Eric Domen and Justin Solomon each teaching one of the next two lectures"
+            ],
+            [
+              "para",
+              80.0,
+              "Course purpose. The class teaches you to solve computational problems and to communicate those solutions clearly. It emphasizes proving correctness, arguing efficiency, and writing more than coding to convince other people, not just a computer, that a solution is correct and efficient"
+            ]
+          ],
+          "question": {
+            "q": "What three activities does the course emphasize beyond algorithm design?",
+            "answer": "Proving correctness, arguing efficiency, and communicating solutions clearly"
+          },
+          "end": 180.0
+        },
+        "2": {
+          "title": "Formal Definition of a Computational Problem",
+          "elements": [
+            [
+              "para",
+              250.0,
+              "Problem as binary relation. A computational problem is a binary relation between a set of inputs and a set of possible outputs. For each input the relation specifies which outputs are correct, and there may be multiple correct outputs for a single input"
+            ],
+            [
+              "para",
+              330.0,
+              "Formal specification. Formally, a problem is specified by a predicate that can check whether a given input\u2011output pair satisfies the relation. This predicate allows us to verify correctness without enumerating every input\u2011output pair"
+            ],
+            [
+              "para",
+              360.0,
+              "Predicate formulation. We express a computational problem as a predicate over inputs, which lets us avoid talking about individual small instances. For example, the predicate asks whether any two students in the class share the same birthday, which is true whenever the number of students exceeds 365 by the pigeonhole principle"
+            ]
+          ],
+          "question": {
+            "q": "How is a computational problem formally defined?",
+            "answer": "As a binary relation between inputs and outputs, specified by a predicate that checks input\u2011output pairs"
+          },
+          "end": 480.0
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "Course Purpose. The course is about teaching how to solve computational problems and also about communicating solutions. It is not only about algorithm design but also about explaining them clearly"
+            ],
+            [
+              "u0e1",
+              null,
+              "Instructor Team. Jason Ku will teach the first lecture, followed by Eric Domen and Justin Solomon each teaching one of the next two lectures"
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "Course Focus. The class emphasizes proving correctness, arguing efficiency, and communicating solutions clearly. It will involve more writing than coding, aiming to convince others of correctness rather than just a computer"
+            ]
+          ]
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "Computational Problem. A computational problem is a binary relation between a set of inputs and a set of possible outputs. For each input, the relation specifies which outputs are correct, and there may be multiple correct outputs for a single input"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "Problem Specification. The formal definition is that a problem is specified by a predicate that can check whether a given input-output pair satisfies the relation"
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Predicate formulation. We express a computational problem as a predicate over inputs, avoiding discussion of individual small instances. For example, the predicate asks whether any two students share the same birthday, which is true when the number of students exceeds 365 by the pigeonhole principle"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": []
+        }
+      ]
+    },
+    "python_l1": {
+      "topics": {
+        "1": {
+          "title": "Course Overview and Goals",
+          "elements": [
+            [
+              "para",
+              230.0,
+              "Course roadmap. The course is organized around three main objectives: understanding concepts, developing programming skills, and learning problem\u2011solving techniques through problem sets. Practice underlies all three objectives, so students are expected to type code frequently and work on in\u2011class exercises that appear on the slides. The first two objectives focus on learning how to program, which includes deciding which objects to create, representing knowledge with data structures, and using control flow for decisions and jumps. The third objective emphasizes writing readable, modular code so that others in a company or a future self can understand and reuse it"
+            ],
+            [
+              "para",
+              260.0,
+              "Practice is the underlying requirement for all objectives."
+            ],
+            [
+              "para",
+              420.0,
+              "What a computer does. A computer performs two fundamental operations: it carries out calculations and it stores the results in memory. Modern computers can execute roughly a billion calculations per second and often have hundreds of gigabytes of storage. The calculations fall into two categories. The first category consists of primitive operations built into the programming language, such as addition, subtraction, and multiplication"
+            ]
+          ],
+          "question": null,
+          "end": 480.0
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "Course workflow. In\u2011class exercises will be available on the slides, and students should take notes on the code for future reference"
+            ]
+          ]
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "Course Goals. The course has three main objectives: understanding concepts, developing programming skills, and learning problem\u2011solving techniques through problem sets. Practice is emphasized as the underlying requirement for all objectives"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "Learning how to program involves deciding which objects to create and how to represent knowledge with data structures. Programs are not linear; they include control flow that allows decisions and jumps."
+            ],
+            [
+              "u3e1",
+              null,
+              "Writing readable code means organizing it modularly so that others in a company or future self can understand it."
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Computer Fundamentals. A computer performs calculations and stores the results in memory. Modern machines can execute roughly a billion calculations per second and often have hundreds of gigabytes of storage"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "Primitive operations. Computers support two categories of calculations. The first category consists of primitive operations that are built into the programming language, such as addition, subtraction, multiplication, and similar arithmetic functions"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "alerts_by_type": {
+    "LOW_ASR_SCORE": 1
+  },
+  "counts": {
+    "transcriptions": 147,
+    "window_summaries": 48,
+    "final_notes": 23,
+    "alerts": 1,
+    "dlq": 0
+  }
+}

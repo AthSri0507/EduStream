@@ -1,0 +1,1543 @@
+{
+  "checks": [
+    {
+      "name": "all records match the JSON Schemas",
+      "ok": true,
+      "detail": "1362 records"
+    },
+    {
+      "name": "hypothesis_verifier_1122: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "hypothesis_verifier_1122: complete",
+      "ok": true,
+      "detail": "405/405 chunks across 135 windows"
+    },
+    {
+      "name": "hypothesis_verifier_1122: each window emitted once",
+      "ok": true,
+      "detail": "135 distinct windows, 135 records"
+    },
+    {
+      "name": "hypothesis_verifier_1122: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "hypothesis_verifier_1122: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10049 ms after the flush's event time"
+    },
+    {
+      "name": "hypothesis_verifier_1122: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "45/45 updates, 45 records"
+    },
+    {
+      "name": "hypothesis_verifier_1122: every window in exactly one update",
+      "ok": true,
+      "detail": "135 windows in updates, 135 windows emitted"
+    },
+    {
+      "name": "hypothesis_verifier_1122: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "12 passes, 12 records: 0-360 fallback, 360-720 llm, 720-1080 llm, 1080-1440 llm, 1440-1800 llm, 1800-2160 llm, 2160-2520 llm, 2520-2880 fallback, 2880-3240 llm, 3240-3600 fallback, 3600-3960 llm, 3960-4041 fallback"
+    },
+    {
+      "name": "hypothesis_verifier_1122: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 4041 s, last cut 4041 s"
+    },
+    {
+      "name": "hypothesis_verifier_1122: topics numbered 1..N",
+      "ok": true,
+      "detail": "8 topics"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: complete",
+      "ok": true,
+      "detail": "259/259 chunks across 87 windows"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: each window emitted once",
+      "ok": true,
+      "detail": "87 distinct windows, 87 records"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10047 ms after the flush's event time"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "29/29 updates, 29 records"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: every window in exactly one update",
+      "ok": true,
+      "detail": "87 windows in updates, 87 windows emitted"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "8 passes, 8 records: 0-360 llm, 360-720 llm, 720-1080 llm, 1080-1440 llm, 1440-1800 llm, 1800-2160 llm, 2160-2520 llm, 2520-2586 llm"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 2586 s, last cut 2586 s"
+    },
+    {
+      "name": "ocw6001_l01_live_1123b: topics numbered 1..N",
+      "ok": true,
+      "detail": "7 topics"
+    },
+    {
+      "name": "no LATE_DROP alerts",
+      "ok": true,
+      "detail": "0 LATE_DROP"
+    },
+    {
+      "name": "DLQ as expected",
+      "ok": true,
+      "detail": "0 DLQ record(s), expected 0"
+    },
+    {
+      "name": "db: chunks == distinct transcripts",
+      "ok": true,
+      "detail": "844 in SQLite, 844 in Kafka"
+    },
+    {
+      "name": "db: windows == topic windows (keys and content)",
+      "ok": true,
+      "detail": "281 in SQLite, 281 distinct in Kafka"
+    },
+    {
+      "name": "db: live updates == topic updates, with all their drafts",
+      "ok": true,
+      "detail": "94 updates and 103 drafts in SQLite, 94 distinct updates in Kafka"
+    },
+    {
+      "name": "db: passes == topic passes, with all their topics and elements",
+      "ok": true,
+      "detail": "24 passes, 21 topics, 101 elements in SQLite"
+    },
+    {
+      "name": "db: no draft left in the search index of a finished lecture",
+      "ok": false,
+      "detail": "6 draft rows"
+    },
+    {
+      "name": "db: alerts == distinct topic alerts",
+      "ok": true,
+      "detail": "117 in SQLite"
+    }
+  ],
+  "lectures": {
+    "hypothesis_verifier_1122": {
+      "partition": 2,
+      "chunks_sent": 405,
+      "windows": 135,
+      "last_window_emitted_after_flush_ms": 10049,
+      "updates": {
+        "llm": 45
+      },
+      "passes": {
+        "fallback": 4,
+        "llm": 8
+      }
+    },
+    "ocw6001_l01_live_1123b": {
+      "partition": 1,
+      "chunks_sent": 259,
+      "windows": 87,
+      "last_window_emitted_after_flush_ms": 10047,
+      "updates": {
+        "llm": 29
+      },
+      "passes": {
+        "llm": 8
+      }
+    }
+  },
+  "notebooks": {
+    "hypothesis_verifier_1122": {
+      "topics": {
+        "1": {
+          "title": "Hypotheses and Test Statistic",
+          "elements": [
+            [
+              "para",
+              410.0,
+              "Hypothesis definition recap. A hypothesis is a statement about a population parameter that you intend to test, and the null hypothesis H\u2080 will always be expressed with an equality sign while the alternate hypothesis H\u2081 never contains an equality sign"
+            ],
+            [
+              "para",
+              440.0,
+              "Test statistic. The test statistic is a function of the sample data that is used to decide whether the hypothesized parameter value is plausible"
+            ],
+            [
+              "para",
+              760.0,
+              "Alpha and confidence. Alpha is the chosen significance level, typically 0.05, which corresponds to a 95 % confidence level; a smaller alpha such as 0.01 yields a 99 % confidence level"
+            ],
+            [
+              "para",
+              830.0,
+              "Test distributions. The test may involve normal, t, F, or chi\u2011square distributions, but for this lecture we restrict ourselves to the normal distribution and compute the test statistic under the null hypothesis, denoted by \u03c6"
+            ],
+            [
+              "para",
+              1040.0,
+              "Two\u2011tail decision rule. In a two\u2011tail test we reject the null hypothesis when the test statistic falls in either tail of the standard normal curve\u2014specifically, if it exceeds the upper critical value or falls below the lower critical value determined by the chosen alpha"
+            ]
+          ],
+          "question": {
+            "q": "What is the key difference in how the null and alternate hypotheses are written?",
+            "answer": "The null hypothesis includes an equality sign (e.g., H\u2080: \u03b8=\u03b8\u2080) while the alternate hypothesis never includes an equality sign."
+          },
+          "end": 1080.0
+        },
+        "2": {
+          "title": "Z\u2011score and Decision Rule for Two\u2011Sided Tests",
+          "elements": [
+            [
+              "para",
+              1080.0,
+              "Z\u2011score construction. The Z\u2011score is formed by subtracting the hypothesised population mean \u03bc from the sample statistic (often the sample mean \u0305X) and dividing by the known population standard deviation \u03c3. Because the sampling distribution of \u0305X has mean \u03bc, the resulting Z has mean zero and unit variance, so it follows a standard normal distribution"
+            ],
+            [
+              "para",
+              1140.0,
+              "Critical region for a two\u2011sided test. Any computed Z that falls below \u20131.96 or above +1.96 lies in the rejection region"
+            ],
+            [
+              "example",
+              1250.0,
+              "Example (Decision rule for a coin\u2011toss test): A sample of 64 coin tosses is taken and the test is performed at the 0.05 significance level. The null hypothesis states the coin is fair (p=0.5). Steps: Compute the sample proportion \\(\\hat p = X/64\\).; Form the Z\u2011score \\(Z = (\\hat p - 0.5)/\\sqrt{0.5(1-0.5)/64}\\).; Reject H\u2080 if Z < \u20131.96 or Z > 1.96.."
+            ],
+            [
+              "para",
+              1180.0,
+              "Critical Region. The 95% area of the standard normal distribution defines the critical region for a two\u2011sided test"
+            ],
+            [
+              "para",
+              1400.0,
+              "Procedure to apply the rule. First draw the standard normal curve, mark the critical values \u20131.96 and +1.96, and then compare the calculated Z to these bounds. If the Z lies in either tail, the null hypothesis is rejected; otherwise it is not rejected"
+            ],
+            [
+              "para",
+              1480.0,
+              "Mean and standard deviation. Assuming the coin is fair, the binomial mean is \u03bc = Np = 64\u00b70.5 = 32 and the standard deviation is \u03c3 = \u221a(Npq) = \u221a(64\u00b70.5\u00b70.5) = 4"
+            ],
+            [
+              "para",
+              1550.0,
+              "Z\u2011score formula. The Z\u2011score for an observed number of heads X is Z = (X\u2212\u03bc)/\u03c3, which here becomes Z = (X\u221232)/4"
+            ],
+            [
+              "example",
+              1600.0,
+              "Example (Solving for the critical X values): Set the Z value to the critical value \u00b11.96 and solve for X. Steps: (X\u221232)/4 = 1.96 \u2192 X = 1.96\u00b74 + 32 \u2248 39.84."
+            ],
+            [
+              "para",
+              1680.0,
+              "Critical Value Calculation. The critical value for a two\u2011sided test is found by solving (x\u2212\u03bc)/\u03c3 = \u00b11.96, which gives x = \u03bc \u00b1 1.96\u03c3"
+            ],
+            [
+              "para",
+              1700.0,
+              "Rejection region. For a two\u2011sided test the rejection region is X \u2264 24.16 or X \u2265 39.84, corresponding to Z \u2264 \u22121.96 or Z \u2265 1.96"
+            ],
+            [
+              "para",
+              1740.0,
+              "Integer boundaries. Because X must be an integer, we round the critical values: reject H0 if X \u2264 24 or X \u2265 40; otherwise accept H0 for 25 \u2264 X \u2264 39"
+            ],
+            [
+              "para",
+              1740.0,
+              "Integer Boundaries. The acceptance region is therefore 25 \u2264 X \u2264 39"
+            ]
+          ],
+          "question": {
+            "q": "What are the critical Z values for a two\u2011sided test at the 0.05 significance level?",
+            "answer": "\u20131.96 and +1.96"
+          },
+          "end": 1800.0
+        },
+        "3": {
+          "title": "Confidence Interval and Significance Level",
+          "elements": [
+            [
+              "para",
+              1910.0,
+              "Significance vs. confidence. Increasing the level of significance (i.e., decreasing \u03b1) widens the confidence interval because a smaller \u03b1 requires a larger critical value to keep the Type I error probability fixed"
+            ]
+          ],
+          "question": null,
+          "end": 2040.0
+        },
+        "4": {
+          "title": "Potato Wafer Net\u2011Weight Example",
+          "elements": [
+            [
+              "para",
+              2070.0,
+              "Company claim. A bag of potato wafers is labeled to contain 454 g of product, but the actual net weight varies from bag to bag"
+            ],
+            [
+              "para",
+              2170.0,
+              "Quality Assurance Testing. The quality assurance team periodically performs hypothesis tests to decide whether the packaging machine is working properly or not"
+            ],
+            [
+              "para",
+              2310.0,
+              "Hypothesis Classification. The alternative hypothesis H1 is that \u03bc \u2260 454, expressed as a two\u2011sided test"
+            ],
+            [
+              "para",
+              2390.0,
+              "Null Hypothesis Definition. The null hypothesis is that the mean weight of the potato wafers equals 454 grams"
+            ],
+            [
+              "para",
+              2460.0,
+              "Decision Rule. The decision rule is therefore: reject H0 when z < zc1 or z > zc2; otherwise fail to reject H0"
+            ]
+          ],
+          "question": {
+            "q": "What is the null hypothesis regarding the potato wafer net weight?",
+            "answer": "H\u2080: \u03bc = 454\u202fg"
+          },
+          "end": 2520.0
+        },
+        "5": {
+          "title": "Testing at 95%",
+          "elements": [
+            [
+              "para",
+              2550.0,
+              "Testing at 95%. A random sample of 12 kids is taken and given walnuts"
+            ]
+          ],
+          "question": null,
+          "end": 2880.0
+        },
+        "6": {
+          "title": "t\u2011test with unknown population standard deviation",
+          "elements": [
+            [
+              "para",
+              3000.0,
+              "Unknown \u03c3 \u2192 t\u2011test. When the population standard deviation is not given, the sample standard deviation must be used and the test statistic follows a t\u2011distribution. The sample standard deviation is calculated as the square root of the sum of squared deviations from the mean divided by n\u20111"
+            ],
+            [
+              "example",
+              3150.0,
+              "Example (Computing s and \u03c3\u2093\u0304 for the potato wafer data):  Steps: Divide the sum by n\u20111 = 11 to obtain the sample variance s\u00b2.; Take the square root to get s = \u221a(s\u00b2).."
+            ],
+            [
+              "para",
+              3080.0,
+              "Sample Standard Deviation. In the lecture the formula was written as \u221a(\u2211(x\u1d62\u2212x\u0304)\u00b2/(n\u22121))"
+            ]
+          ],
+          "question": null,
+          "end": 3240.0
+        },
+        "7": {
+          "title": "Z\u2011score Calculation",
+          "elements": [
+            [
+              "para",
+              3350.0,
+              "Z\u2011score Calculation. The null hypothesis is \u03bc=100. The sample mean \u03c3\u0305 is 106. The test statistic is (106-100)/(9.1/\u221a12)"
+            ]
+          ],
+          "question": null,
+          "end": 3600.0
+        },
+        "8": {
+          "title": "Decision Rule for t\u2011Test with Unknown \u03c3",
+          "elements": [
+            [
+              "para",
+              3670.0,
+              "t\u2011critical value. For a two\u2011sided test at the 5 % significance level with 11 degrees of freedom, the critical t value is 1.796. This value is read from the t\u2011distribution table and serves as the boundary for the rejection region"
+            ],
+            [
+              "para",
+              3870.0,
+              "Rejection condition. The null hypothesis is rejected when the calculated test statistic lies outside the interval defined by \u00b11.796. If the statistic is greater than 1.796 or less than \u20131.796, the result is statistically significant at the 5 % level"
+            ],
+            [
+              "example",
+              3860.0,
+              "Example (Applying the decision rule): The test statistic computed earlier was t = 2.28. Compare this value to the critical t of 1.796. Steps: The calculated t = 2.28 is greater than the positive critical value 1.796.; Since 2.28 lies outside the interval (\u20131.796,\u202f1.796), the null hypothesis is rejected.."
+            ],
+            [
+              "para",
+              3910.0,
+              "Null hypothesis interpretation. The null hypothesis states \u03bc = 100, meaning eating walnuts makes no difference in IQ. Rejecting it leads to the conclusion that walnuts do affect IQ"
+            ]
+          ],
+          "question": {
+            "q": "What critical t value is used for a two\u2011sided test at the 5\u202f% level with 11 degrees of freedom?",
+            "answer": "1.796"
+          },
+          "end": 4040.725
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Hypothesis definition recap. A hypothesis is a statement about a population parameter that you intend to test. The test statistic is a function of the sample data used to decide whether the hypothesis is plausible"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "Alternate hypothesis. The alternate hypothesis is always expressed without an equality sign; it takes the form H\u2081: \u03b8\u2260\u03b8\u2080 or H\u2081: \u03b8>\u03b8\u2080 or H\u2081: \u03b8<\u03b8\u2080, never H\u2081: \u03b8=\u03b8\u2080"
+            ]
+          ]
+        },
+        {
+          "update": 6,
+          "generator": "llm",
+          "elements": [
+            [
+              "u6e0",
+              null,
+              "Type I and II Errors. A type I error occurs when the null hypothesis is rejected while it is actually true"
+            ]
+          ]
+        },
+        {
+          "update": 7,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 8,
+          "generator": "llm",
+          "elements": [
+            [
+              "u8e0",
+              null,
+              "Alpha and Confidence. Alpha is the chosen significance level, typically 0.05, which corresponds to a 95 % confidence level. A smaller alpha, such as 0.01, yields a 99 % confidence level"
+            ]
+          ]
+        },
+        {
+          "update": 9,
+          "generator": "llm",
+          "elements": [
+            [
+              "u9e0",
+              null,
+              "Test Distributions. The test can involve normal, t, F, or chi\u2011square distributions, but we are only using the normal distribution for this lecture. The test statistic will be calculated under the null hypothesis, which is denoted by \u03c6"
+            ]
+          ]
+        },
+        {
+          "update": 10,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 11,
+          "generator": "llm",
+          "elements": [
+            [
+              "u11e0",
+              null,
+              "Rejecting the null hypothesis occurs when the test statistic lies in either tail of the standard normal distribution. In a two\u2011tail test, if the statistic is larger than the upper critical value or smaller than the lower critical value, we reject the null. This decision is based on the chosen alpha level and the corresponding critical points on the curve."
+            ]
+          ]
+        },
+        {
+          "update": 12,
+          "generator": "llm",
+          "elements": [
+            [
+              "u12e0",
+              null,
+              "Z\u2011score construction. The sampling distribution of (\bar X) has mean (mu), so the Z\u2011score has mean zero and unit variance, i.e. it follows a standard normal distribution"
+            ],
+            [
+              "u12e1",
+              null,
+              "Decision rule. If the computed Z lies outside this interval, the null hypothesis is rejected"
+            ]
+          ]
+        },
+        {
+          "update": 13,
+          "generator": "llm",
+          "elements": [
+            [
+              "u13e0",
+              null,
+              "Critical Region. The 95% area of the standard normal distribution defines the critical region for a two\u2011sided test"
+            ]
+          ]
+        },
+        {
+          "update": 14,
+          "generator": "llm",
+          "elements": [
+            [
+              "u14e0",
+              null,
+              "Decision Rule. To decide whether to reject the null, first draw the standard normal curve and identify the critical region"
+            ]
+          ]
+        },
+        {
+          "update": 15,
+          "generator": "llm",
+          "elements": [
+            [
+              "u15e0",
+              null,
+              "Decision Rule. The decision rule at a 0.05 significance level is to reject the null hypothesis if the computed Z\u2011score lies outside the interval \u20131.96 to 1.96"
+            ]
+          ]
+        },
+        {
+          "update": 16,
+          "generator": "llm",
+          "elements": [
+            [
+              "u16e0",
+              null,
+              "Mean and Standard Deviation. The mean of the binomial distribution is calculated as \u03bc = Np, which for 64 trials with p = 0.5 gives \u03bc = 32"
+            ]
+          ]
+        },
+        {
+          "update": 17,
+          "generator": "llm",
+          "elements": [
+            [
+              "u17e0",
+              null,
+              "Solving for X. Setting the Z value equal to 1.96 gives (x\u221232)/4=1.96, so x=1.96\u00d74+32\u224839.84"
+            ]
+          ]
+        },
+        {
+          "update": 18,
+          "generator": "llm",
+          "elements": [
+            [
+              "u18e0",
+              null,
+              "Critical Value Calculation. The critical value for a two\u2011sided test is found by solving (x\u2212\u03bc)/\u03c3 = \u00b11.96, which gives x = \u03bc \u00b1 1.96\u03c3. The rejection region is therefore X \u2264 24.16 or X \u2265 39.84"
+            ]
+          ]
+        },
+        {
+          "update": 19,
+          "generator": "llm",
+          "elements": [
+            [
+              "u19e0",
+              null,
+              "Integer Boundaries. The critical region for the two\u2011sided test is X \u2264 24.16 or X \u2265 39.84. The acceptance region is therefore 25 \u2264 X \u2264 39"
+            ],
+            [
+              "u19e1",
+              null,
+              "Remember that the integer rounding of the critical values defines the exact rejection and acceptance regions."
+            ]
+          ]
+        },
+        {
+          "update": 20,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 21,
+          "generator": "llm",
+          "elements": [
+            [
+              "u21e0",
+              null,
+              "Significance and Confidence. Increasing the level of significance (decreasing alpha) widens the confidence interval, because a smaller alpha requires a larger critical value to maintain the same probability of Type I error"
+            ]
+          ]
+        },
+        {
+          "update": 22,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 23,
+          "generator": "llm",
+          "elements": [
+            [
+              "u23e0",
+              null,
+              "Potato wafer example. The actual net weight of a bag varies around 454 g, and the company claims the mean net weight is 454 g"
+            ]
+          ]
+        },
+        {
+          "update": 24,
+          "generator": "llm",
+          "elements": [
+            [
+              "u24e0",
+              null,
+              "Quality Assurance Testing. The quality assurance team periodically performs hypothesis tests to decide whether the packaging machine is working properly or not"
+            ]
+          ]
+        },
+        {
+          "update": 25,
+          "generator": "llm",
+          "elements": [
+            [
+              "u25e0",
+              null,
+              "Hypothesis Classification. The alternative hypothesis H1 is that \u03bc \u2260 454, expressed as a two\u2011sided test"
+            ]
+          ]
+        },
+        {
+          "update": 26,
+          "generator": "llm",
+          "elements": [
+            [
+              "u26e0",
+              null,
+              "Null Hypothesis Definition. The null hypothesis is that the mean weight of the potato wafers equals 454 grams"
+            ]
+          ]
+        },
+        {
+          "update": 27,
+          "generator": "llm",
+          "elements": [
+            [
+              "u27e0",
+              null,
+              "Decision Rule. The decision rule is therefore: reject H0 when z < zc1 or z > zc2; otherwise fail to reject H0"
+            ]
+          ]
+        },
+        {
+          "update": 28,
+          "generator": "llm",
+          "elements": [
+            [
+              "u28e0",
+              null,
+              "Testing at 95%. A random sample of 12 kids is taken and given walnuts"
+            ]
+          ]
+        },
+        {
+          "update": 29,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 30,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 31,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 32,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 33,
+          "generator": "llm",
+          "elements": [
+            [
+              "u33e0",
+              null,
+              "Unknown \u03c3 \u2192 t\u2011test. When the population standard deviation is not given, the sample standard deviation must be used and the test statistic follows a t\u2011distribution"
+            ]
+          ]
+        },
+        {
+          "update": 34,
+          "generator": "llm",
+          "elements": [
+            [
+              "u34e0",
+              null,
+              "Sample Standard Deviation. The sample standard deviation is calculated as the square root of the sum of squared deviations from the mean divided by n\u20111. In the lecture the formula was written as \u221a(\u2211(x\u1d62\u2212x\u0304)\u00b2/(n\u22121))"
+            ]
+          ]
+        },
+        {
+          "update": 35,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 36,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 37,
+          "generator": "llm",
+          "elements": [
+            [
+              "u37e0",
+              null,
+              "Z\u2011score Calculation. The null hypothesis is \u03bc=100. The sample mean \u03c3\u0305 is 106. The test statistic is (106-100)/(9.1/\u221a12)"
+            ]
+          ]
+        },
+        {
+          "update": 38,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 39,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 40,
+          "generator": "llm",
+          "elements": [
+            [
+              "u40e0",
+              null,
+              "t\u2011critical value. For a two\u2011sided test at the 5 % significance level with 11 degrees of freedom, the critical t value is 1.796. This value is obtained from the t\u2011distribution table and is used to decide whether to reject the null hypothesis"
+            ]
+          ]
+        },
+        {
+          "update": 41,
+          "generator": "llm",
+          "elements": [
+            [
+              "u41e0",
+              null,
+              "Rejection Condition. For a two\u2011sided test at the 5 % significance level, the null hypothesis is rejected when the test statistic lies outside the interval from \u20131.96 to 1.96"
+            ]
+          ]
+        },
+        {
+          "update": 42,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 43,
+          "generator": "llm",
+          "elements": [
+            [
+              "u43e0",
+              null,
+              "Null Hypothesis Interpretation. The null hypothesis is stated as \u03bc = 100, meaning that eating walnuts has no effect on IQ. The conclusion is that if the test statistic lies beyond the critical t value of 1.796, we reject this null hypothesis"
+            ]
+          ]
+        },
+        {
+          "update": 44,
+          "generator": "llm",
+          "elements": []
+        }
+      ]
+    },
+    "ocw6001_l01_live_1123b": {
+      "topics": {
+        "1": {
+          "title": "Course Structure",
+          "elements": [
+            [
+              "para",
+              220.0,
+              "Course Goals. Practice by typing and coding is emphasized as the underlying requirement"
+            ],
+            [
+              "para",
+              230.0,
+              "Three main objectives. The course has three main objectives: acquire conceptual knowledge, develop programming skills, and learn problem\u2011solving through the problem sets. All of these are underpinned by regular practice: typing code and working on assignments"
+            ],
+            [
+              "para",
+              280.0,
+              "Course Structure. The course is divided into three main sections: programming fundamentals, control flow, and code quality. The first section covers how to represent knowledge with data structures and how to decide which objects to create. The second section focuses on control flow, explaining that programs are not linear and often involve decisions. The third section emphasizes writing readable, modular code that others can understand and reuse"
+            ],
+            [
+              "para",
+              330.0,
+              "Code Readability. Good code must be readable and understandable by others, especially in a large company setting. It should be well\u2011organized and modular so that future readers, including the original author, can easily reread and maintain it"
+            ]
+          ],
+          "question": {
+            "q": "What are the three sections of the course content?",
+            "answer": "Programming fundamentals (data structures and objects), control flow (decisions and jumps), and code quality (readable, modular code)"
+          },
+          "end": 360.0
+        },
+        "2": {
+          "title": "Computer Operations and Primitive vs User\u2011Defined Calculations",
+          "elements": [
+            [
+              "para",
+              420.0,
+              "What a computer does. A computer performs two fundamental activities: it carries out calculations and it stores the results in memory. Modern computers can execute billions of calculations per second and have hundreds of gigabytes of storage available"
+            ],
+            [
+              "para",
+              450.0,
+              "Kinds of calculations. Calculations fall into two categories. Primitive calculations are built\u2011in operations such as addition, subtraction, and multiplication. User\u2011defined calculations are created by combining these primitives, allowing programmers to define new types of operations that the computer can also execute"
+            ]
+          ],
+          "question": {
+            "q": "What are the two categories of calculations a computer can perform?",
+            "answer": "Primitive calculations (built\u2011in operations) and user\u2011defined calculations (combinations of primitives)."
+          },
+          "end": 520.0
+        },
+        "3": {
+          "title": "Declarative and Imperative Knowledge with a Random Selection Example",
+          "elements": [
+            [
+              "para",
+              520.0,
+              "Declarative knowledge consists of statements of fact that a computer can store and retrieve, such as \"Someone will win a prize before class ends.\""
+            ],
+            [
+              "para",
+              570.0,
+              "Imperative knowledge is the recipe or sequence of steps that a machine must follow to achieve a goal, for example the steps required for someone to win a Google Cardboard before class ends."
+            ],
+            [
+              "example",
+              690.0,
+              "Example (Choosing a Random Responder): Select a random integer between 16 and 272 to pick a responder from the list. Steps: Call random.randint(16,272).; The call returns 75.; Locate responder number 75 in the list.."
+            ],
+            [
+              "para",
+              770.0,
+              "Declarative knowledge states that the square root of a number x is a value y such that y\u00b7y = x, which is a factual statement."
+            ],
+            [
+              "para",
+              780.0,
+              "Imperative knowledge tells a computer how to obtain that fact by following a recipe of steps, rather than stating the fact itself."
+            ],
+            [
+              "example",
+              790.0,
+              "Example (Newton\u2011Raphson iteration for \u221a16): Start with x = 16 and an initial guess G = 3. Steps: Compute G\u00b7G = 3\u00b73 = 9."
+            ],
+            [
+              "para",
+              810.0,
+              "Newton\u2011Raphson Iteration. (G + X/G)/2, and repeats the test"
+            ],
+            [
+              "para",
+              870.0,
+              "Recipe structure. The imperative recipe consists of three parts: a linear sequence of steps, a control decision that checks whether the current guess is close enough, and a termination condition that stops the loop when the tolerance is met"
+            ],
+            [
+              "para",
+              900.0,
+              "Stopping Condition. The recipe must stop, so we set a tolerance such as 0.01 or 0.001 to decide when the result is close enough"
+            ],
+            [
+              "para",
+              910.0,
+              "Stopping condition. A stopping condition is needed so the algorithm does not run forever; we choose a tolerance such as 0.01 or 0.001 and stop when the difference between G\u00b7G and x is within that tolerance"
+            ]
+          ],
+          "question": {
+            "q": "What is the difference between declarative and imperative knowledge?",
+            "answer": "Declarative knowledge is factual statements stored by the computer; imperative knowledge is a sequence of steps the computer must follow to achieve a result."
+          },
+          "end": 960.0
+        },
+        "4": {
+          "title": "Historical Computer Types and Basic Machine Architecture",
+          "elements": [
+            [
+              "para",
+              970.0,
+              "Fixed\u2011program computers. Early calculators were fixed\u2011program computers that could only perform addition, subtraction, multiplication, and division; they could not be reprogrammed for other tasks"
+            ],
+            [
+              "para",
+              1000.0,
+              "Stored\u2011program computers introduced a memory that holds a sequence of instructions, allowing the same hardware to execute different programs by changing the stored instruction sequence."
+            ],
+            [
+              "para",
+              1040.0,
+              "Basic architecture. The core architecture of a modern computer has four main parts: memory (holds data and instructions), input/output, the arithmetic\u2011logic unit (ALU) which performs primitive operations, and the control unit which directs the flow of execution"
+            ]
+          ],
+          "question": {
+            "q": "What distinguishes a fixed\u2011program computer from a stored\u2011program computer?",
+            "answer": "A fixed\u2011program computer can only perform a single set of operations, while a stored\u2011program computer can hold and execute different instruction sequences."
+          },
+          "end": 1080.0
+        },
+        "5": {
+          "title": "Control Unit Operation and Control Flow",
+          "elements": [
+            [
+              "para",
+              1080.0,
+              "Program counter. The control unit contains a program counter that starts at the first instruction when a sequence is loaded. It fetches each instruction, sends it to the ALU, and after execution the program counter increments by one to fetch the next instruction"
+            ],
+            [
+              "para",
+              1080.0,
+              "Control Unit Flow. A test instruction can compare two values and, based on the result, either continue linearly or branch by setting the program counter to a different address"
+            ],
+            [
+              "para",
+              1170.0,
+              "Control Flow. The control unit can skip or repeat instructions, not just step linearly. When the last instruction finishes, the computer may output a result. The interpreter decides whether to go to the next instruction, skip, or repeat based on the instruction type"
+            ]
+          ],
+          "question": {
+            "q": "What does the program counter do after an instruction is executed?",
+            "answer": "It increments by one to fetch the next instruction."
+          },
+          "end": 1230.0
+        },
+        "6": {
+          "title": "Primitives, Expressions, and Syntax",
+          "elements": [
+            [
+              "para",
+              1230.0,
+              "Primitive Operations. The primitive operations of a stored\u2011program computer include addition, subtraction, logic operations, tests (equal, less than, etc.), and data movement"
+            ],
+            [
+              "para",
+              1260.0,
+              "Primitives and Expressions. Programming languages provide a convenient set of primitives beyond the six core machine commands, allowing higher\u2011level constructs. Once a language defines its primitives, programmers can compose them into expressions that evaluate to values with meaning in that language"
+            ],
+            [
+              "para",
+              1380.0,
+              "Syntax and Static Semantics. Primitive constructs such as addition and subtraction form the building blocks of expressions. In English, a syntactically valid sentence follows the pattern noun\u2011verb\u2011noun, e.g., \"cat hugs boy\"; a sequence of nouns like \"cat dog boy\" is invalid. Similarly, a programming expression must obey the language grammar, such as a variable followed by a number, which is not syntactically valid, whereas an operator followed by another operator is acceptable. Once a syntactically valid phrase or expression is formed, the next concern is its static semantics, which determine whether the meaning is coherent, such as \"I am\" being sensible while \"I am Hungary\" is nonsensical"
+            ],
+            [
+              "para",
+              1440.0,
+              "In the lecture, the example 3.2 \u00d7 5 is syntactically correct but semantically questionable if 3.2 is treated as a word."
+            ],
+            [
+              "para",
+              1490.0,
+              "Semantic ambiguity. An expression can be syntactically correct yet semantically ambiguous, as illustrated by the phrase \u201cflying planes can be dangerous,\u201d which can mean either the act of flying is dangerous or the plane in the air is dangerous"
+            ],
+            [
+              "para",
+              1530.0,
+              "Single program meaning. In programming languages a program has exactly one meaning; the computer executes precisely the statements written, never adding extra variables or changing behavior on its own"
+            ],
+            [
+              "para",
+              1580.0,
+              "Syntax errors. When a line is syntactically incorrect Python displays an error message that points to the offending line, allowing the programmer to locate and fix the mistake"
+            ],
+            [
+              "para",
+              1620.0,
+              "Static semantic errors are caught by Python only when execution reaches the branch where the error occurs, which can be frustrating because the program may produce an unexpected result, such as outputting 10 instead of the expected 0."
+            ],
+            [
+              "para",
+              1670.0,
+              "Program crashes. A program crash means the program stops running; it is not a decision by the computer but a consequence of an error in the code"
+            ],
+            [
+              "para",
+              1710.0,
+              "Shell vs editor. The Python interpreter can run commands typed in the shell (right side) for quick tests, while the editor (left side) holds longer scripts; the shell evaluates each line immediately, whereas the editor allows batch execution"
+            ],
+            [
+              "para",
+              1760.0,
+              "Objects and types. In Python everything is an object, and each object\u2019s type defines the operations that are valid on it, preventing invalid operations at runtime"
+            ],
+            [
+              "para",
+              1810.0,
+              "Object categories. Python treats everything as an object and distinguishes two categories: scalar objects, which are indivisible, and non\u2011scalar objects, which contain internal structure and can be subdivided into elements"
+            ],
+            [
+              "para",
+              1880.0,
+              "Scalar examples. Scalar objects include integers, floats, booleans, and the special None value; booleans have exactly two values, True and False, with capitalized letters, and None is a singleton representing the absence of a value"
+            ],
+            [
+              "para",
+              2020.0,
+              "Print vs expression. Evaluating an expression such as 3+2 in the shell displays the result but does not constitute printed output; to send output to the console you must use the print statement, which writes the value for any user to see"
+            ],
+            [
+              "example",
+              2020.0,
+              "Example (Printing a value): The statement print(5) is executed in a script. Steps: The interpreter evaluates the argument 5, which is an integer.; The print function writes the string \"5\" to the console.."
+            ],
+            [
+              "para",
+              2050.0,
+              "Expression syntax. An expression follows the form object operator object and evaluates to a value; the result type depends on the operand types, with mixed integer\u2011float operations yielding a float"
+            ],
+            [
+              "para",
+              2090.0,
+              "Arithmetic operators. Python provides addition (+), subtraction (\u2011), multiplication (*), division (/), remainder (%), and exponentiation (**); the remainder operator returns the modulus and ** raises the left operand to the power of the right operand"
+            ]
+          ],
+          "question": {
+            "q": "What is the difference between syntax and static semantics in programming languages?",
+            "answer": "Syntax checks the grammatical form of an expression, while static semantics checks whether its meaning is coherent."
+          },
+          "end": 2160.0
+        },
+        "7": {
+          "title": "Variable Assignment and Rebinding",
+          "elements": [
+            [
+              "para",
+              2180.0,
+              "Descriptive naming. Choosing a descriptive variable name lets you retrieve the stored value later, making the program easier to read and maintain. Once a name is bound, any later occurrence of that name refers to the same value in memory until the binding is changed"
+            ],
+            [
+              "example",
+              2280.0,
+              "Example (Circle area calculation): Compute the area of a circle using variables for \u03c0 and radius. Steps: pi = 3.1599; radius = 2.2; area = pi * radius * radius."
+            ],
+            [
+              "para",
+              2200.0,
+              "Assignment operator. The equal sign is an assignment operator that binds a value to a variable name. In Python the assignment creates a binding between the name on the left\u2011hand side and the value produced by the right\u2011hand side expression. The value is stored in memory and the name becomes a reference to that stored value"
+            ],
+            [
+              "para",
+              2200.0,
+              "Variable Assignment. When you write pi = 3.14159, the float 3.14159 is stored in memory and the name pi refers to that value"
+            ],
+            [
+              "para",
+              2360.0,
+              "Expression vs. variable. In programming the right\u2011hand side of an assignment must be an expression that evaluates to a value, while the left\u2011hand side must be a single variable. This differs from mathematics where the equal sign can appear on both sides of an equation"
+            ],
+            [
+              "example",
+              2450.0,
+              "Example (Rebinding and garbage collection): Reassign the variable radius and observe the fate of the previous value. Steps: pi = 3.14; radius = 2.2; area = pi * radius * radius; radius = radius + 1."
+            ],
+            [
+              "para",
+              2480.0,
+              "Rebinding and Garbage Collection. The old 2.2 value remains in memory but has no reference, making it eligible for garbage collection"
+            ],
+            [
+              "para",
+              2550.0,
+              "Variable Rebinding. When radius is rebound to radius+1, the previously computed area remains unchanged because the program never recomputed it"
+            ],
+            [
+              "para",
+              2560.0,
+              "Control flow preview. The next lecture will introduce control flow, showing how to direct the computer to perform different actions based on conditions. This will allow the program to choose one path or another rather than executing a fixed sequence of statements"
+            ]
+          ],
+          "question": {
+            "q": "What does the equal sign do in a Python assignment?",
+            "answer": "It binds the value produced by the right\u2011hand side expression to the variable name on the left\u2011hand side."
+          },
+          "end": 2585.92
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "Course workflow. All lecture slides and code will be posted before each class, so students should download them in advance"
+            ]
+          ]
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "Course Goals. The course has three main objectives: acquire conceptual knowledge, develop programming skills, and learn problem\u2011solving through assignments. Practice by typing and coding is emphasized as the underlying requirement"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "Course Structure. The course is divided into three main sections: programming fundamentals, control flow, and code quality. The first section covers how to represent knowledge with data structures and how to decide which objects to create. The second section focuses on control flow, explaining that programs are not linear and often involve decisions. The third section emphasizes writing readable, modular code that others can understand and reuse"
+            ],
+            [
+              "u3e1",
+              null,
+              "Code Readability. Good code must be readable and understandable by others, especially in a large company setting. It should be well\u2011organized and modular so that future readers, including the original author, can easily reread and maintain it"
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Readable Code. Writing readable code and organizing it is essential to avoid a big mess that makes understanding or re\u2011understanding difficult"
+            ],
+            [
+              "u4e1",
+              null,
+              "Program Comparison. After learning Python, we compare programs by evaluating which is better or more efficient, focusing on algorithmic performance"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "Primitive Calculations. Computers perform two kinds of calculations: primitive operations built into the language, such as addition, subtraction, and multiplication, and user\u2011defined operations composed from those primitives. The latter are created by combining primitive types, and the computer can execute them once defined"
+            ],
+            [
+              "u5e1",
+              null,
+              "Declarative knowledge consists of statements of fact that the computer can store and retrieve."
+            ]
+          ]
+        },
+        {
+          "update": 6,
+          "generator": "llm",
+          "elements": [
+            [
+              "u6e0",
+              null,
+              "Imperative knowledge is the recipe, or the how-to, or the sequence of steps that a machine must follow to achieve a goal. In the example, the steps to win a Google Cardboard before class ends are given as a sequence that the machine follows."
+            ]
+          ]
+        },
+        {
+          "update": 7,
+          "generator": "llm",
+          "elements": [
+            [
+              "u7e0",
+              null,
+              "Random Selection. He writes random.randint(16,272) and obtains 75 as an example. This shows how a simple built\u2011in function can generate unbiased random integers within a specified range"
+            ],
+            [
+              "u7e1",
+              null,
+              "Example (Choosing a Random Responder): The random number 75 is used to locate the corresponding responder in a list that starts at 16 and ends at 272."
+            ]
+          ]
+        },
+        {
+          "update": 8,
+          "generator": "llm",
+          "elements": [
+            [
+              "u8e0",
+              null,
+              "Declarative vs Imperative. Declarative knowledge states that the square root of a number x is y such that y times y equals x, a fact that is true. Imperative knowledge tells the computer how to compute that fact, for example by following a recipe that starts with a guess G and iteratively refines it"
+            ]
+          ]
+        },
+        {
+          "update": 9,
+          "generator": "llm",
+          "elements": [
+            [
+              "u9e0",
+              null,
+              "Newton\u2011Raphson Iteration. The algorithm starts with a guess G and tests whether G times G is close enough to X. If not, it computes a new guess by averaging G and X over G, i.e. (G + X/G)/2, and repeats the test. The process continues until the difference is within a chosen tolerance"
+            ],
+            [
+              "u9e1",
+              null,
+              "Recipe Structure. The imperative recipe consists of three parts: a linear sequence of steps, control flow that decides whether the result is close enough, and a termination condition that stops the loop. These parts together form the flow of control for the algorithm"
+            ]
+          ]
+        },
+        {
+          "update": 10,
+          "generator": "llm",
+          "elements": [
+            [
+              "u10e0",
+              null,
+              "Stopping Condition. The recipe must stop, so we set a tolerance such as 0.01 or 0.001 to decide when the result is close enough"
+            ],
+            [
+              "u10e1",
+              null,
+              "Fixed\u2011Program vs Programmable. Historically, early calculators were fixed\u2011program computers that could only perform addition, subtraction, multiplication, and division"
+            ]
+          ]
+        },
+        {
+          "update": 11,
+          "generator": "llm",
+          "elements": [
+            [
+              "u11e0",
+              null,
+              "Stored\u2011program computers store a sequence of instructions that can be changed to perform different tasks on the same machine. They execute the sequence, allowing the same hardware to run multiple programs."
+            ],
+            [
+              "u11e1",
+              null,
+              "Basic Machine Architecture. The core architecture consists of four main parts: memory, input/output, the ALU, and the control unit. Memory holds both data and the instruction sequence. The ALU performs primitive operations such as addition and subtraction"
+            ]
+          ]
+        },
+        {
+          "update": 12,
+          "generator": "llm",
+          "elements": [
+            [
+              "u12e0",
+              null,
+              "Control Unit Flow. The control unit contains a program counter that starts at the first instruction when a sequence is loaded. It fetches each instruction, sends it to the ALU, and after execution the program counter increments by one to fetch the next instruction. A test instruction can compare two values and, based on the result, either continue linearly or branch by setting the program counter to a different address"
+            ]
+          ]
+        },
+        {
+          "update": 13,
+          "generator": "llm",
+          "elements": [
+            [
+              "u13e0",
+              null,
+              "Control Flow. The control unit can skip or repeat instructions, not just step linearly. When the last instruction finishes, the computer may output a result. The interpreter decides whether to go to the next instruction, skip, or repeat based on the instruction type"
+            ],
+            [
+              "u13e1",
+              null,
+              "Primitive Operations. The primitive operations of a stored\u2011program computer include addition, subtraction, logic operations, tests (equal, less than, etc.), and data movement"
+            ]
+          ]
+        },
+        {
+          "update": 14,
+          "generator": "llm",
+          "elements": [
+            [
+              "u14e0",
+              null,
+              "Primitives and Expressions. Programming languages provide a convenient set of primitives beyond the six core machine commands, allowing higher\u2011level constructs. Once a language defines its primitives, programmers can compose them into expressions that evaluate to values with meaning in that language"
+            ]
+          ]
+        },
+        {
+          "update": 15,
+          "generator": "llm",
+          "elements": [
+            [
+              "u15e0",
+              null,
+              "Syntax and Static Semantics. Primitive constructs such as addition and subtraction form the building blocks of expressions. In English, a syntactically valid sentence follows the pattern noun\u2011verb\u2011noun, e.g., \"cat hugs boy\"; a sequence of nouns like \"cat dog boy\" is invalid. Similarly, a programming expression must obey the language grammar, such as a variable followed by a number, which is not syntactically valid, whereas an operator followed by another operator is acceptable. Once a syntactically valid phrase or expression is formed, the next concern is its static semantics, which determine whether the meaning is coherent, such as \"I am\" being sensible while \"I am Hungary\" is nonsensical"
+            ]
+          ]
+        },
+        {
+          "update": 16,
+          "generator": "llm",
+          "elements": [
+            [
+              "u16e0",
+              null,
+              "Static semantics checks that expressions are meaningful before execution, such as ensuring operands match operator types. In the lecture, the example 3.2 \u00d7 5 is syntactically correct but semantically questionable if 3.2 is treated as a word."
+            ],
+            [
+              "u16e1",
+              null,
+              "Semantic Ambiguity. The example \"flying planes can be dangerous\" was used to show that a sentence may be syntactically correct yet semantically ambiguous. This demonstrates that static semantics alone cannot resolve meaning without context"
+            ]
+          ]
+        },
+        {
+          "update": 17,
+          "generator": "llm",
+          "elements": [
+            [
+              "u17e0",
+              null,
+              "Program Meaning. The program you write has only one meaning; the computer executes exactly the statements you provide, not something else. Errors that appear are simply messages pointing to syntactically incorrect lines, which you can correct as a programmer"
+            ],
+            [
+              "u17e1",
+              null,
+              "Debugging. When an error pops up, it is a text message indicating the line and nature of the syntax problem. The more you program, the easier it becomes to read these messages and fix the code"
+            ]
+          ]
+        },
+        {
+          "update": 18,
+          "generator": "llm",
+          "elements": [
+            [
+              "u18e0",
+              null,
+              "Static semantic errors are caught by Python only when the program reaches the branch where the error occurs. They can be frustrating because the program may produce an unexpected result, such as outputting 10 instead of the expected 0. The program does not change its behavior on its own; it simply executes the code written by the programmer."
+            ],
+            [
+              "u18e1",
+              null,
+              "Program Crashes. When a program crashes, it stops running. A crash is not a sign that the computer decided to stop; it is a consequence of an error in the program"
+            ]
+          ]
+        },
+        {
+          "update": 19,
+          "generator": "llm",
+          "elements": [
+            [
+              "u19e0",
+              null,
+              "Shell vs Editor. The interpreter runs commands typed in the shell on the right, useful for quick tests, while the editor on the left holds longer, more complex programs. The shell evaluates each line immediately, whereas the editor allows batch execution of a script. This distinction lets students experiment interactively before writing full programs"
+            ],
+            [
+              "u19e1",
+              null,
+              "Objects and Types. In Python everything is an object, and each object has a type that defines the operations it supports. The type of an object tells Python which operations are valid, preventing invalid operations at runtime"
+            ]
+          ]
+        },
+        {
+          "update": 20,
+          "generator": "llm",
+          "elements": [
+            [
+              "u20e0",
+              null,
+              "Python Object Types. Python treats everything as an object. Two kinds exist: scalar objects, which are indivisible, and non\u2011scalar objects, which contain internal structure. Examples of scalars are integers, floats, booleans, and the special None value. Non\u2011scalars include lists, tuples, dictionaries, and other containers that can be subdivided into elements"
+            ],
+            [
+              "u20e1",
+              null,
+              "Boolean and None Types. Booleans have only two values, True and False, with capitalized first letters. The None type is a singleton that represents the absence of a value and is the sole value of its type"
+            ]
+          ]
+        },
+        {
+          "update": 21,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 22,
+          "generator": "llm",
+          "elements": [
+            [
+              "u22e0",
+              null,
+              "Print vs Expression. Printing requires the print statement; evaluating an expression like 3+2 in the shell shows a value but does not output to the console. The print statement explicitly writes the value to the console, making it visible to anyone reading the output. In a script, an expression without print is evaluated but its result is discarded unless printed"
+            ],
+            [
+              "u22e1",
+              null,
+              "Expression Syntax. An expression follows the syntax object operator object and evaluates to a value. Objects can be combined with operators to form expressions, and each expression yields a value when evaluated"
+            ]
+          ]
+        },
+        {
+          "update": 23,
+          "generator": "llm",
+          "elements": [
+            [
+              "u23e0",
+              null,
+              "Arithmetic Operators. Addition, subtraction, multiplication, and division are the basic arithmetic operators for floats. The result type depends on the operand types: two integers yield an integer, but if at least one operand is a float the result is a float"
+            ],
+            [
+              "u23e1",
+              null,
+              "Operator Precedence. Operators follow the usual mathematical precedence, but parentheses can override this order to force a different grouping of operations"
+            ]
+          ]
+        },
+        {
+          "update": 24,
+          "generator": "llm",
+          "elements": [
+            [
+              "u24e0",
+              null,
+              "Variable Assignment. The equal sign is an assignment operator that binds a value to a variable name. When you write pi = 3.14159, the float 3.14159 is stored in memory and the name pi refers to that value. Later references to pi will retrieve the stored value"
+            ],
+            [
+              "u24e1",
+              null,
+              "Descriptive Naming. Choosing a descriptive variable name allows you to access the stored value later in the program, making the code easier to understand and maintain"
+            ]
+          ]
+        },
+        {
+          "update": 25,
+          "generator": "llm",
+          "elements": [
+            [
+              "u25e0",
+              null,
+              "Variable Reuse. Reusing variable names lets you refer to stored values later in the program. The assignment operator binds a value to a name, and subsequent references to that name retrieve the stored value from memory. This practice makes code more readable and maintainable"
+            ],
+            [
+              "u25e1",
+              null,
+              "Example (Circle Area Calculation): pi = 3.1599 radius = 2.2 area = pi * radius * radius The expression evaluates to a single float value. Code: pi = 3.1599\nradius = 2.2\narea = pi * radius * radius"
+            ]
+          ]
+        },
+        {
+          "update": 26,
+          "generator": "llm",
+          "elements": [
+            [
+              "u26e0",
+              null,
+              "Assignment Semantics. In programming the right\u2011hand side is always an expression evaluated to a value, while the left\u2011hand side is always a variable. The assignment creates or rebinds a variable in memory. This is how the computer is told exactly how to solve for a variable such as x"
+            ],
+            [
+              "u26e1",
+              null,
+              "Example (Rebinding pi): pi = 3.14 creates a value 3.14 in memory and binds it to the variable name pi. Code: pi = 3.14\nradius = 2.2"
+            ]
+          ]
+        },
+        {
+          "update": 27,
+          "generator": "llm",
+          "elements": [
+            [
+              "u27e0",
+              null,
+              "Rebinding and Garbage Collection. When radius is reassigned with radius = radius + 1, the previous value 2.2 is no longer bound to a variable name. The old 2.2 value remains in memory but has no reference, making it eligible for garbage collection"
+            ],
+            [
+              "u27e1",
+              null,
+              "Rebinding a variable removes the previous binding, leaving the old value unreferenced and subject to garbage collection."
+            ]
+          ]
+        },
+        {
+          "update": 28,
+          "generator": "llm",
+          "elements": [
+            [
+              "u28e0",
+              null,
+              "Variable Rebinding. When radius is rebound to radius+1, the previously computed area remains unchanged because the program never recomputed it. The computer only executes the instructions explicitly given, so area stays at its old value"
+            ],
+            [
+              "u28e1",
+              null,
+              "Control Flow Preview. The next lecture will introduce control flow, explaining how to direct the computer to perform different actions based on conditions"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "alerts_by_type": {
+    "LOW_ASR_SCORE": 62,
+    "SILENCE": 55
+  },
+  "counts": {
+    "transcriptions": 846,
+    "window_summaries": 281,
+    "final_notes": 118,
+    "alerts": 117,
+    "dlq": 0
+  }
+}

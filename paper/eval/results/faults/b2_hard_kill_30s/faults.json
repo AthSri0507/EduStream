@@ -1,0 +1,46 @@
+[
+ {
+  "spec": "hard_kill",
+  "t_fault": 1796292930.072,
+  "broker_window": 32672,
+  "broker_java": 16712,
+  "committed_before": {
+   "db-sink": {
+    "final_notes:2": 1,
+    "final_notes:0": 1,
+    "final_notes:1": 1,
+    "alerts:1": 1,
+    "transcriptions:0": 17,
+    "transcriptions:2": 17,
+    "transcriptions:1": 17,
+    "window_summaries:2": 5,
+    "window_summaries:0": 5,
+    "window_summaries:1": 5
+   },
+   "edustream-streams": {
+    "transcriptions:0": 17,
+    "transcriptions:2": 17,
+    "transcriptions:1": 17
+   },
+   "indexer": {
+    "transcriptions:0": 17,
+    "transcriptions:2": 17,
+    "transcriptions:1": 17
+   },
+   "note-agent": {
+    "window_summaries:2": 3,
+    "window_summaries:0": 3,
+    "window_summaries:1": 3
+   },
+   "transcription-workers": {
+    "video_audio:0": 17,
+    "video_audio:2": 17,
+    "video_audio:1": 17
+   }
+  },
+  "t_port_closed": 1796292932.52,
+  "t_java_exited": 1796292932.52,
+  "t_restart_cmd": 1796292960.395,
+  "t_port_open": 1796292985.657
+ }
+]

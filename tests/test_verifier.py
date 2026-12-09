@@ -107,4 +107,22 @@ def test_the_verifier_asks_at_temperature_zero_and_a_topic_pass_can_wait_longer(
     verifier.check(client, REPLY, CHUNKS, wait_s=verifier.PASS_WAIT_S)
     (_, _, live_kw), (_, _, pass_kw) = client.calls
     assert live_kw["temperature"] == pass_kw["temperature"] == 0.0
-    assert live_kw["wait_s"] == verifier.WAIT_S and pass_kw["wait_s"] == verifier.PASS_WAIT_S == 30.0
+    assert live_kw["wait_s"] == verifier.WAIT_S and pass_kw["wait_s"] == verifier.PASS_WAIT_S
+    assert verifier.PASS_WAIT_S <= verifier.WAIT_S        # a longer wait starves the next live update (23 Nov)
+
+
+def test_a_reply_rejected_with_http_400_is_asked_once_more_with_a_larger_budget(monkeypatch):
+    monkeypatch.setenv("NOTES_VERIFIER", "on")
+    rejected = Result(False, reason="all_failed", attempts=[("openai/gpt-oss-20b", "HTTP 400")])
+    ok = {"verdicts": [{"id": i, "verdict": "SUPPORTED"} for i in range(1, 5)]}
+    client = FakeClient([rejected, ok])
+    assert verifier.check(client, REPLY, CHUNKS) == {t: True for t in verifier.candidates(REPLY)}
+    first, second = client.calls[1][2]["max_tokens"], client.calls[0][2]["max_tokens"]
+    assert first > second and first >= verifier.RETRY_TOKENS
+
+
+def test_a_call_held_back_by_the_budget_is_not_retried(monkeypatch):
+    monkeypatch.setenv("NOTES_VERIFIER", "on")
+    held = Result(False, reason="all_failed", attempts=[("openai/gpt-oss-20b", "local_budget")])
+    client = FakeClient([held])
+    assert verifier.check(client, REPLY, CHUNKS) is None and len(client.calls) == 1

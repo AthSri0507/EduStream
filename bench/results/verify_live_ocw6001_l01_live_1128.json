@@ -1,0 +1,3145 @@
+{
+  "checks": [
+    {
+      "name": "all records match the JSON Schemas",
+      "ok": true,
+      "detail": "1637 records"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: complete",
+      "ok": true,
+      "detail": "259/259 chunks across 87 windows"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: each window emitted once",
+      "ok": true,
+      "detail": "87 distinct windows, 87 records"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10059 ms after the flush's event time"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "29/29 updates, 29 records"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: every window in exactly one update",
+      "ok": true,
+      "detail": "87 windows in updates, 87 windows emitted"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "8 passes, 8 records: 0-360 llm, 360-720 llm, 720-1080 llm, 1080-1440 llm, 1440-1800 llm, 1800-2160 llm, 2160-2520 llm, 2520-2586 llm"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 2586 s, last cut 2586 s"
+    },
+    {
+      "name": "ocw6001_l01_live_1128: topics numbered 1..N",
+      "ok": true,
+      "detail": "7 topics"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: complete",
+      "ok": true,
+      "detail": "262/262 chunks across 88 windows"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: each window emitted once",
+      "ok": true,
+      "detail": "88 distinct windows, 88 records"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10053 ms after the flush's event time"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "30/30 updates, 30 records"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: every window in exactly one update",
+      "ok": true,
+      "detail": "88 windows in updates, 88 windows emitted"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "8 passes, 8 records: 0-360 llm, 360-720 llm, 720-1020 llm, 1020-1440 fallback, 1440-1800 llm, 1800-2160 llm, 2160-2520 llm, 2520-2610 llm"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 2610 s, last cut 2610 s"
+    },
+    {
+      "name": "ocw6001_l02_live_1125: topics numbered 1..N",
+      "ok": true,
+      "detail": "9 topics"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: complete",
+      "ok": true,
+      "detail": "274/274 chunks across 92 windows"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: each window emitted once",
+      "ok": true,
+      "detail": "92 distinct windows, 92 records"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10072 ms after the flush's event time"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "31/31 updates, 31 records"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: every window in exactly one update",
+      "ok": true,
+      "detail": "92 windows in updates, 92 windows emitted"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "8 passes, 8 records: 0-360 llm, 360-810 llm, 810-1170 llm, 1170-1530 llm, 1530-1890 llm, 1890-2250 llm, 2250-2610 llm, 2610-2738 llm"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 2738 s, last cut 2738 s"
+    },
+    {
+      "name": "ocw6006_l01_live_1126: topics numbered 1..N",
+      "ok": true,
+      "detail": "8 topics"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: complete",
+      "ok": true,
+      "detail": "302/302 chunks across 101 windows"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: each window emitted once",
+      "ok": true,
+      "detail": "101 distinct windows, 101 records"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10035 ms after the flush's event time"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "34/34 updates, 34 records"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: every window in exactly one update",
+      "ok": true,
+      "detail": "101 windows in updates, 101 windows emitted"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "9 passes, 9 records: 0-360 llm, 360-720 llm, 720-1080 llm, 1080-1440 llm, 1440-1800 llm, 1800-2160 llm, 2160-2520 llm, 2520-2880 llm, 2880-3017 llm"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 3017 s, last cut 3017 s"
+    },
+    {
+      "name": "ocw6006_l02_live_1127: topics numbered 1..N",
+      "ok": true,
+      "detail": "6 topics"
+    },
+    {
+      "name": "no LATE_DROP alerts",
+      "ok": true,
+      "detail": "0 LATE_DROP"
+    },
+    {
+      "name": "DLQ as expected",
+      "ok": true,
+      "detail": "0 DLQ record(s), expected 0"
+    },
+    {
+      "name": "db: chunks == distinct transcripts",
+      "ok": true,
+      "detail": "1097 in SQLite, 1097 in Kafka"
+    },
+    {
+      "name": "db: windows == topic windows (keys and content)",
+      "ok": true,
+      "detail": "368 in SQLite, 368 distinct in Kafka"
+    },
+    {
+      "name": "db: live updates == topic updates, with all their drafts",
+      "ok": true,
+      "detail": "124 updates and 169 drafts in SQLite, 124 distinct updates in Kafka"
+    },
+    {
+      "name": "db: passes == topic passes, with all their topics and elements",
+      "ok": true,
+      "detail": "33 passes, 30 topics, 190 elements in SQLite"
+    },
+    {
+      "name": "db: no draft left in the search index of a finished lecture",
+      "ok": true,
+      "detail": "0 draft rows"
+    },
+    {
+      "name": "db: alerts == distinct topic alerts",
+      "ok": true,
+      "detail": "11 in SQLite"
+    }
+  ],
+  "lectures": {
+    "ocw6001_l01_live_1128": {
+      "partition": 1,
+      "chunks_sent": 259,
+      "windows": 87,
+      "last_window_emitted_after_flush_ms": 10059,
+      "updates": {
+        "llm": 29
+      },
+      "passes": {
+        "llm": 8
+      }
+    },
+    "ocw6001_l02_live_1125": {
+      "partition": 0,
+      "chunks_sent": 262,
+      "windows": 88,
+      "last_window_emitted_after_flush_ms": 10053,
+      "updates": {
+        "llm": 30
+      },
+      "passes": {
+        "llm": 7,
+        "fallback": 1
+      }
+    },
+    "ocw6006_l01_live_1126": {
+      "partition": 2,
+      "chunks_sent": 274,
+      "windows": 92,
+      "last_window_emitted_after_flush_ms": 10072,
+      "updates": {
+        "llm": 31
+      },
+      "passes": {
+        "llm": 8
+      }
+    },
+    "ocw6006_l02_live_1127": {
+      "partition": 1,
+      "chunks_sent": 302,
+      "windows": 101,
+      "last_window_emitted_after_flush_ms": 10035,
+      "updates": {
+        "llm": 34
+      },
+      "passes": {
+        "llm": 9
+      }
+    }
+  },
+  "notebooks": {
+    "ocw6001_l01_live_1128": {
+      "topics": {
+        "1": {
+          "title": "Course Overview and Learning Objectives",
+          "elements": [
+            [
+              "para",
+              40.0,
+              "Course overview. The lecture begins with a brief description of the course structure, emphasizing that the class will cover basic administrative information, a high\u2011level discussion of what computation is, and an introduction to Python basics"
+            ],
+            [
+              "para",
+              170.0,
+              "Practice emphasis. Consistent practice is likened to learning math or reading; the more you type and experiment with code, the better you become"
+            ],
+            [
+              "para",
+              230.0,
+              "Learning objectives. Three main objectives guide the course: acquiring knowledge of core concepts, developing programming skills, and learning how to solve problems through problem sets"
+            ],
+            [
+              "para",
+              300.0,
+              "Objects and data structures. Learning to program starts with deciding which objects to create and how to represent knowledge using appropriate data structures"
+            ],
+            [
+              "para",
+              300.0,
+              "Control flow. Programs are not purely linear; they include control flow constructs that enable decisions and jumps, such as conditional statements and loops, allowing the code to react to different inputs"
+            ],
+            [
+              "para",
+              320.0,
+              "Readable and modular code. Writing code that is readable and understandable by others requires well\u2011organized, modular design. Good style ensures that future readers, including yourself, can easily maintain and reuse the code across courses or projects"
+            ]
+          ],
+          "question": {
+            "q": "What are the three main objectives of the course?",
+            "answer": "Knowledge of concepts, programming skills, and problem\u2011solving ability."
+          },
+          "end": 360.0
+        },
+        "2": {
+          "title": "Computer Fundamentals and Knowledge Types",
+          "elements": [
+            [
+              "para",
+              360.0,
+              "Readable code. Writing readable code and organizing it is essential to avoid a big mess that makes understanding or re\u2011understanding difficult"
+            ],
+            [
+              "para",
+              430.0,
+              "What a computer does. A computer performs calculations and stores the results in memory. Modern machines can execute billions of calculations per second and often have hundreds of gigabytes of storage"
+            ],
+            [
+              "para",
+              450.0,
+              "Primitive and composite calculations. Computers support primitive operations built into the language, such as addition, subtraction, and multiplication. Programmers can combine these primitives to define new, composite calculations, which the computer can also execute"
+            ],
+            [
+              "para",
+              520.0,
+              "Declarative vs imperative knowledge. Declarative knowledge consists of statements of fact, while imperative knowledge is the recipe or sequence of steps that a machine must follow to achieve a goal. The lecture illustrated this distinction with the example of how someone will win a Google Cardboard before class ends"
+            ],
+            [
+              "example",
+              690.0,
+              "Example (Choosing a random responder number): Select a random integer between the first responder (16) and the last responder (271) using Python's random module. Steps: Import the random module; Call random.randint(16, 271); Obtain the value 75."
+            ]
+          ],
+          "question": {
+            "q": "What is the difference between declarative and imperative knowledge?",
+            "answer": "Declarative knowledge states facts; imperative knowledge provides a step\u2011by\u2011step recipe to achieve a result."
+          },
+          "end": 720.0
+        },
+        "3": {
+          "title": "Declarative vs Imperative Knowledge",
+          "elements": [
+            [
+              "para",
+              770.0,
+              "Declarative knowledge states a fact, such as the square root of a number x is y where y\u00b7y = x, which is true regardless of how to compute it."
+            ],
+            [
+              "para",
+              770.0,
+              "Declarative vs Imperative. Imperative knowledge gives a procedure; a computer follows a recipe to compute the square root, starting with a guess G and iterating until convergence"
+            ],
+            [
+              "para",
+              810.0,
+              "Iterative Square\u2011Root. We start with a guess g and compute g\u00b7g. If g\u00b7g is not close enough to x, we form a new guess by averaging g and x/g. The new guess replaces g and the process repeats until the difference is acceptable"
+            ],
+            [
+              "para",
+              870.0,
+              "Recipe Structure. The imperative recipe consists of three parts: a simple sequence of steps, control decisions such as checking closeness, and a repetition loop that continues until a stopping condition is met"
+            ],
+            [
+              "para",
+              900.0,
+              "Stopping Condition. An algorithm must have a stopping condition; otherwise it would run forever. The lecture used the example of baking bread, noting that 10 breads is enough, so a recipe must specify when to stop. In the square\u2011root example, the stopping condition was being within a tolerance such as 0.01 or 0.001 of the true value"
+            ]
+          ],
+          "question": null,
+          "end": 940.0
+        },
+        "4": {
+          "title": "Historical Computer Architectures",
+          "elements": [
+            [
+              "para",
+              970.0,
+              "Fixed\u2011Program Computers. Historically, there were two types of computers: fixed\u2011program calculators that could only perform basic arithmetic operations, and programmable machines that could execute arbitrary instructions. The lecture described a calculator that only knows addition, multiplication, subtraction, and division, and cannot plot or access the internet"
+            ],
+            [
+              "para",
+              1000.0,
+              "Stored\u2011program computers store a sequence of instructions in memory and execute them, allowing the same machine to perform different tasks by changing the instruction sequence. The central processing unit (CPU) is where decisions are made and where the arithmetic logic unit (ALU) performs primitive operations such as subtraction."
+            ],
+            [
+              "para",
+              1010.0,
+              "Memory and Instruction Storage. Memory holds both data and the sequence of instructions that the CPU fetches and executes. By altering the contents of memory, the same hardware can run entirely different programs, enabling the versatility of modern computers"
+            ]
+          ],
+          "question": null,
+          "end": 1080.0
+        },
+        "5": {
+          "title": "Control Unit Flow and Conditional Branching",
+          "elements": [
+            [
+              "para",
+              1080.0,
+              "Control unit and program counter. The control unit drives the ALU and holds a program counter that points to the next instruction. When a program loads, the counter starts at the first instruction, fetches it, and sends it to the ALU. After the ALU finishes the operation, the counter increments so execution proceeds linearly"
+            ],
+            [
+              "para",
+              1080.0,
+              "Control Unit Flow. The ALU performs the operation, possibly reading two operands from memory, and writes the result back"
+            ],
+            [
+              "para",
+              1150.0,
+              "Conditional Branching. A test instruction compares two values and returns true or false. Depending on the result, the program counter may jump to a different address, such as looping back to the start, or continue to the next instruction"
+            ],
+            [
+              "para",
+              1230.0,
+              "Primitive Operations of a Stored\u2011Program Computer. The primitive operations a stored\u2011program computer can perform are addition, subtraction, logic operations, tests (equal, less than, etc.), and data movement such as storing and moving data. The interpreter processes each instruction, deciding whether to proceed to the next, skip, or repeat instructions. Alan Turing demonstrated that any computation can be achieved using six primitives: move left, move right, read right, scan, and do nothing, together with a tape"
+            ]
+          ],
+          "question": null,
+          "end": 1260.0
+        },
+        "6": {
+          "title": "Programming Language Primitives, Syntax and Semantics",
+          "elements": [
+            [
+              "para",
+              1260.0,
+              "Programming Language Primitives. Programming languages introduce a convenient set of primitives so programmers need not use only the six Turing commands. Once a language defines its primitives, expressions are built by combining them, and each expression evaluates to a value with a meaning in that language. This mirrors how English uses words as primitive constructs to form meaningful sentences"
+            ],
+            [
+              "para",
+              1380.0,
+              "Syntax vs Semantics. Good syntax in English follows noun\u2011verb\u2011noun, e.g. \"cat hugs boy\". In programming, a word followed by a number is not syntactically valid, but an operator followed by an operator is acceptable. Once syntactically valid phrases or expressions are formed, the next concern is static semantics, which determines whether the expression makes sense in the language\u2019s meaning system"
+            ],
+            [
+              "para",
+              1480.0,
+              "Static semantics checks that expressions are type\u2011correct before execution; an expression like adding a number to a word is syntactically valid but fails static semantics because the operands are incompatible."
+            ],
+            [
+              "para",
+              1490.0,
+              "Ambiguity in natural language. Natural\u2011language sentences can be syntactically correct yet have multiple meanings, as illustrated by the phrase \u201cflying planes can be dangerous,\u201d which can refer either to the act of flying or to a plane that is in the air"
+            ],
+            [
+              "para",
+              1530.0,
+              "Single meaning in programs. In a program each statement has exactly one meaning; the computer executes precisely what is written and never adds variables or changes logic on its own"
+            ],
+            [
+              "para",
+              1600.0,
+              "Syntax error reporting. Python reports syntax errors by pointing to the exact line and describing the problem, allowing the programmer to locate and fix the mistake quickly"
+            ],
+            [
+              "para",
+              1620.0,
+              "Static semantic errors are also caught by Python, but only when the program reaches a branch that contains the incompatible operation; this can be frustrating because the error appears only on the executed path."
+            ],
+            [
+              "para",
+              1650.0,
+              "Unexpected output. When a test case yields an unexpected value, such as 10 instead of the expected 0, the program has not changed its logic; it simply executed the code that was written, possibly taking a different branch than intended"
+            ],
+            [
+              "para",
+              1740.0,
+              "Interactive shell vs editor. The Python interactive shell on the right is used for quick, single\u2011line commands like 2+4, while the editor on the left is for writing multi\u2011line programs; the shell is ideal for testing snippets, the editor for full programs"
+            ],
+            [
+              "para",
+              1760.0,
+              "Objects and types. In Python everything is an object, and each object has a type that determines which operations are permitted; for example, the number 5 supports addition, subtraction, and exponentiation"
+            ],
+            [
+              "para",
+              1810.0,
+              "Object model. Python treats every value as an object. Objects belong to two categories: scalar objects that cannot be subdivided and non\u2011scalar objects that have internal structure such as lists"
+            ],
+            [
+              "para",
+              1810.0,
+              "Python Object Types. For example, the integer 5 is scalar, while a list is non\u2011scalar because it can be subdivided into elements"
+            ],
+            [
+              "para",
+              1860.0,
+              "Scalar Categories. Scalar objects include integers, floats, booleans, and the special None type. Booleans have only two values, True and False, with capital letters. None represents the absence of a value"
+            ],
+            [
+              "para",
+              1920.0,
+              "Type Conversion. Python allows explicit conversion between types by prefixing the target type before the value, e.g., float(3) produces 3.0. Converting a float to an int truncates the fractional part without rounding, keeping only the integer component"
+            ],
+            [
+              "para",
+              1980.0,
+              "Printing vs Evaluation. Printing requires the print statement; evaluating an expression like 3+2 in the shell shows the value but does not output to the console. The print statement sends the value to the console for anyone to see. In a script, an expression without print does not produce output"
+            ],
+            [
+              "para",
+              2050.0,
+              "Expression Syntax. An expression follows the syntax object operator object and evaluates to a value. Objects can be combined with operators to form expressions"
+            ],
+            [
+              "para",
+              2120.0,
+              "Arithmetic Operators. Python provides addition, subtraction, multiplication, and division for numeric types. The result type depends on the operand types: two integers yield an integer, while any float operand yields a float. The remainder operator (%) returns the division remainder, and the exponent operator (** ) raises a number to a power"
+            ],
+            [
+              "para",
+              2150.0,
+              "Operator Precedence. Operators follow standard mathematical precedence, but parentheses can override it to force a different evaluation order"
+            ]
+          ],
+          "question": {
+            "q": "What does the expression float(3) produce and how does int(3.7) behave?",
+            "answer": "float(3) produces 3.0; int(3.7) truncates to 3 without rounding."
+          },
+          "end": 2160.0
+        },
+        "7": {
+          "title": "Variable Assignment and Rebinding",
+          "elements": [
+            [
+              "para",
+              2180.0,
+              "Descriptive Naming. For example, assigning 22/7 to a variable named pie demonstrates that the name can be used to refer to the computed value"
+            ],
+            [
+              "para",
+              2200.0,
+              "Assignment operator. The equal sign is an assignment operator that binds a value to a variable name. In Python the right\u2011hand side is always an expression that is evaluated to a value, and the left\u2011hand side must be a variable name. The assignment creates a value in memory and associates the chosen name with that memory location, so later references to the name retrieve the stored value"
+            ],
+            [
+              "para",
+              2210.0,
+              "Descriptive naming. Choosing a descriptive name for a variable makes the program more readable and lets you access the stored value later without repeating the expression. For example, assigning the float 3.14159 to the name pi lets you refer to the constant \u03c0 throughout the program"
+            ],
+            [
+              "example",
+              2450.0,
+              "Example (Variable rebinding): First bind pi to 3.14, then bind radius to 2.2, compute area, and finally rebind radius to radius + 1. Steps: pi = 3.14  # creates value 3.14 in memory and binds name pi; radius = 2.2  # creates value 2.2 in memory and binds name radius; area = pi * radius  # substitutes the bound values, evaluates the expression, and binds the result to name area; radius = radius + 1  # removes the previous binding of radius, evaluates radius+1 using the current value, and rebinds the new result to radius."
+            ],
+            [
+              "para",
+              2500.0,
+              "Garbage collection. When a variable is rebound, the previous value remains in memory but loses its name reference, making it eligible for Python\u2019s garbage collector to reclaim the space later"
+            ],
+            [
+              "para",
+              2530.0,
+              "Area remains immutable. The variable area keeps the original numeric value even after the radius variable is updated, because the program never includes a statement that recomputes area. Changing radius to radius + 1 only modifies the radius binding; it does not automatically trigger a re\u2011evaluation of any expressions that previously used radius. If a line assigning a new value to area were added after the radius change, then area would be updated, but without that explicit instruction the stored value stays unchanged. This illustrates that a computer executes exactly the instructions it receives and does not infer additional calculations"
+            ]
+          ],
+          "question": {
+            "q": "What does the equal sign represent in programming, and how does it differ from its use in mathematics?",
+            "answer": "It represents assignment, binding a value to a variable, whereas in mathematics it denotes equality between two expressions."
+          },
+          "end": 2585.92
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "Course Intro. The session will cover basic course information and a high\u2011level discussion of computation, outlining what computers do"
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "Python Basics. We will start with Python basics, covering mathematical operations that can be performed with Python. The slides and in\u2011class exercises will be available before the lecture and are recommended for note\u2011taking and future reference"
+            ],
+            [
+              "u1e1",
+              null,
+              "Practice Strategy. For beginners, consistent practice is likened to math or reading, improving skill with repetition"
+            ]
+          ]
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "Course Goals. The course has three main objectives: knowledge of concepts, programming skills, and problem\u2011solving ability. These are taught through lectures, examples, and programming assignments. Practice is the underlying requirement for all three"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "Learning how to program involves deciding which objects to create and how to represent knowledge with data structures. Programs are not linear; they include control flow that allows decisions and jumps."
+            ],
+            [
+              "u3e1",
+              null,
+              "Readable Code. Writing code that is readable and understandable by others requires well\u2011organized, modular design. Good style ensures that future readers, including yourself, can easily reread and maintain the code"
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Readable Code. Writing readable code and organizing it is essential to avoid a big mess that makes understanding or re-understanding difficult"
+            ],
+            [
+              "u4e1",
+              null,
+              "Computer Basics. A computer performs calculations and stores them in memory, often handling billions of calculations per second. Modern systems also have large storage capacities, with hundreds of gigabytes common"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "Primitive Operations. Computers perform two kinds of calculations: primitive operations built into the language, such as addition, subtraction, and multiplication, and composite calculations that programmers define by combining these primitives. The computer can execute both kinds once they are specified"
+            ]
+          ]
+        },
+        {
+          "update": 6,
+          "generator": "llm",
+          "elements": [
+            [
+              "u6e0",
+              null,
+              "Imperative knowledge is the recipe, the how-to, or the sequence of steps that a machine must follow to achieve a goal. It describes a concrete order of actions that, if executed, leads to a conclusion. In the example, the steps to win a Google Cardboard before class end are laid out as a sequence that the machine can follow."
+            ],
+            [
+              "u6e1",
+              null,
+              "IDE Setup. Students are expected to have installed Anaconda during problem set zero"
+            ]
+          ]
+        },
+        {
+          "update": 7,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 8,
+          "generator": "llm",
+          "elements": [
+            [
+              "u8e0",
+              null,
+              "Declarative vs Imperative. Declarative knowledge states facts, e.g. \"the square root of x is y such that y\u00b7y = x\". Imperative knowledge gives a procedure; a computer follows a recipe to compute the square root, starting with a guess G and iterating until convergence"
+            ]
+          ]
+        },
+        {
+          "update": 9,
+          "generator": "llm",
+          "elements": [
+            [
+              "u9e0",
+              null,
+              "Iterative Square\u2011Root. We start with a guess g and compute g\u00b7g. If g\u00b7g is not close enough to x, we form a new guess by averaging g and x/g. The new guess replaces g and the process repeats until the difference is acceptable"
+            ],
+            [
+              "u9e1",
+              null,
+              "Recipe Structure. The imperative recipe consists of three parts: a simple sequence of steps, control decisions such as checking closeness, and a repetition loop that continues until a stopping condition is met"
+            ]
+          ]
+        },
+        {
+          "update": 10,
+          "generator": "llm",
+          "elements": [
+            [
+              "u10e0",
+              null,
+              "Stopping Condition. An algorithm must have a stopping condition; otherwise it would run forever. The lecture used the example of baking bread, noting that 10 breads is enough, so a recipe must specify when to stop. In the square\u2011root example, the stopping condition was being within a tolerance such as 0.01 or 0.001 of the true value"
+            ],
+            [
+              "u10e1",
+              null,
+              "Fixed\u2011Program Computers. Historically, there were two types of computers: fixed\u2011program calculators that could only perform basic arithmetic operations, and programmable machines that could execute arbitrary instructions. The lecture described a calculator that only knows addition, multiplication, subtraction, and division, and cannot plot or access the internet"
+            ]
+          ]
+        },
+        {
+          "update": 11,
+          "generator": "llm",
+          "elements": [
+            [
+              "u11e0",
+              null,
+              "Stored\u2011program computers store a sequence of instructions in memory and execute them, allowing the same machine to perform different tasks by changing the instruction sequence. The central processing unit (CPU) is where decisions are made and where the arithmetic logic unit (ALU) performs primitive operations such as subtraction."
+            ],
+            [
+              "u11e1",
+              null,
+              "Memory and Instruction Storage. Memory holds both data and the sequence of instructions that the CPU fetches and executes. By altering the contents of memory, the same hardware can run entirely different programs, enabling the versatility of modern computers"
+            ]
+          ]
+        },
+        {
+          "update": 12,
+          "generator": "llm",
+          "elements": [
+            [
+              "u12e0",
+              null,
+              "Control Unit Flow. The control unit drives the ALU and holds a program counter that points to the next instruction. When a program loads, the counter starts at the first instruction, fetches it, and sends it to the ALU. The ALU performs the operation, possibly reading two operands from memory, and writes the result back. After completion, the counter increments, so execution proceeds linearly unless a test instruction alters it"
+            ],
+            [
+              "u12e1",
+              null,
+              "Conditional Branching. A test instruction compares two values and returns true or false. Depending on the result, the program counter may jump to a different address, such as looping back to the start, or continue to the next instruction"
+            ]
+          ]
+        },
+        {
+          "update": 13,
+          "generator": "llm",
+          "elements": [
+            [
+              "u13e0",
+              null,
+              "Primitive Operations of a Stored\u2011Program Computer. The primitive operations a stored\u2011program computer can perform are addition, subtraction, logic operations, tests (equal, less than, etc.), and data movement such as storing and moving data. The interpreter processes each instruction, deciding whether to proceed to the next, skip, or repeat instructions. Alan Turing demonstrated that any computation can be achieved using six primitives: move left, move right, read right, scan, and do nothing, together with a tape"
+            ]
+          ]
+        },
+        {
+          "update": 14,
+          "generator": "llm",
+          "elements": [
+            [
+              "u14e0",
+              null,
+              "Programming Language Primitives. Programming languages introduce a convenient set of primitives so programmers need not use only the six Turing commands. Once a language defines its primitives, expressions are built by combining them, and each expression evaluates to a value with a meaning in that language. This mirrors how English uses words as primitive constructs to form meaningful sentences"
+            ]
+          ]
+        },
+        {
+          "update": 15,
+          "generator": "llm",
+          "elements": [
+            [
+              "u15e0",
+              null,
+              "Syntax vs Semantics. Good syntax in English follows noun\u2011verb\u2011noun, e.g. \"cat hugs boy\". In programming, a word followed by a number is not syntactically valid, but an operator followed by an operator is acceptable. Once syntactically valid phrases or expressions are formed, the next concern is static semantics, which determines whether the expression makes sense in the language\u2019s meaning system"
+            ]
+          ]
+        },
+        {
+          "update": 16,
+          "generator": "llm",
+          "elements": [
+            [
+              "u16e0",
+              null,
+              "Static semantics check that expressions are type\u2011correct before execution. For example, adding a number to a word is syntactically valid but fails static semantics because the operands are incompatible."
+            ],
+            [
+              "u16e1",
+              null,
+              "Ambiguity in Natural Language. Natural language sentences can have multiple meanings even when they are syntactically correct. The example of \"flying planes can be dangerous\" illustrates two interpretations: the act of flying a plane is dangerous, or a plane in the air is dangerous"
+            ]
+          ]
+        },
+        {
+          "update": 17,
+          "generator": "llm",
+          "elements": [
+            [
+              "u17e0",
+              null,
+              "Single Meaning. In a program each statement has only one meaning; the computer executes exactly what is written and does not add variables or alter logic on its own"
+            ],
+            [
+              "u17e1",
+              null,
+              "Error Reporting. Python reports syntax errors by pointing to the exact line and describing the problem, enabling the programmer to correct the code"
+            ]
+          ]
+        },
+        {
+          "update": 18,
+          "generator": "llm",
+          "elements": [
+            [
+              "u18e0",
+              null,
+              "Static semantic errors are caught by Python when the program reaches a branch that contains incompatible operations, such as adding a number to a word. The interpreter reports the error only if the code path is executed, which can be frustrating for beginners because the program may behave differently than expected. When the program outputs an unexpected value, it is not because the program decided to change its logic; it simply executed the code that was written."
+            ],
+            [
+              "u18e1",
+              null,
+              "Unexpected Output. If a test case yields 10 instead of the expected 0, the program did not alter its logic; it executed the written code. Such discrepancies arise when the code path taken differs from the programmer\u2019s intention, not from a spontaneous change by the computer"
+            ]
+          ]
+        },
+        {
+          "update": 19,
+          "generator": "llm",
+          "elements": [
+            [
+              "u19e0",
+              null,
+              "Interactive Shell vs Editor. The shell on the right allows quick, single\u2011line commands like 2+4, while the editor on the left is for writing multi\u2011line programs. The shell is used for testing snippets, whereas the editor is where full programs are composed"
+            ],
+            [
+              "u19e1",
+              null,
+              "Objects and Types in Python. In Python everything is an object, and each object has a type that defines the operations it supports"
+            ]
+          ]
+        },
+        {
+          "update": 20,
+          "generator": "llm",
+          "elements": [
+            [
+              "u20e0",
+              null,
+              "Python Object Types. Python treats everything as an object. Two kinds exist: scalar objects, which are indivisible, and non\u2011scalar objects, which have internal structure. For example, the integer 5 is scalar, while a list is non\u2011scalar because it can be subdivided into elements"
+            ],
+            [
+              "u20e1",
+              null,
+              "Scalar Categories. Scalar objects include integers, floats, booleans, and the special None type. Booleans have only two values, True and False, with capital letters. None represents the absence of a value"
+            ]
+          ]
+        },
+        {
+          "update": 21,
+          "generator": "llm",
+          "elements": [
+            [
+              "u21e0",
+              null,
+              "Type Conversion. Python allows explicit conversion between types by prefixing the target type before the value, e.g., float(3) produces 3.0. Converting a float to an int truncates the fractional part without rounding, keeping only the integer component"
+            ]
+          ]
+        },
+        {
+          "update": 22,
+          "generator": "llm",
+          "elements": [
+            [
+              "u22e0",
+              null,
+              "Printing vs Evaluation. Printing requires the print statement; evaluating an expression like 3+2 in the shell shows the value but does not output to the console. The print statement sends the value to the console for anyone to see. In a script, an expression without print does not produce output"
+            ],
+            [
+              "u22e1",
+              null,
+              "Expression Syntax. An expression follows the syntax object operator object and evaluates to a value. Objects can be combined with operators to form expressions"
+            ]
+          ]
+        },
+        {
+          "update": 23,
+          "generator": "llm",
+          "elements": [
+            [
+              "u23e0",
+              null,
+              "Arithmetic Operators. Python provides addition, subtraction, multiplication, and division for numeric types. The result type depends on the operand types: two integers yield an integer, while any float operand yields a float. The remainder operator (%) returns the division remainder, and the exponent operator (** ) raises a number to a power"
+            ],
+            [
+              "u23e1",
+              null,
+              "Operator Precedence. Operators follow standard mathematical precedence, but parentheses can override it to force a different evaluation order"
+            ]
+          ]
+        },
+        {
+          "update": 24,
+          "generator": "llm",
+          "elements": [
+            [
+              "u24e0",
+              null,
+              "Variable Assignment. The equal sign is an assignment operator that binds a value to a variable name. When you write pi = 3.14159, the float 3.14159 is stored in memory and the name pi refers to that value. Later references to pi will retrieve the stored value"
+            ],
+            [
+              "u24e1",
+              null,
+              "Descriptive Naming. Choosing a descriptive name for a variable makes the program readable and allows you to access the value later. For example, assigning 22/7 to a variable named pie demonstrates that the name can be used to refer to the computed value"
+            ]
+          ]
+        },
+        {
+          "update": 25,
+          "generator": "llm",
+          "elements": [
+            [
+              "u25e0",
+              null,
+              "Variable Reuse. Reusing variable names lets you refer to stored values later without repeating the expression"
+            ]
+          ]
+        },
+        {
+          "update": 26,
+          "generator": "llm",
+          "elements": [
+            [
+              "u26e0",
+              null,
+              "Assignment Syntax. In programming the right\u2011hand side is always an expression evaluated to a value, while the left\u2011hand side is always a variable. The equal sign does not represent equality as in mathematics; it represents assignment. Once a variable is bound, it can be rebound with a new assignment statement"
+            ],
+            [
+              "u26e1",
+              null,
+              "Example (Variable Rebinding): For instance, pi = 3.14 creates a value 3.14 in memory and binds it to the name pi. A subsequent statement like radius = pi * 2 rebinds radius to the result of the expression."
+            ]
+          ]
+        },
+        {
+          "update": 27,
+          "generator": "llm",
+          "elements": [
+            [
+              "u27e0",
+              null,
+              "Variable Rebinding. When radius is assigned 2.2, the value 2.2 is stored in memory and the name radius refers to it. A later statement radius = radius + 1 replaces that binding, computing a new value and assigning it to radius. The original 2.2 value remains in memory but is no longer referenced, making it eligible for garbage collection"
+            ]
+          ]
+        },
+        {
+          "update": 28,
+          "generator": "llm",
+          "elements": [
+            [
+              "u28e0",
+              null,
+              "Area remains immutable. The area variable keeps its original value because the program never recomputed it after radius changed. The assignment to radius does not trigger a re-evaluation of area unless explicitly coded. Thus the computer only performs the instructions it receives"
+            ]
+          ]
+        }
+      ]
+    },
+    "ocw6001_l02_live_1125": {
+      "topics": {
+        "1": {
+          "title": "String objects and variable binding",
+          "elements": [
+            [
+              "para",
+              60.0,
+              "Recap of last lecture. The last lecture explained that a computer only executes instructions given by the programmer, it does not make spontaneous decisions. We reviewed simple objects of different types: integers, floats, and booleans, and performed basic operations on them"
+            ],
+            [
+              "para",
+              120.0,
+              "String objects. Strings are sequences of characters that can include letters, digits, special symbols, and spaces. In Python a string is created by enclosing the characters in either single or double quotation marks, and the interpreter treats the enclosed text as a string object. The variable high is bound to the string \"hello there\" using the assignment operator, so any later reference to high retrieves that string value"
+            ]
+          ],
+          "question": {
+            "q": "What must you include around characters to create a string object in Python?",
+            "answer": "Enclose the characters in single or double quotation marks."
+          },
+          "end": 180.0
+        },
+        "2": {
+          "title": "String concatenation and repetition",
+          "elements": [
+            [
+              "para",
+              190.0,
+              "String concatenation. The plus operator joins two string objects by placing their values side by side. When high and name are concatenated, Python evaluates their current values and outputs the combined sequence without any automatic spacing. To insert a space, the space character must be explicitly included in the expression"
+            ],
+            [
+              "example",
+              250.0,
+              "Example (Concatenation with space):  Code: high = \"hello there\"\nname = \"Anna\"\nprint(high + \" \" + name)"
+            ],
+            [
+              "para",
+              300.0,
+              "String Repetition. Python allows the star operator to repeat a string a given number of times. When a string is multiplied by an integer, the interpreter concatenates that string to itself the specified number of times"
+            ]
+          ],
+          "question": {
+            "q": "How do you ensure a space appears between two concatenated strings?",
+            "answer": "Include an explicit space character, e.g., string1 + \" \" + string2."
+          },
+          "end": 360.0
+        },
+        "3": {
+          "title": "Print: commas vs plus operator",
+          "elements": [
+            [
+              "para",
+              420.0,
+              "Print syntax. Print accepts a comma\u2011separated list of expressions inside its parentheses. Python automatically inserts a single space between each expression when using commas"
+            ],
+            [
+              "para",
+              430.0,
+              "Comma behavior. Using commas is convenient when you want spaces, but it adds a space after every comma, which may be unwanted"
+            ],
+            [
+              "para",
+              480.0,
+              "Plus behavior. The plus operator concatenates strings exactly as written, so no extra spaces are added, but every operand must already be a string object"
+            ],
+            [
+              "example",
+              440.0,
+              "Example (Comma vs plus): Compare two print statements that output the same characters. Steps: print('a', 'b', 1)  # prints a b 1 with spaces; print('a' + 'b' + str(1))  # prints ab1 without spaces."
+            ]
+          ],
+          "question": {
+            "q": "What extra character does Python insert automatically when you separate items with commas in a print statement?",
+            "answer": "A single space"
+          },
+          "end": 590.0
+        },
+        "4": {
+          "title": "Getting user input with input() and casting",
+          "elements": [
+            [
+              "para",
+              590.0,
+              "input() function. The input() function displays the prompt string given inside its parentheses, then pauses execution until the user types something and presses Enter"
+            ],
+            [
+              "para",
+              640.0,
+              "Returned value. When the user presses Enter, whatever they typed is returned as a string and can be bound to a variable"
+            ],
+            [
+              "example",
+              620.0,
+              "Example (Binding user input): Prompt the user and store the response in variable text. Steps: text = input('Type anything: ')."
+            ],
+            [
+              "para",
+              690.0,
+              "Casting input. To work with numbers, place a type constructor such as int() or float() in front of input(); the conversion succeeds only if the input can be interpreted as that numeric type"
+            ]
+          ],
+          "question": {
+            "q": "What type does input() return before any casting?",
+            "answer": "String"
+          },
+          "end": 720.0
+        },
+        "5": {
+          "title": "Casting input to numbers and comparison operators",
+          "elements": [
+            [
+              "para",
+              770.0,
+              "input returns a string. Python\u2019s input() always returns a string, so even if the user types 5 the value is the string \"5\". To perform numeric operations you must cast the string to an int or float"
+            ],
+            [
+              "para",
+              770.0,
+              "why cast a string. Casting converts the string representation of a number into an actual numeric type, allowing arithmetic operations such as multiplication or addition"
+            ],
+            [
+              "para",
+              830.0,
+              "comparison operators produce Booleans. Comparison operators (<, >, <=, >=, ==, !=) produce Boolean values. They work on ints with ints, floats with floats, and strings with strings, but comparing a string with a number raises a TypeError"
+            ],
+            [
+              "para",
+              880.0,
+              "equality vs assignment. A single equal sign (=) assigns a value to a variable, while a double equal sign (==) tests for equality and returns a Boolean result"
+            ],
+            [
+              "para",
+              960.0,
+              "logical operators overview. Logical operators operate on Boolean values: not inverts, and returns true only if both operands are true, or returns false only if both operands are false"
+            ],
+            [
+              "para",
+              970.0,
+              "truth table for and/or/not. The truth table for and, or, and not is: A and B true only when both true; A or B false only when both false; not A flips true to false and vice versa"
+            ],
+            [
+              "example",
+              1000.0,
+              "Example (String lexicographic comparison): Comparing two strings uses alphabetical order: \"a\" < \"b\" is true, \"b\" > \"a\" is false. Steps: Evaluate \"a\" < \"b\" \u2192 True; Evaluate \"b\" > \"a\" \u2192 False."
+            ]
+          ],
+          "question": {
+            "q": "What must you do to a value returned by input() before using it in arithmetic?",
+            "answer": "Cast the string to an int or float."
+          },
+          "end": 1020.0
+        },
+        "6": {
+          "title": "if\u2011else construct",
+          "elements": [
+            [
+              "para",
+              1020.0,
+              "Branching motivation. Branching allows the program to choose different execution paths based on test results, such as deciding the next move in a maze"
+            ],
+            [
+              "para",
+              1080.0,
+              "Wall\u2011following algorithm. The algorithm keeps the right hand on a wall and moves forward when possible. If walls surround the robot, it turns around and goes back"
+            ],
+            [
+              "para",
+              1220.0,
+              "If statements. An if statement evaluates a condition to true or false. If true, the indented block following the if is executed; if false, that block is skipped and execution continues after it"
+            ],
+            [
+              "para",
+              1240.0,
+              "Indentation as block delimiter. Python uses indentation to delimit the code block belonging to an if statement. Typically four spaces are used, and everything indented under the if is considered part of the block"
+            ],
+            [
+              "para",
+              1320.0,
+              "if\u2011else construct. An if\u2011else statement lets the program choose between two mutually exclusive blocks of code. If the condition inside the if evaluates to true, the indented block following the if is executed; otherwise, the block following else is executed. After one block runs, execution continues with the next statement after the entire if\u2011else construct"
+            ],
+            [
+              "para",
+              1370.0,
+              "if\u2011elif\u2011else flow. The if\u2011elif\u2011else construct lets a program test several conditions in order. It evaluates the first condition; if true, it executes that block and skips the rest. If false, it moves to the next elif, and so on, until an else block runs if none are true"
+            ],
+            [
+              "para",
+              1430.0,
+              "first match rule. Only the first true condition is executed; later true conditions are ignored. This guarantees a single path is taken even if multiple conditions evaluate to true"
+            ]
+          ],
+          "question": null,
+          "end": 1440.0
+        },
+        "7": {
+          "title": "While loops and indentation",
+          "elements": [
+            [
+              "para",
+              1440.0,
+              "Indentation and flow. Python uses indentation to delimit code blocks, so only the first block whose condition evaluates to true is executed. Nested conditionals are allowed, but the inner if is evaluated only when the outer if is true"
+            ],
+            [
+              "para",
+              1540.0,
+              "Equality operator. Using a single equal sign in a conditional creates an assignment, which causes a syntax error. The interpreter highlights the line and reports a syntax error, indicating that the double equal sign must be used for comparison"
+            ],
+            [
+              "para",
+              1680.0,
+              "While loop concept. A while loop can replace an arbitrarily deep chain of nested if statements. The loop repeats the same block as long as its condition remains true, eliminating the need for infinite nesting"
+            ],
+            [
+              "para",
+              1720.0,
+              "While loop mechanics. The keyword while is followed by a condition that evaluates to true or false. The indented block after it is executed repeatedly while the condition is true; after each pass Python checks the condition again and exits the loop when it becomes false"
+            ],
+            [
+              "example",
+              1620.0,
+              "Example (Zelda woods navigation): The program asks the user to go left or right in the Lost Woods. While the user chooses \"right\", the background stays the woods and the prompt repeats; if the user chooses \"left\", the loop ends and the exit background is shown. Steps: Prompt user for direction; If direction == \"right\": set background to woods and repeat loop; Else: set background to exit and exit loop."
+            ]
+          ],
+          "question": {
+            "q": "What happens when the condition of a while loop becomes false?",
+            "answer": "The loop stops executing and control moves to the statement after the loop."
+          },
+          "end": 1800.0
+        },
+        "8": {
+          "title": "While loops with counters and infinite loops",
+          "elements": [
+            [
+              "para",
+              1800.0,
+              "Loop behavior. A while loop can repeatedly call input() until the user provides a valid direction, exiting the loop and printing a message when an invalid option is entered"
+            ],
+            [
+              "example",
+              1870.0,
+              "Example (Loop expansion with counter): The loop counts invalid inputs; after two attempts it shows a sad face, and after more than two attempts it cuts down trees and builds a table. Steps: Initialize counter to 0; If choice is \"left\", print \"You got out of the forest\" and break; Elif choice is \"right\", increment counter; If counter > 2, print \"Cut down trees and build a table\" and break; Else, print \":(\"."
+            ],
+            [
+              "para",
+              1910.0,
+              "Counter initialization and increment. When a while loop depends on a counter, the counter must be initialized before the loop and incremented inside the loop; otherwise the loop condition never changes and the loop runs forever, repeatedly printing the same value"
+            ],
+            [
+              "example",
+              1950.0,
+              "Example (Infinite loop illustration): A loop without a terminating condition prints forever until manually stopped. Steps: Write while True:; print(0)."
+            ],
+            [
+              "para",
+              2000.0,
+              "Stopping infinite loops. An infinite loop that prints repeatedly can slow the computer; pressing Ctrl\u2011C (or Command\u2011C) in the console terminates the program"
+            ],
+            [
+              "para",
+              2030.0,
+              "For loop shortcut. A for loop can replace a while loop that increments a counter, removing the need for explicit initialization and increment statements"
+            ]
+          ],
+          "question": {
+            "q": "What must you do inside a while loop that uses a counter to avoid an infinite loop?",
+            "answer": "Initialize the counter before the loop and increment it inside the loop body."
+          },
+          "end": 2040.0
+        },
+        "9": {
+          "title": "For loops and the range function",
+          "elements": [
+            [
+              "example",
+              2040.0,
+              "Example (For loop with range): The loop prints numbers 0 through 4 using range(5). Steps: for n in range(5):; print(n)."
+            ],
+            [
+              "para",
+              2070.0,
+              "Range function. The range function creates an internal sequence of numbers starting at 0 up to the specified number minus one; the loop variable takes each value in turn"
+            ],
+            [
+              "para",
+              2190.0,
+              "Skipping values. You can skip values by setting step to 2, 3, etc., enabling loops that iterate over every other number or every third number"
+            ],
+            [
+              "para",
+              2210.0,
+              "Range defaults. The range function requires a stop value; if only one argument is given it is interpreted as stop, with start defaulting to 0 and step defaulting to 1"
+            ],
+            [
+              "para",
+              2220.0,
+              "Two\u2011argument form. When two arguments are supplied they are interpreted as start and stop, while step remains 1 by default"
+            ],
+            [
+              "para",
+              2230.0,
+              "Three\u2011argument form. Providing three arguments sets start, stop, and step in that order, allowing non\u2011unit increments or non\u2011zero starts"
+            ],
+            [
+              "para",
+              2250.0,
+              "Iteration rule. Range produces a sequence that begins at the start value and continues up to, but not including, the stop value, advancing by the step each time"
+            ],
+            [
+              "example",
+              2330.0,
+              "Example (Summing a range): Sum the integers 7, 8, and 9 using a for\u2011loop over range(7,10). Steps: Initialize sum = 0.; Iterate i over range(7,10):; Add i to sum (sum += i).; After the loop, print sum.."
+            ],
+            [
+              "para",
+              2360.0,
+              "Range arguments. The loop stops before reaching the stop value, as shown when 7, 8, 9 are summed and 10 is never processed"
+            ],
+            [
+              "example",
+              2450.0,
+              "Example (Early exit in a while loop):  Code: counter = 0\nwhile counter < 10:\n    if counter == 5:\n        break\n    counter += 1\nprint(counter)"
+            ],
+            [
+              "para",
+              2390.0,
+              "Integer requirement. The arguments to range must be integers; using non\u2011integer values such as 7.1 raises an error"
+            ],
+            [
+              "para",
+              2460.0,
+              "Early exit with break. The break statement terminates the innermost loop immediately when encountered, skipping any remaining statements in that iteration"
+            ],
+            [
+              "para",
+              2540.0,
+              "Loop choice. For loops are used when you know the number of iterations beforehand, while while loops are preferred when the number of iterations is unpredictable, such as when processing user input. Both loops can terminate early with a break statement. The for loop contains an internal counter, whereas a while loop requires the programmer to initialize and increment the counter manually to avoid an infinite loop"
+            ]
+          ],
+          "question": {
+            "q": "What values does range(5) produce for the loop variable?",
+            "answer": "0, 1, 2, 3, and 4."
+          },
+          "end": 2610.133
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "Recap of last lecture. The last lecture explained that a computer only executes instructions given by the programmer, it does not make spontaneous decisions. We reviewed simple objects of different types: integers, floats, and booleans, and performed basic operations on them"
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "String objects. Strings are a new object type that hold sequences of characters, including letters, digits, special characters, and spaces. They are defined by enclosing the characters in quotation marks, either single or double, and Python treats the enclosed text as a string object. The variable high is bound to the string \"hello there\" using the assignment operator, so subsequent references to high refer to that string value"
+            ],
+            [
+              "u1e1",
+              null,
+              "Variable binding. When a string is assigned to a variable, the variable becomes a reference to that string object, allowing the program to use the variable name to access the string value later in the code"
+            ]
+          ]
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "String concatenation. The plus operator joins two string objects by placing their values side by side. When high and name are concatenated, Python evaluates their current values and outputs the combined sequence without any automatic spacing. To insert a space, the space character must be explicitly included in the expression"
+            ],
+            [
+              "u2e1",
+              null,
+              "Example (Concatenation with space):  Code: high = \"hello there\"\nname = \"Anna\"\nprint(high + \" \" + name)"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "String Repetition. Python allows the star operator to repeat a string a given number of times. When a string is multiplied by an integer, the interpreter concatenates that string to itself the specified number of times"
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Print syntax. Print accepts a comma-separated list of expressions; Python inserts a single space between each when outputting"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "Comma vs Plus. When print receives a comma-separated list, Python inserts a single space between each expression, which can be convenient but adds unwanted spaces. Using the plus operator concatenates strings exactly as written, but requires all operands to be string objects, so numbers must be converted with str()"
+            ],
+            [
+              "u5e1",
+              null,
+              "Example (Concatenation vs Comma):  Code: print('a', 'b', 1)\nprint('a' + 'b' + str(1))"
+            ]
+          ]
+        },
+        {
+          "update": 6,
+          "generator": "llm",
+          "elements": [
+            [
+              "u6e0",
+              null,
+              "User input. The input() function pauses execution and displays a prompt string inside its parentheses. When the user presses Enter, the typed characters are returned as a string value"
+            ]
+          ]
+        },
+        {
+          "update": 7,
+          "generator": "llm",
+          "elements": [
+            [
+              "u7e0",
+              null,
+              "Input returns string. The input() function returns whatever the user types as a string. That string is then bound to the variable text. When the user types a number, it is still stored as a string until explicitly converted"
+            ],
+            [
+              "u7e1",
+              null,
+              "Casting to numeric types. To work with numbers, the string must be cast to a numeric type. This is done by placing a type constructor such as int() or float() in front of input(). The conversion succeeds only if the input can be interpreted as a number"
+            ]
+          ]
+        },
+        {
+          "update": 8,
+          "generator": "llm",
+          "elements": [
+            [
+              "u8e0",
+              null,
+              "Casting input to numbers. Python\u2019s input() always returns a string, so even if the user types 5, the value is the string \"5\". To perform numeric operations you must cast the string to an int or float"
+            ]
+          ]
+        },
+        {
+          "update": 9,
+          "generator": "llm",
+          "elements": [
+            [
+              "u9e0",
+              null,
+              "Comparison operators produce Boolean values. They work on ints, floats, and strings of the same type, but comparing a string with a number raises a TypeError. The double equal sign tests equality, while the single equal sign assigns a value to a variable."
+            ],
+            [
+              "u9e1",
+              null,
+              "Equality vs assignment. The single equal sign assigns a value to a variable; the double equal sign tests whether two values are equal, yielding a Boolean result"
+            ]
+          ]
+        },
+        {
+          "update": 10,
+          "generator": "llm",
+          "elements": [
+            [
+              "u10e0",
+              null,
+              "Comparison and logical operators. Boolean values are either true or false, and you can test for inequality with the exclamation equal sign. The double equal sign tests equality, yielding a Boolean result. Logical operators such as and, or, and not operate on Boolean variables, with not inverting the truth value, and and returning true only if both operands are true, while or returning false only if both operands are false"
+            ],
+            [
+              "u10e1",
+              null,
+              "Truth tables for and, or, not: True | True | True; True | False | False; False | True | False; False | False | False"
+            ]
+          ]
+        },
+        {
+          "update": 11,
+          "generator": "llm",
+          "elements": [
+            [
+              "u11e0",
+              null,
+              "String comparison uses lexicographic ordering, so \"a\" < \"b\" is true and \"b\" > \"a\" is false. The comparison operators work on strings of the same type and return Boolean values. Comparing a string with a number raises a TypeError."
+            ],
+            [
+              "u11e1",
+              null,
+              "Branching motivation. Branching allows the program to choose different execution paths based on test results, such as deciding the next move in a maze"
+            ]
+          ]
+        },
+        {
+          "update": 12,
+          "generator": "llm",
+          "elements": [
+            [
+              "u12e0",
+              null,
+              "Wall\u2011following algorithm. The algorithm keeps the right hand on a wall and moves forward when possible. If walls surround the robot, it turns around and goes back"
+            ]
+          ]
+        },
+        {
+          "update": 13,
+          "generator": "llm",
+          "elements": [
+            [
+              "u13e0",
+              null,
+              "If statements. An if statement evaluates a condition to true or false. If true, the indented block following the if is executed; if false, that block is skipped and execution continues after it"
+            ],
+            [
+              "u13e1",
+              null,
+              "Indentation as block delimiter. Python uses indentation to delimit the code block belonging to an if statement. Typically four spaces are used, and everything indented under the if is considered part of the block"
+            ]
+          ]
+        },
+        {
+          "update": 14,
+          "generator": "llm",
+          "elements": [
+            [
+              "u14e0",
+              null,
+              "if\u2011else construct. An if\u2011else statement lets the program choose between two mutually exclusive blocks of code. If the condition inside the if evaluates to true, the indented block following the if is executed; otherwise, the block following else is executed. After one block runs, execution continues with the next statement after the entire if\u2011else construct"
+            ]
+          ]
+        },
+        {
+          "update": 15,
+          "generator": "llm",
+          "elements": [
+            [
+              "u15e0",
+              null,
+              "if\u2011elif\u2011else flow. The if\u2011elif\u2011else construct lets a program test several conditions in order. It evaluates the first condition; if true, it executes that block and skips the rest. If false, it moves to the next elif, and so on, until an else block runs if none are true"
+            ],
+            [
+              "u15e1",
+              null,
+              "first match rule. Only the first true condition is executed; later true conditions are ignored. This guarantees a single path is taken even if multiple conditions evaluate to true"
+            ]
+          ]
+        },
+        {
+          "update": 16,
+          "generator": "llm",
+          "elements": [
+            [
+              "u16e0",
+              null,
+              "Indentation and flow. Python uses indentation to delimit code blocks, so only the first block whose condition evaluates to true is executed. Nested conditionals are allowed, but the inner if is evaluated only when the outer if is true"
+            ]
+          ]
+        },
+        {
+          "update": 17,
+          "generator": "llm",
+          "elements": [
+            [
+              "u17e0",
+              null,
+              "Equality operator. Using a single equal sign in a conditional creates an assignment, which is a syntax error in Python. The interpreter highlights the line and reports a syntax error, indicating a mistake. The correct operator for comparison is the double equal sign"
+            ]
+          ]
+        },
+        {
+          "update": 18,
+          "generator": "llm",
+          "elements": [
+            [
+              "u18e0",
+              null,
+              "While loop for navigation. A while loop replaces an arbitrarily deep chain of nested if statements. The loop condition is the same as the outermost if: while the user exits right, set the background to the woods background. Inside the loop, the program repeats the prompt and the background change until the condition becomes false. This eliminates the need for an infinite number of nested ifs"
+            ]
+          ]
+        },
+        {
+          "update": 19,
+          "generator": "llm",
+          "elements": [
+            [
+              "u19e0",
+              null,
+              "While loop mechanics. A while loop starts with the keyword while followed by a condition that evaluates to true or false. The indented block that follows is executed repeatedly as long as the condition remains true. After each full pass through the block, Python checks the condition again; if it is still true, the block runs again, otherwise control moves to the statement following the loop"
+            ]
+          ]
+        },
+        {
+          "update": 20,
+          "generator": "llm",
+          "elements": [
+            [
+              "u20e0",
+              null,
+              "Loop behavior. The loop repeatedly calls input() until the user types a valid direction; if the user types an invalid option, the loop exits and prints a message that the user has left the forest"
+            ],
+            [
+              "u20e1",
+              null,
+              "Example (Loop expansion):  Steps: Count invalid inputs; Show sad face after two attempts; Allow tree cutting after more attempts. Code: # pseudo-code\ncounter=0\nwhile True:\n    choice=input(\"Go left or right?\")\n    if choice==\"left\":\n        print(\"You got out of the forest\")\n        break\n    elif choice==\"right\":\n        counter+=1\n        if counter>2:\n            print(\"Cut down trees and build a table\")\n            break\n        else:\n            print(\":(\")"
+            ]
+          ]
+        },
+        {
+          "update": 21,
+          "generator": "llm",
+          "elements": [
+            [
+              "u21e0",
+              null,
+              "Loop counter handling. When using a while loop that depends on a counter, you must first initialize the counter before the loop starts and then increment it inside the loop body. Without the increment, the loop condition never changes and the loop runs forever, printing the same value each time"
+            ],
+            [
+              "u21e1",
+              null,
+              "Example (Infinite loop illustration): If you write while True: print(0), the program will keep printing 0 forever until it is manually stopped. Code: while True:\n    print(0)"
+            ]
+          ]
+        },
+        {
+          "update": 22,
+          "generator": "llm",
+          "elements": [
+            [
+              "u22e0",
+              null,
+              "Infinite loops. Printing a single letter repeatedly creates an infinite loop that can slow the computer. To stop it, press Ctrl C (or Command C) in the console, which terminates the program and prevents further slowdown"
+            ],
+            [
+              "u22e1",
+              null,
+              "For loop shortcut. A for loop can replace a while loop that increments a counter. For example, for n in range(5): print(n) prints numbers 0 through 4, eliminating the need to initialize and increment a counter manually"
+            ]
+          ]
+        },
+        {
+          "update": 23,
+          "generator": "llm",
+          "elements": [
+            [
+              "u23e0",
+              null,
+              "Range function. The range function creates an internal sequence of numbers starting from 0 up to the specified number minus one. The loop variable takes each value in turn, starting at 0, then 1, 2, 3, and 4 for range(5). After executing the code block for a value, the loop automatically moves to the next value until the sequence ends"
+            ]
+          ]
+        },
+        {
+          "update": 24,
+          "generator": "llm",
+          "elements": [
+            [
+              "u24e0",
+              null,
+              "Customizing range. The range function requires a stop value; start defaults to 0 and step defaults to 1 unless specified. By providing two arguments you set start and stop, and by providing three you set start, stop, and step, allowing non\u2011unit increments or non\u2011zero starts"
+            ],
+            [
+              "u24e1",
+              null,
+              "Skipping values. You can skip values by setting step to 2, 3, etc., enabling loops that iterate over every other number or every third number"
+            ]
+          ]
+        },
+        {
+          "update": 25,
+          "generator": "llm",
+          "elements": [
+            [
+              "u25e0",
+              null,
+              "Range iteration. The range function iterates from the start value up to but not including the stop value, stepping by the step value. When two arguments are supplied, they are interpreted as start and stop, with step defaulting to one. Thus a loop such as for i in range(7,10): runs with i equal to 7, 8, and 9, never reaching 10"
+            ],
+            [
+              "u25e1",
+              null,
+              "Example (Summing a range): In the example, sum starts at 0. On the first iteration i is 7, so sum becomes 0+7. On the next iteration i is 8, so sum becomes 7+8."
+            ]
+          ]
+        },
+        {
+          "update": 26,
+          "generator": "llm",
+          "elements": [
+            [
+              "u26e0",
+              null,
+              "Range arguments. The range function requires integer arguments for start, stop, and step. The loop stops before reaching the stop value, as shown when 7, 8, 9 are summed and 10 is never processed"
+            ],
+            [
+              "u26e1",
+              null,
+              "Example (Summing a range):  Code: sum = 0\nfor i in range(7,10):\n    sum += i\nprint(sum)"
+            ]
+          ]
+        },
+        {
+          "update": 27,
+          "generator": "llm",
+          "elements": [
+            [
+              "u27e0",
+              null,
+              "Example (Early exit in a while loop):  Code: counter = 0\nwhile counter < 10:\n    if counter == 5:\n        break\n    counter += 1\nprint(counter)"
+            ]
+          ]
+        },
+        {
+          "update": 28,
+          "generator": "llm",
+          "elements": [
+            [
+              "u28e0",
+              null,
+              "For vs While. For loops are used when the number of iterations is known beforehand, while while loops are preferred when the number of iterations is unpredictable, such as when processing user input. Both loops can terminate early with a break statement. For loops contain an internal counter; while loops require the programmer to initialize and increment the counter manually to avoid infinite loops"
+            ]
+          ]
+        },
+        {
+          "update": 29,
+          "generator": "llm",
+          "elements": []
+        }
+      ]
+    },
+    "ocw6006_l01_live_1126": {
+      "topics": {
+        "1": {
+          "title": "Course Goals and Communication Emphasis",
+          "elements": [
+            [
+              "para",
+              100.0,
+              "Course purpose. The class teaches you to solve computational problems and to communicate those solutions clearly to others. It stresses proving correctness and arguing about efficiency, not just producing working code. Because of this emphasis you will write more than you code, focusing on clear presentation of algorithmic ideas"
+            ],
+            [
+              "para",
+              130.0,
+              "Writing over coding. Throughout the semester you will do a lot of writing\u2014formal proofs, explanations, and analyses\u2014far more than in most other courses. This writing is intended to help you convince other people that your algorithms are correct and efficient"
+            ]
+          ],
+          "question": {
+            "q": "What two additional skills, besides solving problems, does the course emphasize?",
+            "answer": "Proving correctness and arguing about efficiency, together with communicating solutions"
+          },
+          "end": 180.0
+        },
+        "2": {
+          "title": "Formal Definition of a Computational Problem",
+          "elements": [
+            [
+              "para",
+              250.0,
+              "Problem as binary relation. A computational problem is formally a binary relation between a set of possible inputs and a set of possible outputs. For each input the relation specifies which outputs are correct, and there may be multiple correct outputs for a single input"
+            ],
+            [
+              "para",
+              330.0,
+              "Predicate definition. In practice we define a problem by a predicate that can check whether a given input\u2011output pair satisfies the relation. For example, to check if an index contains the value 5 we simply examine that array entry and compare it to 5"
+            ]
+          ],
+          "question": {
+            "q": "How is a computational problem formally described?",
+            "answer": "As a binary relation between inputs and outputs, often specified by a predicate that checks input\u2011output pairs"
+          },
+          "end": 360.0
+        },
+        "3": {
+          "title": "Generalizing the Birthday Problem with Predicates",
+          "elements": [
+            [
+              "para",
+              360.0,
+              "Predicate formulation. We express the birthday question as a predicate over a larger input space that includes year, day, and hour of birth. By expanding the space, the chance that two students share the same triple becomes smaller, especially when the space size exceeds the square of the number of students"
+            ],
+            [
+              "para",
+              380.0,
+              "Pigeonhole intuition. If the input space were only 365 days, the pigeonhole principle guarantees a match when there are more than 365 students; with year and hour added, the space grows and a match is no longer guaranteed"
+            ],
+            [
+              "para",
+              560.0,
+              "Algorithm as a fixed\u2011size procedure. An algorithm is a fixed\u2011size machine or procedure that, given any input from the problem\u2019s domain, produces an output. The output must be one of the correct outputs prescribed by the problem specification"
+            ],
+            [
+              "para",
+              620.0,
+              "Function view. Formally, an algorithm can be viewed as a function that maps each valid input to a single output, and that output must satisfy the problem\u2019s correctness condition"
+            ]
+          ],
+          "question": null,
+          "end": 640.0
+        },
+        "4": {
+          "title": "Algorithm for Detecting a Matching Birthday",
+          "elements": [
+            [
+              "para",
+              730.0,
+              "Maintain a record. The algorithm keeps a record of birthdays that have already been seen. For each new student, it checks whether the student\u2019s birthday is already in the record"
+            ],
+            [
+              "para",
+              760.0,
+              "Check and return. If a matching birthday is found in the record, the algorithm immediately returns the matching pair and stops; otherwise it adds the new birthday to the record and proceeds to the next student"
+            ],
+            [
+              "para",
+              790.0,
+              "Final outcome. After all students have been processed without finding a match, the algorithm returns that no matching pair exists"
+            ]
+          ],
+          "question": null,
+          "end": 810.0
+        },
+        "5": {
+          "title": "Inductive Proof Structure for Algorithm Correctness",
+          "elements": [
+            [
+              "para",
+              880.0,
+              "Algorithm definition. An algorithm is a procedure that takes an input and produces a single, correct output, mirroring the mathematical definition of a function that maps each input to exactly one output"
+            ],
+            [
+              "para",
+              990.0,
+              "Constant\u2011size Code. In this class we write a constant\u2011size piece of code that must handle arbitrarily large inputs. The code therefore loops, recurses, or repeats lines to process the input and produce the output. This necessity motivates the use of recursion and induction in proofs of correctness"
+            ],
+            [
+              "para",
+              1060.0,
+              "Inductive Proof Structure. An inductive proof requires a base case, a predicate that states the property to be maintained, and an inductive step that shows the property holds for the next case"
+            ],
+            [
+              "para",
+              1100.0,
+              "Correctness Argument. The correctness proof shows that if the algorithm returns a pair, that pair indeed matches the predicate. Conversely, if no pair exists in the entire set, the algorithm returns none"
+            ],
+            [
+              "para",
+              1270.0,
+              "Base case. The base case considers zero students interviewed; with no students there cannot be a matching birthday, so the predicate is false"
+            ],
+            [
+              "para",
+              1270.0,
+              "Base Case Zero. This establishes the inductive hypothesis for the next step"
+            ],
+            [
+              "para",
+              1290.0,
+              "Inductive hypothesis. Assume the predicate holds for k students, meaning the algorithm would have returned a match if one existed among those k students"
+            ],
+            [
+              "para",
+              1450.0,
+              "Brute\u2011Force Check. The algorithm performs a brute\u2011force check by iterating over all students and comparing each new birthday to the existing record"
+            ],
+            [
+              "para",
+              1460.0,
+              "Induction Proof. The proof shows that after interviewing k+1 students, if a match exists it must involve the newly interviewed student, otherwise a match would have existed earlier"
+            ]
+          ],
+          "question": null,
+          "end": 1530.0
+        },
+        "6": {
+          "title": "Algorithm Efficiency and Asymptotic Analysis",
+          "elements": [
+            [
+              "para",
+              1540.0,
+              "Efficiency definition. Efficiency means how fast an algorithm runs compared to other possible ways of approaching the problem, not just the raw running time but also how that time scales with the size of the input data set"
+            ],
+            [
+              "para",
+              1650.0,
+              "Abstract time measure. To compare algorithms independently of hardware differences we abstract away actual clock time and count the number of fundamental operations the algorithm performs, assuming each operation takes a fixed amount of time"
+            ],
+            [
+              "para",
+              1710.0,
+              "Asymptotic analysis measures algorithm performance by comparing the growth of its running time as a function of input size, rather than absolute clock time."
+            ],
+            [
+              "para",
+              1820.0,
+              "Input Size Definition. The size of an input is measured by the amount of information needed to describe it. For an n\u00d7n array, the size is n\u00b2, while for a graph it is the number of vertices plus the number of edges"
+            ],
+            [
+              "para",
+              1850.0,
+              "Asymptotic Notation. Big\u2011O gives an upper bound on running time, Omega gives a lower bound, and Theta indicates a tight bound, meaning the algorithm\u2019s time is both bounded above and below by the same function"
+            ],
+            [
+              "para",
+              1920.0,
+              "Linear time means the running time grows proportionally to the size of the input. Inserting an element in the middle of a list requires shifting all subsequent elements, which takes linear time."
+            ],
+            [
+              "para",
+              1970.0,
+              "Constant time denotes a running time that does not depend on the input size; the amount of work stays the same regardless of how the input changes."
+            ],
+            [
+              "para",
+              2000.0,
+              "Log\u2011linear time, written \u0398(n log n), combines linear and logarithmic growth; it is sometimes called \u201clog\u2011linear.\u201d"
+            ],
+            [
+              "para",
+              2020.0,
+              "Quadratic and polynomial time. Quadratic running time is \u0398(n\u00b2); more generally any \u0398(n^c) for a constant c is called polynomial time, which is regarded as efficient in this class"
+            ],
+            [
+              "para",
+              2060.0,
+              "Exponential time takes the form \u0398(2^n) (or any constant to the n); it grows much faster than polynomial functions and is usually impractical for large inputs."
+            ],
+            [
+              "para",
+              2160.0,
+              "Exponential vs Logarithmic. Exponential time grows like 2^\u0398(n), appearing as a steep upward curve on a log\u2011scale plot, while logarithmic time behaves almost linearly after a long run, looking like a constant multiplied by log n"
+            ],
+            [
+              "para",
+              2240.0,
+              "Word\u2011RAM model. To measure running time we assume a Word\u2011RAM model, which allows basic operations on word\u2011sized data to be performed in constant time"
+            ]
+          ],
+          "question": {
+            "q": "What type of time complexity is considered efficient in this course, and why?",
+            "answer": "Polynomial time (\u0398(n^c) for constant c) is considered efficient because the class treats any polynomial growth as acceptable performance."
+          },
+          "end": 2250.0
+        },
+        "7": {
+          "title": "RAM Model and Word Size",
+          "elements": [
+            [
+              "para",
+              2260.0,
+              "RAM model. Random access memory (RAM) is a model where any location in memory can be accessed in constant time. The model assumes memory is a string of bits and a CPU that can load, modify, and store bits via random\u2011access instructions"
+            ],
+            [
+              "para",
+              2370.0,
+              "Word size. A word is a fixed\u2011size chunk of bits that the CPU can load, operate on, and store in one instruction. Modern computers use a 64\u2011bit word, whereas older machines used 32\u2011bit words"
+            ],
+            [
+              "para",
+              2430.0,
+              "32\u2011bit addressing. With a 32\u2011bit word the address must fit in 32 bits, giving 2^32 distinct addresses, about four gigabytes of addressable memory. Early systems therefore partitioned larger hard drives into 4\u2011GB chunks so the CPU could address them"
+            ],
+            [
+              "para",
+              2470.0,
+              "64\u2011bit addressing. A 64\u2011bit word expands the addressable space to roughly 2^64 bytes, about 20 exabytes, far larger than current data volumes such as the roughly 10 exabytes stored by Google"
+            ],
+            [
+              "para",
+              2530.0,
+              "RAM operations. The CPU can read or write a word from an address in constant time. Operations on a constant amount of memory therefore take constant time, while processing a linear amount of memory takes linear time because every part must be read"
+            ]
+          ],
+          "question": null,
+          "end": 2610.0
+        },
+        "8": {
+          "title": "RAM Model Limitations and Upcoming Quiz Topics",
+          "elements": [
+            [
+              "para",
+              2650.0,
+              "Interface overhead. The RAM model assumes operations on a constant amount of data, but the time spent in the interface between the program and the machine can be significant and is not reflected in the model's cost analysis"
+            ],
+            [
+              "para",
+              2720.0,
+              "Quiz coverage. The first quiz will test knowledge of data structures and sorting problems, the second quiz will focus on shortest\u2011path algorithms and graph theory, and the final quiz will address dynamic programming"
+            ]
+          ],
+          "question": {
+            "q": "What aspects of program execution does the RAM model ignore that can affect actual running time?",
+            "answer": "The time spent in the interface between the program and the machine."
+          },
+          "end": 2738.324
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "Course Overview. The course is about teaching how to solve computational problems and also about communicating solutions. It is not only about algorithm design but also about how to present them clearly"
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "Course Focus. The course emphasizes proving correctness, arguing efficiency, and communicating solutions to people, not just to computers. It requires more writing than coding, aiming to teach clear presentation of algorithmic ideas"
+            ]
+          ]
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "Computational Problem. A computational problem is defined as a binary relation between a set of possible inputs and a set of possible outputs. For each input, the relation specifies which outputs are correct, and there may be more than one correct output for a given input"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "Predicate Definition. A computational problem is often defined by a predicate that checks whether a given input-output pair satisfies the relation"
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Birthday Problem Generalization. We model the problem with a predicate over a larger input space: each student\u2019s birth year, day, and hour. The space size grows, reducing the likelihood that two students share the same triple"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 6,
+          "generator": "llm",
+          "elements": [
+            [
+              "u6e0",
+              null,
+              "Algorithm Definition. An algorithm is a fixed-size machine or procedure that, given an input, generates an output that must be one of the correct outputs for that input. It is a function that maps inputs to a single output, and the output must satisfy the problem specification"
+            ]
+          ]
+        },
+        {
+          "update": 7,
+          "generator": "llm",
+          "elements": [
+            [
+              "u7e0",
+              null,
+              "Algorithm for Birthday Matching. If a match is found, the algorithm stops and reports success; otherwise the student is appended to the record and the process continues"
+            ]
+          ]
+        },
+        {
+          "update": 8,
+          "generator": "llm",
+          "elements": [
+            [
+              "u8e0",
+              null,
+              "Birthday Matching Algorithm. The algorithm maintains a record of previously interviewed students. For each new student, it checks whether that student's birthday is already in the record; if so, it returns the matching pair. If not, it adds the student to the record and continues. After all students have been processed, if no match was found, it returns that there is none"
+            ]
+          ]
+        },
+        {
+          "update": 9,
+          "generator": "llm",
+          "elements": [
+            [
+              "u9e0",
+              null,
+              "Algorithm Definition. An algorithm is a procedure that takes an input and produces a single, correct output, as defined by a mathematical function. It must map each input to exactly one output, mirroring the formal definition of a function in mathematics"
+            ]
+          ]
+        },
+        {
+          "update": 10,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 11,
+          "generator": "llm",
+          "elements": [
+            [
+              "u11e0",
+              null,
+              "Constant\u2011size Code. In this class we write a constant\u2011size piece of code that must handle arbitrarily large inputs. The code therefore loops, recurses, or repeats lines to process the input and produce the output. This necessity motivates the use of recursion and induction in proofs of correctness"
+            ],
+            [
+              "u11e1",
+              null,
+              "Inductive Proof Structure. An inductive proof requires a base case, a predicate that states the property to be maintained, and an inductive step that shows the property holds for the next case"
+            ]
+          ]
+        },
+        {
+          "update": 12,
+          "generator": "llm",
+          "elements": [
+            [
+              "u12e0",
+              null,
+              "Correctness Argument. The correctness proof shows that if the algorithm returns a pair, that pair indeed matches the predicate. Conversely, if no pair exists in the entire set, the algorithm returns none"
+            ]
+          ]
+        },
+        {
+          "update": 13,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 14,
+          "generator": "llm",
+          "elements": [
+            [
+              "u14e0",
+              null,
+              "Base Case Zero. The base case for the induction is zero students: after interviewing zero students, there cannot be a match, so the predicate is false. This establishes the inductive hypothesis for the next step"
+            ],
+            [
+              "u14e1",
+              null,
+              "Inductive Step. Assuming the predicate holds for k students, we consider k+1 students"
+            ]
+          ]
+        },
+        {
+          "update": 15,
+          "generator": "llm",
+          "elements": [
+            [
+              "u15e0",
+              null,
+              "Inductive Step Cases. The inductive step considers two cases: if the first k students already contain a match, the inductive hypothesis guarantees the algorithm has returned a correct answer; if the first k students have no match, we interview student k+1, and if a match appears among the first k+1, it must involve student k+1, otherwise a match would have existed earlier"
+            ],
+            [
+              "u15e1",
+              null,
+              "Algorithm Verification. The algorithm checks all possibilities for a match among the first k+1 students, ensuring that if a match exists it is detected"
+            ]
+          ]
+        },
+        {
+          "update": 16,
+          "generator": "llm",
+          "elements": [
+            [
+              "u16e0",
+              null,
+              "Brute\u2011Force Check. The algorithm performs a brute\u2011force check by iterating over all students and comparing each new birthday to the existing record. If a match is found, the algorithm immediately returns that match. If no match is found, the inductive hypothesis is re\u2011established for k+1 students"
+            ],
+            [
+              "u16e1",
+              null,
+              "Induction Proof. The proof shows that after interviewing k+1 students, if a match exists it must involve the newly interviewed student, otherwise a match would have existed earlier. Thus the algorithm correctly detects a match whenever one exists"
+            ]
+          ]
+        },
+        {
+          "update": 17,
+          "generator": "llm",
+          "elements": [
+            [
+              "u17e0",
+              null,
+              "Efficiency Definition. Efficiency means how fast an algorithm runs compared to other possible ways of approaching the problem. It is not only the raw running time but also how that time scales with the size of the input data set"
+            ]
+          ]
+        },
+        {
+          "update": 18,
+          "generator": "llm",
+          "elements": [
+            [
+              "u18e0",
+              null,
+              "Abstract Time Measure. We abstract away the actual clock time and count the number of fundamental operations an algorithm performs. Each basic operation is assumed to take a fixed amount of time, so the total running time is proportional to the count of these operations. This abstraction allows us to compare algorithms independently of hardware differences"
+            ]
+          ]
+        },
+        {
+          "update": 19,
+          "generator": "llm",
+          "elements": [
+            [
+              "u19e0",
+              null,
+              "Asymptotic analysis measures algorithm performance by comparing the growth of its running time as a function of input size, rather than absolute clock time."
+            ]
+          ]
+        },
+        {
+          "update": 20,
+          "generator": "llm",
+          "elements": [
+            [
+              "u20e0",
+              null,
+              "Input Size Definition. The size of an input is measured by the amount of information needed to describe it. For an n\u00d7n array, the size is n\u00b2, while for a graph it is the number of vertices plus the number of edges. This size determines the scale of the algorithm\u2019s running time"
+            ],
+            [
+              "u20e1",
+              null,
+              "Asymptotic Notation. Big\u2011O gives an upper bound on running time, Omega gives a lower bound, and Theta indicates a tight bound, meaning the algorithm\u2019s time is both bounded above and below by the same function"
+            ]
+          ]
+        },
+        {
+          "update": 21,
+          "generator": "llm",
+          "elements": [
+            [
+              "u21e0",
+              null,
+              "Linear time means the running time grows proportionally to the input size. For example, inserting an element in the middle of a list requires shifting all subsequent elements, an operation that takes linear time."
+            ],
+            [
+              "u21e1",
+              null,
+              "Constant time denotes a running time that does not depend on the input size."
+            ]
+          ]
+        },
+        {
+          "update": 22,
+          "generator": "llm",
+          "elements": [
+            [
+              "u22e0",
+              null,
+              "Time Complexity Spectrum. Logarithmic time grows with log n, often written \u0398(n log n) for log\u2011linear algorithms. Polynomial time is expressed as n^c for some constant c, and is considered efficient in this course. Exponential time takes the form 2^\u0398(n), which is super\u2011linear and usually impractical for large n"
+            ]
+          ]
+        },
+        {
+          "update": 23,
+          "generator": "llm",
+          "elements": [
+            [
+              "u23e0",
+              null,
+              "Logarithmic vs Constant. On a log\u2011scale plot, a logarithmic function appears almost horizontal, resembling a constant, especially for large n"
+            ],
+            [
+              "u23e1",
+              null,
+              "Linear Contrast. In contrast, a linear function rises steadily and is clearly distinguishable from a constant on the same plot"
+            ]
+          ]
+        },
+        {
+          "update": 24,
+          "generator": "llm",
+          "elements": [
+            [
+              "u24e0",
+              null,
+              "Exponential vs Logarithmic. Exponential time grows like 2^\u0398(n), appearing as a steep upward curve on a log\u2011scale plot, while logarithmic time behaves almost linearly after a long run, looking like a constant multiplied by log n"
+            ],
+            [
+              "u24e1",
+              null,
+              "Word RAM Model. To measure running time without knowing the fundamental operations, the class uses a Word RAM model, a theoretical machine that can perform basic operations on word\u2011sized data in constant time"
+            ]
+          ]
+        },
+        {
+          "update": 25,
+          "generator": "llm",
+          "elements": [
+            [
+              "u25e0",
+              null,
+              "RAM Model. Random access memory (RAM) is a memory model where any bit can be accessed in constant time. The model assumes a string of bits as memory and a CPU that can load, modify, and store bits via random access instructions"
+            ]
+          ]
+        },
+        {
+          "update": 26,
+          "generator": "llm",
+          "elements": [
+            [
+              "u26e0",
+              null,
+              "Word Size and Addressing. A word is a fixed-size chunk of bits that a CPU can load, operate on, and store in one instruction. In modern computers the word size is 64 bits, while older machines used 32 bits. The word size limits the number of distinct memory addresses a CPU can hold, because an address must fit within a word"
+            ]
+          ]
+        },
+        {
+          "update": 27,
+          "generator": "llm",
+          "elements": [
+            [
+              "u27e0",
+              null,
+              "32\u2011bit Addressing. A 32\u2011bit address space allows 2^32 distinct addresses, which equals about four gigabytes of addressable memory. This limit meant that in earlier systems hard drives larger than 4 GB had to be partitioned into 4\u2011GB chunks so the CPU could address them. The restriction was a practical limitation of the word size used by the CPU"
+            ],
+            [
+              "u27e1",
+              null,
+              "64\u2011bit Addressing. With a 64\u2011bit word size the addressable space expands to roughly 2^64 bytes, or about 20 exabytes. This far exceeds current data volumes, such as all data stored by Google, which is around 10 exabytes, so the 64\u2011bit limit is not a concern for the foreseeable future"
+            ]
+          ]
+        },
+        {
+          "update": 28,
+          "generator": "llm",
+          "elements": [
+            [
+              "u28e0",
+              null,
+              "RAM Operations. The CPU can read and write a word from an address in constant time, and this is the basic operation used in algorithm analysis. Operations on a constant amount of memory take constant time, while operating on a linear amount of memory takes linear time because every part must be read"
+            ]
+          ]
+        },
+        {
+          "update": 29,
+          "generator": "llm",
+          "elements": [
+            [
+              "u29e0",
+              null,
+              "RAM Model Limitations. Consequently, the time spent in the interface between the program and the machine can be significant and is not reflected in the model's cost analysis"
+            ]
+          ]
+        },
+        {
+          "update": 30,
+          "generator": "llm",
+          "elements": [
+            [
+              "u30e0",
+              null,
+              "Quiz Topics. Quiz one will cover data structures and sorting problems, quiz two will focus on shortest\u2011path algorithms and graph theory, and the final quiz will address dynamic programming"
+            ]
+          ]
+        }
+      ]
+    },
+    "ocw6006_l02_live_1127": {
+      "topics": {
+        "1": {
+          "title": "Interface vs Data Structure",
+          "elements": [
+            [
+              "para",
+              70.0,
+              "Interface vs Data Structure. An interface, also called an API or ADT, specifies what operations you want to perform on data, without describing how they are carried out. A data structure provides the concrete representation and algorithms that implement those operations. This separation lets you think about desired functionality independently of the implementation details"
+            ],
+            [
+              "example",
+              260.0,
+              "Example (Static sequence representation): Consider a static sequence of four integers stored in order: 5, 2, 9, 7. The interface allows reading or updating any position but does not permit adding or removing elements."
+            ],
+            [
+              "para",
+              340.0,
+              "Sequence Interface. A sequence is an ordered collection where the position of each element matters, so the same values can appear in different orders. In the static sequence interface the number of items N is fixed for the lifetime of the structure, although the items themselves may change; insertion and deletion are not supported"
+            ],
+            [
+              "para",
+              390.0,
+              "Iteration over the sequence outputs items in the original order, which requires linear time because each element must be visited once."
+            ],
+            [
+              "para",
+              410.0,
+              "Build operation. Build creates a static sequence of size n from an iterable of items, preserving the order they were given. The length of the sequence is fixed and cannot change after construction, and the interface provides a length method that returns this fixed n"
+            ],
+            [
+              "para",
+              440.0,
+              "Random access. The interface also supports get_at(i) to retrieve the i\u2011th item and set_at(i, v) to replace it, both of which can be performed in constant time on a suitable data structure"
+            ],
+            [
+              "para",
+              550.0,
+              "Word RAM model. The word RAM model treats memory as an array of w\u2011bit words indexed by integers, where any word can be read or written in constant time. This model captures real hardware where random access to any word is equally fast"
+            ],
+            [
+              "para",
+              670.0,
+              "Contiguous allocation. When an array of size n is allocated, its n words occupy a consecutive block of memory, so the address of element i is base_address + i, enabling constant\u2011time access via simple offset arithmetic"
+            ],
+            [
+              "para",
+              680.0,
+              "Static array as implementation. A static array stores a fixed number of elements in contiguous memory, allowing constant\u2011time index access and constant\u2011time mutation via set_at. Its size is determined at construction and never changes"
+            ]
+          ],
+          "question": {
+            "q": "What is the main distinction between an interface and a data structure?",
+            "answer": "The interface specifies what operations are supported, while the data structure defines how those operations are implemented."
+          },
+          "end": 720.0
+        },
+        "2": {
+          "title": "Static Sequence Operations and Memory Model",
+          "elements": [
+            [
+              "para",
+              740.0,
+              "Constant\u2011time operations. The get and set operations run in constant time because they directly access the stored array cell. The length operation also runs in constant time by returning the stored size n. Build and iteration require linear time, \u0398(n), since they must touch each element"
+            ],
+            [
+              "para",
+              770.0,
+              "Array initialization cost. Allocating an array of size n takes \u0398(n) time in the memory\u2011allocation model, because each cell must be written, for example when initializing to zero. The space used is at most the time used, so the big\u2011O of space matches the big\u2011O of time"
+            ],
+            [
+              "para",
+              890.0,
+              "Word\u2011RAM assumptions. In the word\u2011RAM model any word access is constant time, which forces the word size W to be at least log n bits so that an index i can be represented. Modern machines use 64\u2011bit words, but theory assumes W grows with n to address arbitrarily large inputs"
+            ],
+            [
+              "para",
+              1030.0,
+              "Dynamic sequence interface. A dynamic sequence supports the static operations and adds insert and delete at arbitrary positions. Inserting at position 2 makes the new element become the new x\u2082 while shifting the former x\u2082, x\u2083,\u2026 to the right, preserving order"
+            ],
+            [
+              "example",
+              1070.0,
+              "Example (Insert at position\u202f2): Insert a new element x into the sequence [x\u2080,x\u2081,x\u2082,x\u2083] at position 2. Steps: Place x at index\u202f2, shifting the original x\u2082 to index\u202f3 and x\u2083 to index\u202f4.; Resulting sequence becomes [x\u2080,x\u2081,x, x\u2082, x\u2083].."
+            ]
+          ],
+          "question": {
+            "q": "Why does building a static sequence take linear time?",
+            "answer": "Because each of the n array cells must be written during allocation or initialization."
+          },
+          "end": 1080.0
+        },
+        "3": {
+          "title": "Insert\u2011at operation",
+          "elements": [
+            [
+              "para",
+              1080.0,
+              "Shift of indices. Insert\u2011at shifts all elements at and after the insertion point one position to the right, so the new element occupies the specified index and the former element at that index moves to the next index"
+            ],
+            [
+              "para",
+              1120.0,
+              "Updated length. After an insertion the sequence length becomes n\u2032 = n + 1, and all subsequent getAt calls use the new indexing"
+            ],
+            [
+              "para",
+              1140.0,
+              "Effect on getAt. A getAt(2) after the insertion returns the newly inserted value, while getAt(3) returns the value that previously resided at index 2"
+            ],
+            [
+              "para",
+              1190.0,
+              "Special cases. Insert\u2011first changes every existing index, whereas insert\u2011last leaves all old indices unchanged, making insert\u2011last a particularly efficient special case"
+            ]
+          ],
+          "question": {
+            "q": "What happens to the indices of elements after an insert\u2011at operation?",
+            "answer": "All elements at and after the insertion point shift one position to the right."
+          },
+          "end": 1290.0
+        },
+        "4": {
+          "title": "Linked list basics",
+          "elements": [
+            [
+              "para",
+              1330.0,
+              "Node structure. A linked list stores items in a series of nodes; each node contains an item field holding a value x_i and a next pointer that links to the subsequent node"
+            ],
+            [
+              "para",
+              1370.0,
+              "Head reference. The list maintains a head reference that points to the first node, and optionally a length field that records the number of nodes"
+            ],
+            [
+              "para",
+              1410.0,
+              "Memory layout. In memory each node occupies two words: one for the item and one for the next pointer, and nodes can reside anywhere in the address space, linked by their pointers"
+            ],
+            [
+              "para",
+              1440.0,
+              "Pointers as indices. Pointers are implemented as integer indices into a large memory array, indicating the address of the element they refer to"
+            ],
+            [
+              "para",
+              1550.0,
+              "Shift cost at front. Inserting a new element at the beginning of a static array requires shifting every existing element one position to the right to preserve the invariant that the i\u2011th slot holds the i\u2011th logical element. This shift takes \u0398(n) time and cannot be improved for a plain array"
+            ],
+            [
+              "para",
+              1660.0,
+              "Fixed size limitation. A static array has a fixed allocated size, so inserting at the end cannot be done in constant time because the array cannot be grown by one element without allocating a new block"
+            ],
+            [
+              "para",
+              1710.0,
+              "Allocator constraints. When a program requests additional memory, the allocator may place the new block in a non\u2011contiguous region, forcing the entire array to be moved and all elements copied, which is outside the simple static\u2011array model"
+            ],
+            [
+              "para",
+              1740.0,
+              "Reallocation cost. To obtain more space, a new array of size n+1 must be allocated and all n elements copied, which takes \u0398(n) time even if the allocation itself is fast"
+            ],
+            [
+              "para",
+              1780.0,
+              "Front insertion in linked lists. In a linked list, inserting a new node at the front only requires allocating a node and updating a single pointer, so the operation runs in constant time"
+            ],
+            [
+              "example",
+              1790.0,
+              "Example (Insert\u2011first in a linked list):  Steps: Allocate node x; Set x.next = head."
+            ],
+            [
+              "para",
+              1800.0,
+              "Construction. A new node of size two is allocated, its next pointer is set to the current head, and then the head pointer is updated to the new node, creating a list with the new element at the front"
+            ],
+            [
+              "para",
+              1820.0,
+              "Order Representation. The order of elements in a linked list is represented implicitly by repeatedly following the next pointers"
+            ],
+            [
+              "para",
+              1830.0,
+              "Constant\u2011time Front Operations. Inserting or deleting at the front of a singly linked list takes constant time because only the head pointer (and possibly one next pointer) must be changed"
+            ],
+            [
+              "para",
+              1860.0,
+              "Linear Access Cost. Accessing the i\u2011th element requires following i next pointers, giving a worst\u2011case time of \u0398(i) (\u0398(m) for a list of length m)"
+            ],
+            [
+              "para",
+              1890.0,
+              "Comparison with Arrays. Static arrays provide constant\u2011time get and set, while linked lists excel at dynamic insertion and deletion at the ends but are slow for random access"
+            ],
+            [
+              "para",
+              1980.0,
+              "Tail Augmentation. Adding a tail pointer to a singly linked list (or using a doubly linked list) allows constant\u2011time insertion at the end, because the tail is updated on each append"
+            ],
+            [
+              "example",
+              2000.0,
+              "Example (Appending with Tail Pointer): Insert a new node at the end of a list that maintains a tail pointer. Steps: Create new node; set tail.next to new node; update tail pointer to new node."
+            ],
+            [
+              "para",
+              2030.0,
+              "Goal of Dynamic Arrays. Dynamic arrays aim to combine the fast random access of static arrays with the efficient end\u2011insertions of linked lists, achieving most of the desirable running times"
+            ]
+          ],
+          "question": {
+            "q": "What fields does each node of a linked list contain?",
+            "answer": "An item field holding the value and a next pointer linking to the next node."
+          },
+          "end": 2040.0
+        },
+        "5": {
+          "title": "Dynamic Arrays and Their Implementation",
+          "elements": [
+            [
+              "para",
+              2070.0,
+              "Python Lists. In Python, the built\u2011in list type is a dynamic array, so programmers rarely implement one from scratch, but understanding its implementation explains its efficiency"
+            ],
+            [
+              "para",
+              2110.0,
+              "Relaxing the Size Invariant. A static array keeps the invariant size = n (number of items). A dynamic array relaxes this by allocating extra space, typically roughly proportional to n, to allow amortized constant\u2011time appends"
+            ],
+            [
+              "para",
+              2170.0,
+              "Array size bounds. The array\u2019s total capacity is \u0398(m) and must be at least the number of stored elements n, while also being at most a constant multiple of n such as 2n. This ensures the structure has spare slots for future inserts"
+            ],
+            [
+              "para",
+              2240.0,
+              "Length and size fields. The data structure contains two fields: size, the total capacity, and length, the current number of elements. Length is always \u2264 size, and the first length entries hold the sequence while the remaining slots are unused"
+            ],
+            [
+              "para",
+              2260.0,
+              "Insert\u2011last operation. To insert a new element at the end, write it to A[length] and then increment length. This takes constant time as long as length < size, i.e., there is spare capacity"
+            ],
+            [
+              "para",
+              2360.0,
+              "When to resize. If length equals size, the array is full and cannot accept another element; a resize must be performed before the next insert\u2011last"
+            ],
+            [
+              "para",
+              2450.0,
+              "Choosing a growth factor. A common strategy is to allocate a new array whose size is a constant factor larger than the old one (e.g., 1.1 \u00d7 size, 2 \u00d7 size, or 5 \u00d7 size). Using a fixed additive increase such as size + 5 leads to frequent resizes and does not improve the asymptotic cost"
+            ],
+            [
+              "para",
+              2550.0,
+              "Resize pattern. When the array is empty we start with capacity 1, allowing one free insertion. Inserting the second element forces a resize to capacity 2, then inserting the third forces a resize to capacity 4, and so on, doubling the capacity each time (1, 2, 4, 8, 16,\u2026)"
+            ],
+            [
+              "para",
+              2580.0,
+              "Cost of a resize. Each resize requires allocating a new array and copying all existing elements, so the cost of a single resize is linear in the current number of elements"
+            ],
+            [
+              "para",
+              2580.0,
+              "Copying Overhead. This linear cost is incurred only at the resize points, which occur at sizes 1, 2, 4, 8, 16, \u2026, so the overall amortized cost per insertion stays O(1)"
+            ],
+            [
+              "para",
+              2620.0,
+              "Geometric series of copy costs. The total copying work over all resizes up to size n is 1 + 2 + 4 + \u2026 + 2^{k}, where k\u2248log\u2082n. This sum equals 2^{k+1}\u20111, a geometric\u2011series identity, which is \u0398(n)"
+            ],
+            [
+              "para",
+              2780.0,
+              "Amortized cost per insertion. Because the total copying cost is linear in n, performing n insertions from an empty array costs \u0398(n) overall, giving an amortized O(1) time per insertion"
+            ],
+            [
+              "para",
+              2810.0,
+              "Definition of amortized time. An operation takes T(n) amortized time if any sequence of k operations costs at most k\u00b7T(n) (up to constant factors)"
+            ]
+          ],
+          "question": {
+            "q": "What invariant does a static array maintain that a dynamic array relaxes?",
+            "answer": "The invariant that the allocated array size equals the number of stored items n."
+          },
+          "end": 2880.0
+        },
+        "6": {
+          "title": "Operation Cost Summary for Dynamic Arrays",
+          "elements": [
+            [
+              "para",
+              2890.0,
+              "Amortized insert last. Inserting at the end of a dynamic array takes constant amortized time over a sequence of operations. The average cost per insert is almost constant, though the worst case is not constant"
+            ],
+            [
+              "para",
+              2920.0,
+              "Table of operation costs. The main sequence interface operations have different costs depending on the underlying structure. For static arrays, get and set are constant while insert and delete anywhere are linear. Linked lists give constant time for insert and delete at the first position but linear time for other operations. Dynamic arrays retain constant time for get and set and achieve constant amortized time for insert and delete at the last position"
+            ],
+            [
+              "para",
+              2980.0,
+              "Delete\u2011last amortized. Deleting the last element of a dynamic array is constant amortized: the length field is decremented and the element is considered removed. The underlying array capacity does not shrink, so after inserting n items and then deleting n items the array still occupies \u0398(n) space even though its logical size is zero"
+            ],
+            [
+              "para",
+              2990.0,
+              "Space inefficiency. The retained capacity after many insert\u2011delete cycles can be mitigated with additional techniques, but those methods are beyond the scope of this class"
+            ]
+          ],
+          "question": {
+            "q": "Why is inserting at the end of a dynamic array considered constant amortized rather than worst\u2011case constant?",
+            "answer": "Because occasional resizing makes some inserts costly, but averaged over many inserts the cost per operation is almost constant."
+          },
+          "end": 3017.471
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": [
+            [
+              "u0e0",
+              null,
+              "Interface vs Data Structure. An interface, or API, specifies the operations you want to perform on data, while a data structure defines how those operations are implemented. The interface is a specification of functionality; the data structure is the concrete mechanism that stores and manipulates the data"
+            ]
+          ]
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": [
+            [
+              "u1e0",
+              null,
+              "Interface vs Implementation. The interface specifies what operations are supported and what they do, while the data structure provides the algorithms that implement those operations. This separation lets you think about what you want to do independently of how it is done"
+            ],
+            [
+              "u1e1",
+              null,
+              "Focus of the Course. The class will concentrate on two main interfaces and their special cases, illustrating how to separate desired functionality from concrete implementation"
+            ]
+          ]
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": [
+            [
+              "u2e0",
+              null,
+              "Set vs Sequence. A set is a collection where only the values matter, often stored in sorted order to enable fast search by key. A sequence is an ordered collection where the position of each element matters, so the same values can appear in different orders. Both share the same interface but differ in implementation choices"
+            ],
+            [
+              "u2e1",
+              null,
+              "Choosing a Data Structure. The same problem can be solved by many different data structures; each offers different performance trade\u2011offs for operations such as insertion, deletion, or search. Selecting the right structure depends on which operations you need to be fast for your application"
+            ]
+          ]
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": [
+            [
+              "u3e0",
+              null,
+              "Static Sequence Interface. The static sequence interface fixes the number of items, N, while allowing the items themselves to change. The interface does not permit insertion or deletion, so the size remains constant throughout the lifetime of the sequence"
+            ]
+          ]
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Build operation. Build creates a static sequence of size n from an iterable of items, preserving the order they were given. The length of the sequence is fixed and cannot change after construction. The interface exposes a length method that returns this fixed n. Iteration over the sequence outputs items in the original order, which takes linear time"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "Static Array. A static array is a data structure that stores a fixed number of elements in contiguous memory. It supports constant\u2011time access by index and constant\u2011time mutation via set_at. The size is determined at construction and cannot change thereafter"
+            ],
+            [
+              "u5e1",
+              null,
+              "Python Context. Python has no built\u2011in static arrays; it only provides dynamic arrays implemented as lists"
+            ]
+          ]
+        },
+        {
+          "update": 6,
+          "generator": "llm",
+          "elements": [
+            [
+              "u6e0",
+              null,
+              "Word RAM model. The word RAM model views memory as an array of w\u2011bit words, indexed by integers. Random access to any word takes constant time, so the model captures the behaviour of real hardware where each word can be read or written in one operation"
+            ],
+            [
+              "u6e1",
+              null,
+              "Consecutive memory chunk. When allocating an array of size n, the implementation places its n words in a consecutive block of memory, so that the array occupies a contiguous region and can be accessed by a base address plus an offset"
+            ]
+          ]
+        },
+        {
+          "update": 7,
+          "generator": "llm",
+          "elements": [
+            [
+              "u7e0",
+              null,
+              "Constant\u2011time array access. Accessing an element at index i is equivalent to reading the word at address base+i, which takes constant time in the word RAM model. The array\u2019s elements are stored in a contiguous block, so the offset arithmetic is simple and independent of n"
+            ]
+          ]
+        },
+        {
+          "update": 8,
+          "generator": "llm",
+          "elements": [
+            [
+              "u8e0",
+              null,
+              "Constant\u2011time operations. The get and set operations can be performed in constant time. The length operation is also constant time, as it simply returns the stored size n. Build and iteration take linear time, proportional to n"
+            ]
+          ]
+        },
+        {
+          "update": 9,
+          "generator": "llm",
+          "elements": [
+            [
+              "u9e0",
+              null,
+              "Array initialization cost. Initializing an array to zeros costs linear time, because each element must be written. The space used is at most the time used, so the big\u2011O of space is the same as the big\u2011O of time. In the word\u2011RAM model we assume that accessing any word takes constant time, which requires the word size W to be at least log n bits"
+            ]
+          ]
+        },
+        {
+          "update": 10,
+          "generator": "llm",
+          "elements": [
+            [
+              "u10e0",
+              null,
+              "Word Size Growth. The word size W must grow at least as fast as log n to address n items in constant time. This assumption is justified because the machine can only manipulate W\u2011bit words in constant time, so representing the index i requires at least log n bits. In practice, modern CPUs use 64\u2011bit words, but the theory requires W to increase with problem size for scalability"
+            ],
+            [
+              "u10e1",
+              null,
+              "Real vs Theoretical Machines. Real machines have a fixed RAM size, but to process larger inputs one would buy more RAM, effectively increasing W to address the larger memory"
+            ]
+          ]
+        },
+        {
+          "update": 11,
+          "generator": "llm",
+          "elements": [
+            [
+              "u11e0",
+              null,
+              "Dynamic sequences extend static ones by adding insert and delete operations that can occur at arbitrary positions, not just at the ends. Inserting at position 2 means the new element becomes the new x2 while the old x2 and subsequent elements must be shifted to preserve order."
+            ],
+            [
+              "u11e1",
+              null,
+              "Interface vs Implementation. The example picture shows indices x0, x1, x2, x3, and inserting at position 2 shifts the existing elements without erasing them"
+            ]
+          ]
+        },
+        {
+          "update": 12,
+          "generator": "llm",
+          "elements": [
+            [
+              "u12e0",
+              null,
+              "Insert at shifts indices. Insert at shifts all elements after the insertion point by one index, so the new element occupies the specified position and the old element at that position becomes the next index. The new length n\u2032 equals n+1, and subsequent getAt calls use the updated indices, meaning a value that was previously at index 2 will now be at index 3 after an insertion before it"
+            ]
+          ]
+        },
+        {
+          "update": 13,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 14,
+          "generator": "llm",
+          "elements": [
+            [
+              "u14e0",
+              null,
+              "Linked List Basics. A linked list stores items in a series of nodes, each node containing an item and a next pointer. The nodes are linked together by these next pointers, forming a chain that represents the sequence"
+            ]
+          ]
+        },
+        {
+          "update": 15,
+          "generator": "llm",
+          "elements": [
+            [
+              "u15e0",
+              null,
+              "Head and Length. The list keeps a reference called the head that points to the first node, and optionally a length field that records the number of nodes"
+            ],
+            [
+              "u15e1",
+              null,
+              "Node Storage. Each node contains an item field holding the value x0 through xn\u20111 and a next pointer linking to the subsequent node. The next pointers establish the order of the sequence, and the nodes themselves are stored in memory as two words per node, one for the item and one for the pointer"
+            ]
+          ]
+        },
+        {
+          "update": 16,
+          "generator": "llm",
+          "elements": [
+            [
+              "u16e0",
+              null,
+              "Pointers as indices. Pointers are just indices into the giant memory array, i.e. numbers that say where in memory the element resides. They allow us to link nodes without physically moving the data, which is why linked lists can change order cheaply compared to arrays"
+            ]
+          ]
+        },
+        {
+          "update": 17,
+          "generator": "llm",
+          "elements": [
+            [
+              "u17e0",
+              null,
+              "Static array insert. Inserting at the beginning of a static array forces a shift of all existing elements, because the invariant that the i\u2011th array slot holds the i\u2011th logical element must be preserved. This shift takes linear time, \u0398(n), and no faster method exists for a plain array"
+            ]
+          ]
+        },
+        {
+          "update": 18,
+          "generator": "llm",
+          "elements": [
+            [
+              "u18e0",
+              null,
+              "Insert at End. However, the array size is fixed, so we cannot simply grow it by one; the allocation model allows only a pre\u2011allocated chunk of size n. Therefore, even though no shifting is needed in the logical array, the underlying memory allocator may need to relocate the array to accommodate extra space, which is outside the model. Consequently, constant\u2011time insertion at the end is not possible in a static array"
+            ],
+            [
+              "u18e1",
+              null,
+              "Memory Allocator. When a program requests a chunk of memory from the operating system, the allocator places it in a region that may not be contiguous with the existing array. If the array is not contiguous, extending it by one element would require moving the entire array to a new location, effectively shifting all elements in memory. This additional shifting is not accounted for in the simple static array model, so we restrict ourselves to allocating and deallocating fixed\u2011size blocks"
+            ]
+          ]
+        },
+        {
+          "update": 19,
+          "generator": "llm",
+          "elements": [
+            [
+              "u19e0",
+              null,
+              "Dynamic Array Expansion. In a static array the only way to get more space is to ask for a new array, which will not be contiguous to the old one. Even if allocating the new array did not take linear time, you must copy all n elements to the new array and then discard the old one, so the operation takes \u0398(n)"
+            ],
+            [
+              "u19e1",
+              null,
+              "Linked List Advantage. The length can be stored and computed quickly, enabling efficient front operations"
+            ]
+          ]
+        },
+        {
+          "update": 20,
+          "generator": "llm",
+          "elements": [
+            [
+              "u20e0",
+              null,
+              "Linked List Construction. A new node of size two is allocated and its next pointer is set to the current head. The head pointer is then updated to point to this new node, creating a new list with the new element at the front. The order of elements is represented implicitly by following the next pointers repeatedly. Insert and delete at the front are constant\u2011time operations, but accessing the i\u2011th element requires following i next pointers, yielding O(i) time"
+            ]
+          ]
+        },
+        {
+          "update": 21,
+          "generator": "llm",
+          "elements": [
+            [
+              "u21e0",
+              null,
+              "Accessing Elements. Accessing the i\u2011th element in a singly linked list requires following i next pointers, giving a worst\u2011case time of \u0398(m) where m is the list length. This linear time contrasts with static arrays, which provide constant\u2011time random access"
+            ]
+          ]
+        },
+        {
+          "update": 22,
+          "generator": "llm",
+          "elements": [
+            [
+              "u22e0",
+              null,
+              "Doubly Linked List Augmentation. A doubly linked list can store a pointer to the last node, called the tail, in addition to the head. Updating this tail pointer during insert\u2011last operations makes appending constant\u2011time, while the head pointer still allows constant\u2011time insert\u2011first. Maintaining the tail pointer is an example of data structure augmentation, where extra information is kept up to date as the structure changes"
+            ]
+          ]
+        },
+        {
+          "update": 23,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 24,
+          "generator": "llm",
+          "elements": [
+            [
+              "u24e0",
+              null,
+              "Dynamic Array Size. The array size is \u0398(m), at least n and at most a constant times n, such as 2n. The data structure stores the sequence in the first length items and leaves the rest blank. The array and its length field are the only components of the structure"
+            ]
+          ]
+        },
+        {
+          "update": 25,
+          "generator": "llm",
+          "elements": [
+            [
+              "u25e0",
+              null,
+              "Insert\u2011Last Operation. To insert at the end, write the new element at index A[length] and then increment length. This takes constant time. The operation succeeds only if length < size, i.e., there is spare capacity in the array"
+            ],
+            [
+              "u25e1",
+              null,
+              "Size vs Length Relationship. The array stores a size field that is the total capacity and a length field that is the current number of elements. Length is always less than or equal to size; when length equals size the array is full and cannot accept more elements without resizing"
+            ]
+          ]
+        },
+        {
+          "update": 26,
+          "generator": "llm",
+          "elements": [
+            [
+              "u26e0",
+              null,
+              "Dynamic Array Resizing. When the number of elements n reaches the current capacity size, the array must be enlarged"
+            ]
+          ]
+        },
+        {
+          "update": 27,
+          "generator": "llm",
+          "elements": [
+            [
+              "u27e0",
+              null,
+              "Resizing Factor. Choosing a constant factor larger than one, such as 1.1, 2, or 5, keeps the array from resizing too often"
+            ],
+            [
+              "u27e1",
+              null,
+              "Amortized Cost. With a multiplicative growth the amortized cost per insertion remains constant, because the expensive resize happens only after many cheap insertions. A linear growth by a fixed amount would still be linear per operation, just with a larger constant"
+            ]
+          ]
+        },
+        {
+          "update": 28,
+          "generator": "llm",
+          "elements": [
+            [
+              "u28e0",
+              null,
+              "Copying Overhead. The copying cost during a resize is linear in the number of elements, because every element must be moved to the new array. This linear cost is incurred only at the resize points, which occur at sizes 1, 2, 4, 8, 16, \u2026, so the overall amortized cost per insertion stays O(1)"
+            ]
+          ]
+        },
+        {
+          "update": 29,
+          "generator": "llm",
+          "elements": [
+            [
+              "u29e0",
+              null,
+              "Geometric Sum. The sum of 2^i from i=1 to k equals 2^{k+1}-1, which is a geometric series identity. This identity shows that the total copying cost over all resizes up to size n is roughly n, confirming the amortized O(1) insertion cost"
+            ]
+          ]
+        },
+        {
+          "update": 30,
+          "generator": "llm",
+          "elements": [
+            [
+              "u30e0",
+              null,
+              "Theta of Last Term. For any geometric series that grows exponentially, the Theta notation is determined by the last term. Thus the series is Theta of 2^{log n}, which simplifies to Theta(n)"
+            ]
+          ]
+        },
+        {
+          "update": 31,
+          "generator": "llm",
+          "elements": [
+            [
+              "u31e0",
+              null,
+              "Amortized analysis is a way to average the cost of a sequence of operations over the whole sequence, even if some individual operations are expensive."
+            ]
+          ]
+        },
+        {
+          "update": 32,
+          "generator": "llm",
+          "elements": [
+            [
+              "u32e0",
+              null,
+              "Operation Cost Summary. Arrays provide constant\u2011time get/set but linear\u2011time insert/delete. Linked lists give constant\u2011time insert/delete first but linear\u2011time other operations"
+            ]
+          ]
+        },
+        {
+          "update": 33,
+          "generator": "llm",
+          "elements": [
+            [
+              "u33e0",
+              null,
+              "Delete\u2011last amortized. Deleting the last element of a dynamic array is constant amortized: you simply decrement the length and the element is gone. The underlying array remains at its current capacity, so after inserting and then deleting n items the array still has size \u0398(n) even though the logical size is zero. This inefficiency can be mitigated with additional techniques described in the lecture notes, but those are beyond the scope of this class"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "alerts_by_type": {
+    "LOW_ASR_SCORE": 10,
+    "SILENCE": 1
+  },
+  "counts": {
+    "transcriptions": 1101,
+    "window_summaries": 368,
+    "final_notes": 157,
+    "alerts": 11,
+    "dlq": 0
+  }
+}

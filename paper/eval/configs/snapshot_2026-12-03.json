@@ -1,0 +1,1861 @@
+{
+ "written": "2026-12-03T16:25:37",
+ "note": "values in .env (not read) override the defaults below; code state = commit 920add2 plus the uncommitted files listed under live_series",
+ "python": "3.10.11",
+ "files": {
+  ".env.example": {
+   "sha256": "8ba0559e0a5dde894c076e48f23e42f2daf97070577ea8383590bf546a5e8299",
+   "modified": "2026-11-22T15:23"
+  },
+  "agents/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "modified": "2026-10-15T14:56"
+  },
+  "agents/additions.py": {
+   "sha256": "c35fa909c5394cb250e113cd16ae86a518d4940547e71a83ba5e97ea0b72feba",
+   "modified": "2026-10-29T14:59"
+  },
+  "agents/assistant.py": {
+   "sha256": "abbebf83830ef3d65c6979766772e9604a41e83aa160d2b7514a60fce279c63e",
+   "modified": "2026-10-30T22:04"
+  },
+  "agents/consolidation.py": {
+   "sha256": "e51ec590a77196a569dbbc3ec59d915cbf3e05b87eb028e561be18df86ef7813",
+   "modified": "2026-11-20T22:14"
+  },
+  "agents/embeddings.py": {
+   "sha256": "db68fbddecf9824e5ce8c6946fb7f2933bbdbfc625eb9ef97fd06ef70f4ad6e0",
+   "modified": "2026-10-28T10:33"
+  },
+  "agents/extractive.py": {
+   "sha256": "e786d86fba6c2fcfe106f161cc2c760e293410b31853bbd11019ecff0da38060",
+   "modified": "2026-10-15T14:57"
+  },
+  "agents/figures.py": {
+   "sha256": "57109f127e3ce3803937936ee1281bc4cc2929c4136f50c325cc4a659284f23e",
+   "modified": "2026-10-29T13:40"
+  },
+  "agents/lecture_tools.py": {
+   "sha256": "304ecd2507d40394c17a5521bb2fa4cb4a6562d9e2bb5969465b6834119c774a",
+   "modified": "2026-10-28T16:56"
+  },
+  "agents/llm.py": {
+   "sha256": "78c2a2188ee334bfaa9cf6c63841148b4ce92b1e9e923aa16390f14ea12fb5e1",
+   "modified": "2026-11-22T16:50"
+  },
+  "agents/note_agent.py": {
+   "sha256": "c8ea26705f0f10bdfb4e412dfeeb2ccf6b90b046e15d53be89ea8b197c19f571",
+   "modified": "2026-11-22T16:50"
+  },
+  "agents/notebook.py": {
+   "sha256": "470efdc95b601f41172238251b0b2b501c486cd0e6d79a5514ab1154a7fa1e3f",
+   "modified": "2026-11-20T22:14"
+  },
+  "agents/raw_log.py": {
+   "sha256": "f3476310fa2fc38e903773abee664178b38193cfc7c434dd2261131374613171",
+   "modified": "2026-11-22T15:21"
+  },
+  "agents/retrieval.py": {
+   "sha256": "7a3b5536cb50e21d22fa225f4b9d732f335d5df01c75044eb633de7d9af1fe9a",
+   "modified": "2026-10-28T10:34"
+  },
+  "agents/study_notes.py": {
+   "sha256": "1543a30476aa13cab9f8dc678eba55b64a296c0e909e339b8c818982e247fb8f",
+   "modified": "2026-11-20T22:14"
+  },
+  "agents/text.py": {
+   "sha256": "5401ccc02d3e25fef0cb6d922e5dc2df4c53f647a750981c0f6dc68644b572f7",
+   "modified": "2026-10-29T18:59"
+  },
+  "agents/verifier.py": {
+   "sha256": "163b18676419cca2b9731c4b7fa0bdccd887096c8bbb84d4379c5e0ddc03e3f5",
+   "modified": "2026-11-23T18:14"
+  },
+  "bench/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "modified": "2026-10-14T23:38"
+  },
+  "bench/coverage.py": {
+   "sha256": "722a32a23dcec2c23f448e05f6734d173ace416413dad822b5b6e363352a81e7",
+   "modified": "2026-10-29T19:05"
+  },
+  "bench/flush_crash_run.py": {
+   "sha256": "0e82b75e7293e8e91d806f502ef13903c6a266cf0eebe7f111e351bf5bf6d2ae",
+   "modified": "2026-10-14T23:49"
+  },
+  "bench/kill_python_module.ps1": {
+   "sha256": "1240a4bafba54d6b80b6d405a1585690c1d684081109b2e92af1425ad4f6cf09",
+   "modified": "2026-10-15T15:05"
+  },
+  "bench/llm_bench.py": {
+   "sha256": "960f375cdc4fbf0b018517ed16e698554523d2f29eac62d85c3d97d38d6b1ec2",
+   "modified": "2026-10-14T20:46"
+  },
+  "bench/record_demo.py": {
+   "sha256": "11e0d2375d9fc4563c5971489cee5f7d786bad77f2f2cfcf2d9f3e8a5f86af0d",
+   "modified": "2026-10-29T15:42"
+  },
+  "bench/replay_notebook.py": {
+   "sha256": "ab7b3e3178fe875518ac160312b3ed5be586a6351d7d4353f8ba2c3781905d42",
+   "modified": "2026-11-22T15:21"
+  },
+  "bench/retrieval_eval.py": {
+   "sha256": "4d4362b56bb13a34bbe5b96fb4efa86505c55074b9f7dfff4e5193cfecb258c8",
+   "modified": "2026-10-28T10:37"
+  },
+  "bench/run_java_checks.ps1": {
+   "sha256": "ed91466079d1a1ff49473ed539f7854d31a538b2457a6fc81f82d9af03a7218d",
+   "modified": "2026-10-14T20:27"
+  },
+  "bench/smoke_streams_baseline.py": {
+   "sha256": "d442a3ba1d5b364bf93294a07aaad9eacd6c0afef320afa3f99238f3643cb573",
+   "modified": "2026-10-14T20:31"
+  },
+  "bench/verify_kafka_python.py": {
+   "sha256": "06c87f1277b2997dfc00cb2bdb6f818a219bf8d5664e8dcb326755e27f7f3177",
+   "modified": "2026-10-14T20:33"
+  },
+  "bench/verify_run.py": {
+   "sha256": "3beea60717d0293ebdb1de496aec5891dcb631a084bc4f4e059849611824f4e9",
+   "modified": "2026-10-29T12:48"
+  },
+  "bench/whisper_bench.py": {
+   "sha256": "736f1fc12d60bec9b8457cb4f50d8f6b6a7008a7c4a0dd7214d3c9fd4ee318f8",
+   "modified": "2026-10-14T20:57"
+  },
+  "bench/whisper_loop_fix.py": {
+   "sha256": "3854818d8d81642716a93022d582ef81f58f8a18bbfac52c45a55b4a7846665a",
+   "modified": "2026-10-14T21:44"
+  },
+  "common/__init__.py": {
+   "sha256": "821d04411c707b20d0ac11aa0dd0ed13fd2fa178a97e0bb70800b0425d609f66",
+   "modified": "2026-10-14T22:24"
+  },
+  "common/config.py": {
+   "sha256": "71f72324f8a7dedbedcbab3b65abb69c579f21448237ea1ee50ad56ed3c1ff21",
+   "modified": "2026-10-29T12:48"
+  },
+  "common/kafka_utils.py": {
+   "sha256": "80d99ae625a32db63bc4f2011ad3284ecd2649760e54545cfc05a138b3668a7d",
+   "modified": "2026-10-15T00:04"
+  },
+  "common/log.py": {
+   "sha256": "9067f6162b07bf8d11bccbcbf2f27ed145ee3e732c6ec7e4abe625aaef24a5c2",
+   "modified": "2026-10-14T22:24"
+  },
+  "common/partitioning.py": {
+   "sha256": "d6cbd57b2fc02bcaffb87989fc8cbf5cef1ed135a940505e403c71038b3e12db",
+   "modified": "2026-10-14T22:25"
+  },
+  "common/schemas.py": {
+   "sha256": "0d81a4af6765fc63b6ec4587d7c3d8729e589e1a0a571f32f419286125acd6da",
+   "modified": "2026-10-29T15:19"
+  },
+  "dashboard/__init__.py": {
+   "sha256": "070b59e5e20d2bcf88fa12484e09b2775b61ddb3f045a3747e7e005d57b83ac9",
+   "modified": "2026-10-15T00:07"
+  },
+  "dashboard/app.py": {
+   "sha256": "f954ed2fed7f50205edde89202ae52c337ddfff7bd2b0a6ae5f66479bcacbfec",
+   "modified": "2026-10-30T22:30"
+  },
+  "dashboard/assistant_panel.py": {
+   "sha256": "5381b867fd43ee0d684eb31481e7f6da826dc8c1dda9bfc844181d8be7776905",
+   "modified": "2026-10-30T22:30"
+  },
+  "dashboard/export.py": {
+   "sha256": "c09c53d3a68908568f0dc23201fba235afab8bb4ac361e2d108d8f208a9c4f2c",
+   "modified": "2026-10-31T16:17"
+  },
+  "dashboard/figure_draw.py": {
+   "sha256": "0be53dd205f44e976ce3d6d10b48997eb7df1b1dca7f64029e3f7f08be63d638",
+   "modified": "2026-10-29T15:50"
+  },
+  "dashboard/in_class_page.py": {
+   "sha256": "62b5d47206b5e40089ca1863eea9ce94df75d032fc6f49bebaa3d99e6338d2bf",
+   "modified": "2026-10-30T22:17"
+  },
+  "dashboard/live_panel.py": {
+   "sha256": "56c8349a98cf770900b7898856ba4dc476b4213f9a138d4acc7f9a43d02f09ae",
+   "modified": "2026-10-31T15:11"
+  },
+  "dashboard/notebook_html.py": {
+   "sha256": "8e0a1a109d1c69a85bf9b7f6848744b71c445aea446eb44cfcd5573edc7eb593",
+   "modified": "2026-10-31T15:34"
+  },
+  "dashboard/notebook_page.py": {
+   "sha256": "943781f261571fb7d219116d7ff7bb199ca3b6a9323fc07cb86f7837254dc5bc",
+   "modified": "2026-10-31T16:28"
+  },
+  "dashboard/queries.py": {
+   "sha256": "848d6eacdd0b2c3431ffcbe3f8130ea641d191329d260f42a9ff72af532ac27f",
+   "modified": "2026-10-30T20:10"
+  },
+  "dashboard/shared.py": {
+   "sha256": "750f7b2696f008ddd893d7f4c517c6489f0c666a7a2cae6dbd51aaae7aa5e3da",
+   "modified": "2026-10-30T21:42"
+  },
+  "dashboard/sql_box.py": {
+   "sha256": "70163175db2e9829b1183a63517b5185195f5961d5369c5ff621bd0d846481a2",
+   "modified": "2026-10-29T12:48"
+  },
+  "dashboard/status.py": {
+   "sha256": "df462fd2d530a47f6fea06d51c60672703932deb23e9ffb95f1e38d6c29b9613",
+   "modified": "2026-10-31T15:11"
+  },
+  "dashboard/system_page.py": {
+   "sha256": "afb5e29776e95834a984323f90b690966b302a9873e55bec6b85cfa7d935ce96",
+   "modified": "2026-10-30T21:43"
+  },
+  "dashboard/theme.py": {
+   "sha256": "090543b3ccbdd778f96e02b97281bbf569001cb81b9e23d0a794bdf851a4c217",
+   "modified": "2026-10-30T22:30"
+  },
+  "paper/eval/analyze.py": {
+   "sha256": "ff6f15ea607a01d2ed867830ba071e3d5ff9b1c7678b5203481183c2e12c95f0",
+   "modified": "2026-11-13T11:57"
+  },
+  "paper/eval/analyze_all.py": {
+   "sha256": "23d1977d5776f0334fec3e4f1e579553ae12ea7dc4813a45db160a7770e1d9e6",
+   "modified": "2026-11-14T10:31"
+  },
+  "paper/eval/analyze_live.py": {
+   "sha256": "6c5677ab2aec9e571f021fcfe41c0889d42cb9bacf7f36ffed282fa02cdcfa87",
+   "modified": "2026-11-30T13:08"
+  },
+  "paper/eval/audit_statistics.py": {
+   "sha256": "c1cde407a4f2a4ba9b5bc031a8404c414007e1bf1c152bc796cd273238d3ab07",
+   "modified": "2026-12-03T12:34"
+  },
+  "paper/eval/audit_values.py": {
+   "sha256": "2bb7279cf9165e26628b56f55950d05f165407a195d3ebd60c099b0f6d594ce6",
+   "modified": "2026-12-03T12:35"
+  },
+  "paper/eval/audit_verifier_rules.py": {
+   "sha256": "625775dc05bd1b5a265c9ae6eaddd37e2ce8f5b94207768412ab586a6dbbf094",
+   "modified": "2026-12-03T13:44"
+  },
+  "paper/eval/ctrl_c.py": {
+   "sha256": "ae0c5f789b981eb5400f7e4995d563682e92956e2c6fb37a463a949ee8df1fe5",
+   "modified": "2026-12-03T13:39"
+  },
+  "paper/eval/e1_table_rows.py": {
+   "sha256": "deeecdd79992190303884333dbf7fe811c5d88a228d518296442077e5bf9e1fe",
+   "modified": "2026-12-03T13:31"
+  },
+  "paper/eval/faithfulness.py": {
+   "sha256": "4157610c268e1484856d3af237026fbfd0bd0a817dc2459e6ae4681d2379eb3d",
+   "modified": "2026-11-22T16:53"
+  },
+  "paper/eval/fault_analysis.py": {
+   "sha256": "2a1c65fb2aca4da3b20fdfdd194130086e1fa1a99da54c79ec03568bde0101e8",
+   "modified": "2026-12-03T16:25"
+  },
+  "paper/eval/fault_harness.py": {
+   "sha256": "09ef047751149c62a76dbbcc4bd049e9cbf89599f368ce5e4b49413c44e902f1",
+   "modified": "2026-12-03T16:08"
+  },
+  "paper/eval/keep_awake.py": {
+   "sha256": "2afac25d673c426f8249c7508de55448b23589e959f2715c42c41b13da33d562",
+   "modified": "2026-11-24T14:59"
+  },
+  "paper/eval/live_series.py": {
+   "sha256": "39db234ef263704c8bacb1a7095ef2b8d13cdc231566ba5499c2a328d7c70dea",
+   "modified": "2026-11-24T21:18"
+  },
+  "paper/eval/live_summary.py": {
+   "sha256": "2e83c15d1dc28a69a692802d7d7fbce610fa0b0b7f03022f67859be0bfcd6479",
+   "modified": "2026-11-22T16:54"
+  },
+  "paper/eval/live_verifier_run.py": {
+   "sha256": "230fe8ce3ce4728d5cc73cbfe5d21a1c9705941f3d040306ecda358839dd8af6",
+   "modified": "2026-11-22T16:36"
+  },
+  "paper/eval/make_annotation_sheet.py": {
+   "sha256": "629a75cc43b2b486f1e57877408b776ced3a2d9b65bf9e277ea28dee91b5d203",
+   "modified": "2026-11-22T10:03"
+  },
+  "paper/eval/match_validation.py": {
+   "sha256": "7013eee123732ca2ae41661ea193ce43e4e4c96ce4f50ec97d70e8527fe37318",
+   "modified": "2026-12-03T13:43"
+  },
+  "paper/eval/minicheck_eval.py": {
+   "sha256": "4714e76f676ed78111e8da5d78c2b9d547f6d055b42aa63dde1655a1047be3b5",
+   "modified": "2026-11-22T17:17"
+  },
+  "paper/eval/retrieval_sweep.py": {
+   "sha256": "09f4094d9de12deca25624a729999369ade732789d1fb37fe3902f1aadfc0e6e",
+   "modified": "2026-12-03T13:09"
+  },
+  "paper/eval/run_lectures.py": {
+   "sha256": "455d1db5db686e1ce3c4a8397218d2cd724e24b596733c5564f70813a76ac1c4",
+   "modified": "2026-11-20T21:40"
+  },
+  "paper/eval/run_replay.py": {
+   "sha256": "c11709ef793a4bf5687f08618e639959379fc501012a9cb49702b79a00d3ad30",
+   "modified": "2026-11-20T22:15"
+  },
+  "paper/eval/score_annotations.py": {
+   "sha256": "dffd7b25107af1a3dab4c5a139cadc38a446a2a76d1ff48437b3cc7dfec7c860",
+   "modified": "2026-11-22T09:54"
+  },
+  "paper/eval/snapshot_config.py": {
+   "sha256": "dd7ab47bf580b378f06b69840b0386ed84993e718fe597b164549b3c7af6be59",
+   "modified": "2026-12-03T13:11"
+  },
+  "paper/eval/stats_revised.py": {
+   "sha256": "f2fd05e1379a74c8ebc11a36e4f7a7f5fcd4a810c1fab9678fa0ab6cae64c693",
+   "modified": "2026-12-03T13:44"
+  },
+  "paper/eval/verifier_analysis.py": {
+   "sha256": "4bac1aa4997951696855da1a4e7eec083468539d7df108903c20f83d678b6560",
+   "modified": "2026-11-20T21:46"
+  },
+  "paper/eval/verifier_baseline.py": {
+   "sha256": "7c3f23918063a70475d595dddaa032609a88c8c48f94681e6324d86e737d6412",
+   "modified": "2026-11-20T21:45"
+  },
+  "paper/eval/verifier_live_context.py": {
+   "sha256": "694855e9bfe74465b6b91a2e07c51ba417b5aad21b8a4b78ebfb55c54fdf86fb",
+   "modified": "2026-12-03T13:44"
+  },
+  "producer/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "modified": "2026-10-14T22:25"
+  },
+  "producer/audio_processor.py": {
+   "sha256": "b5de9debf627e0d712090e9dbb684850e1a74af5ef9773f2bfeab64ac626f1af",
+   "modified": "2026-10-14T14:01"
+  },
+  "producer/lecture_source.py": {
+   "sha256": "e9320190f49e84830cfd3975d71b8ac1531d4d4007872e0de986c07d69571758",
+   "modified": "2026-10-28T20:49"
+  },
+  "producer/live_source.py": {
+   "sha256": "3dbed3910f54b900d45c77481f625df200a390b25d8dfd69766e5e762e7d8b7f",
+   "modified": "2026-10-30T13:38"
+  },
+  "producer/video_producer.py": {
+   "sha256": "34fa3ebd35ab51a4d411ea23318bb286ce548bfb827cd747d5c36b16f60d6e6e",
+   "modified": "2026-10-14T14:01"
+  },
+  "requirements.txt": {
+   "sha256": "fd7fcf7c1442c63603be274b5882948893d67519fa6dfdde4ba6494f0480debb",
+   "modified": "2026-10-30T13:40"
+  },
+  "schemas/addition.v1.schema.json": {
+   "sha256": "3a3dfd772c0f720f5bb7fed5a1eabf2df97dd333c5128eaae15e2b9aeb0544e9",
+   "modified": "2026-10-29T12:47"
+  },
+  "schemas/alert.v1.schema.json": {
+   "sha256": "61cbb62992f68045dfd43f07e4e0acad7f7a7d54c74aba51d2ff48f2d584ea95",
+   "modified": "2026-10-14T22:22"
+  },
+  "schemas/audio_chunk.v1.schema.json": {
+   "sha256": "54a73074f7c451a7954dc959c8338121da0986c4aa58da2911a7e82d2ba795ce",
+   "modified": "2026-10-15T15:00"
+  },
+  "schemas/consolidation.v1.schema.json": {
+   "sha256": "89d3a91d8dab933d2a2c485f8447df2bebf9615b854c25e19bee0e8d1b71ab16",
+   "modified": "2026-10-28T16:52"
+  },
+  "schemas/dlq.v1.schema.json": {
+   "sha256": "2c6788c7e1490b5b6edeb2a34bdcdb9f10f7622cc379db1a6c2eb593047f5dd3",
+   "modified": "2026-10-14T22:22"
+  },
+  "schemas/examples/addition/invalid-add-without-figure.json": {
+   "sha256": "e494ed0033b437d45be31ed03668d54bc810c41ef7c9b5a0c1fcf7a3dd4a6d9f",
+   "modified": "2026-10-29T12:48"
+  },
+  "schemas/examples/addition/invalid-bad-id.json": {
+   "sha256": "3c971675ab5323591476c0911a340cf578d48b9b657b351cf5e5b100ccd23287",
+   "modified": "2026-10-29T12:48"
+  },
+  "schemas/examples/addition/invalid-unknown-shape.json": {
+   "sha256": "603ef83e64844b090070b0908603444eb1b843b0ffa50bf81fd1388d9b4cd405",
+   "modified": "2026-10-29T12:48"
+  },
+  "schemas/examples/addition/valid-add-beyond-the-lecture.json": {
+   "sha256": "85850cb4e53f08be4d22289d5efb38d7e25a9eba363edd3bd25672f0a076b502",
+   "modified": "2026-10-29T12:48"
+  },
+  "schemas/examples/addition/valid-add-table.json": {
+   "sha256": "250b1880bdb63533bcfe0cf3f8d1bb2c384c88301733f2d54e766f3976d84d5f",
+   "modified": "2026-10-29T12:48"
+  },
+  "schemas/examples/addition/valid-remove.json": {
+   "sha256": "e926a7bb0288b8335d20758f46084fed2ae5ad8d4be30b33a386bd451505ddc1",
+   "modified": "2026-10-29T12:48"
+  },
+  "schemas/examples/alert/invalid-bad-severity.json": {
+   "sha256": "dec9572988f13634803135ec3bf918d251168d8cd5484201bd631577e97f4378",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/alert/invalid-unknown-type.json": {
+   "sha256": "639ca0f85f32757f54a20987ced839957a680d49e96253efdb66aa4be55d79ab",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/alert/valid-consumer-lag.json": {
+   "sha256": "563a4c10aa3bcfd29b354e24f1376dd6deeceb03d4077ad002d5efaf3f6ad23c",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/alert/valid-low-asr-score.json": {
+   "sha256": "6385a49dd8476fa44fea9a5f20af122f688b4459b0929622933affbfb9b88df0",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/audio_chunk/invalid-chunk-missing-audio.json": {
+   "sha256": "4605cbe078f34239105af15e37dfa61c2847bf362edd9d2116a07716d03517b5",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/audio_chunk/invalid-chunk-wrong-encoding.json": {
+   "sha256": "0da2db7fac0e7b4c028d57ede365815808bfc378a5ff47d9f796625cccdbee42",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/audio_chunk/invalid-flush-missing-last-chunk.json": {
+   "sha256": "3f0b5910e535ea14aaf21a38c6e3f33bfbcf302d0cb58873d3ce2f6e81035998",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/audio_chunk/invalid-video-id-with-spaces.json": {
+   "sha256": "f6a593be917a9235ae3442a875fc226f55730246474feab0aff570c80eb7569b",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/audio_chunk/valid-chunk.json": {
+   "sha256": "86a75c3d0dc3de93fe4421a99d36dcb818cad2577c187cb2255f68d9e261952b",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/audio_chunk/valid-flush.json": {
+   "sha256": "a1baeaf0b1a1933f4db9feacd4b83b1872023dfe3fc724c2be942be755fb0fab",
+   "modified": "2026-10-14T23:56"
+  },
+  "schemas/examples/consolidation/invalid-draft-id-in-pass.json": {
+   "sha256": "3423e162ffd8ac86216b4344e6e4a73f5d9c29d89cf4d99a3897911ef79c3117",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/consolidation/invalid-element-without-topic.json": {
+   "sha256": "c49d94889f921ab5a72048918230912ae11e51042f60ed6ed033023b6346ff95",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/consolidation/invalid-table-one-column.json": {
+   "sha256": "12178ed63093f6446df7849166c1f095fe36df696acdcb218db181cd02bb9dfe",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/consolidation/invalid-topic-without-new.json": {
+   "sha256": "8f8173511a524259366ef6d477de471526025ffb21b2585024e8cd2ce609895e",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/consolidation/invalid-unknown-generator.json": {
+   "sha256": "918e0ac6c7c46df8da291b8c85995d4eca520001aa1660ec94e2bf0df63ef0e3",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/consolidation/valid-fallback.json": {
+   "sha256": "c965fd4f17d4070545c2eb748ad318cc9021cb423b4db95a8e48e266511e6bcc",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/consolidation/valid-llm.json": {
+   "sha256": "ad35c2e905846a8f3ab13c6907e7e077a495090a56347fddeffc65f89476f99f",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/dlq/invalid-missing-error.json": {
+   "sha256": "128dbb512955efb71214479953a81b2dcfb2b9f0f2e9fb5bb896de093416607f",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/dlq/invalid-unknown-stage.json": {
+   "sha256": "55dfcf45354271d322fbd3e142028eb2e86dacd6d08dd66bae697f08671e05ea",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/dlq/valid.json": {
+   "sha256": "77fd49629e7d0e5841fad3692b3e20e1d8bc4a904a77cde5be02c340c4f6766b",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/notes/invalid-missing-summary.json": {
+   "sha256": "1b31a2cad015bcec627863278693db15e36c799e48347ea7429acbf16ee4c63b",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/notes/invalid-unknown-generator.json": {
+   "sha256": "3559a502e2f102cc4f43d66385c8797e7c83497e59d35f2fdc4a84ea29e378f7",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/notes/valid-extractive.json": {
+   "sha256": "790838d5ab6828909f03aec990190326073ee5910832acc8d0bc60a9a42935dd",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/notes/valid-llm.json": {
+   "sha256": "27cb7f69bd56480e185bf98d7ba9d3f91aca2feb781758c7723e3ff8c492c9e8",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/notes_v3/invalid-missing-transcript.json": {
+   "sha256": "959c4fcdcae285eb11824ffe7318b5595856ab0091ea0aa21aef1e8d9e9530dd",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/notes_v3/invalid-model-field-leaks.json": {
+   "sha256": "db75c4b8cb876d3a35b3d69d6c73b02bb6651c154ed8ea36f5c6aad4ecf5171e",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/notes_v3/invalid-para-without-sentences.json": {
+   "sha256": "86574186acbb54e4dfd07134c23f3bd9d670ab038f5a908e92412335d5f3be8a",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/notes_v3/invalid-three-elements.json": {
+   "sha256": "4ea0975b9c2c548ca38c727e01b24958a9c8bfe28d9bf194582c7455cbd8cbbd",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/notes_v3/invalid-unknown-kind.json": {
+   "sha256": "c7d29a91838ec4378f58e2132efbbb58888e98136262602f8b325ad7301c197e",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/notes_v3/valid-extractive.json": {
+   "sha256": "56dd2433c419657b886cbe243bf5773a1c162d64c30df2ad081560d129f8ba82",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/notes_v3/valid-llm.json": {
+   "sha256": "a4a6bbc4b6d1fdbd7a41c8ce0ab281244868251b333978b7605685ce17c95af6",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/notes_v3/valid-no-elements.json": {
+   "sha256": "50a901fd8cbd54630cf660585500bc86077de8676b1ecd514bed4de07c98c729",
+   "modified": "2026-10-28T17:00"
+  },
+  "schemas/examples/transcript/invalid-asr-score-out-of-range.json": {
+   "sha256": "7e128f6346fe28aa2de6f979417590363b164b65ea6f41e7dd9e4ca8d8a53ae6",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/transcript/invalid-chunk-missing-src-offset.json": {
+   "sha256": "0e0684a918f91bb7897214564e78d034476ee6f7925394e9a7acd37a948b2b6c",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/transcript/invalid-wrong-schema-name.json": {
+   "sha256": "66f5eb98eb3b20dda1480ecad69745af5b88a3cc4901006809f3a3451b010a6f",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/transcript/valid-chunk-no-speech.json": {
+   "sha256": "a3eacf702a4568d72e738b6f69d0d4caa01333c7e9f11e071a0e1065449f7fb0",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/transcript/valid-chunk.json": {
+   "sha256": "460135a3b40a39f8fab49e66b39b8bb0ca9b3893d078cc0cf7f36400731b7832",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/transcript/valid-flush.json": {
+   "sha256": "aadd0127eff2b6b2253dcdae321e7b52b3b1da8db9909f8ee50864d28373fa88",
+   "modified": "2026-10-14T23:56"
+  },
+  "schemas/examples/window/invalid-missing-stats.json": {
+   "sha256": "e82ece60c3b902b99437bf2efee4bb2d8d43b47b18bd497eaf9ae327d26fd6ad",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/window/invalid-no-chunks.json": {
+   "sha256": "87b2bbed7a1e7e0e1471989cadb884a8bdf9bb6802ee03df6b7eb6c8472d63be",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/window/invalid-revision-zero.json": {
+   "sha256": "e82960c3fcb5701f002f262e5c56a2329a603c5a32556cef93260d4a05038eee",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/examples/window/valid.json": {
+   "sha256": "5d575931aacaf42b7496eff7b73e30e94acd525957f060e3dc7f4aa7fa29dd51",
+   "modified": "2026-10-14T22:23"
+  },
+  "schemas/notes.v1.schema.json": {
+   "sha256": "6b0c4c84d55e69e88690ee750c37ca80045553e2869e5e86b13fa596be3fc113",
+   "modified": "2026-10-14T22:22"
+  },
+  "schemas/notes.v3.schema.json": {
+   "sha256": "f87f59ff50ac5dcd074f29f85c81a7566a953254843d76fbd6266536119c6232",
+   "modified": "2026-10-28T16:52"
+  },
+  "schemas/transcript.v1.schema.json": {
+   "sha256": "76b802a45e37681af4e952d5b9ae1eb28d19c25ebef125bb3f7bc95d4ac65036",
+   "modified": "2026-10-15T15:00"
+  },
+  "schemas/window.v1.schema.json": {
+   "sha256": "0cf942d269601248e27aa573b98f5196dc5c1ed1d2251bdc52bb8f73eacf933b",
+   "modified": "2026-10-14T23:20"
+  },
+  "scripts/_common.ps1": {
+   "sha256": "055e2f3462e7382eab6208f7f650c35abe2ad9c0268f10b67ad537d24d939abf",
+   "modified": "2026-10-30T12:02"
+  },
+  "scripts/kill.ps1": {
+   "sha256": "ca3681dd7f39ec3433203f3693dec03bd3e3d5d7e29c29fa5dafe842d2618e44",
+   "modified": "2026-10-28T22:16"
+  },
+  "scripts/preflight.ps1": {
+   "sha256": "6c961e4b4eb7de9a1af834a7958159f683abc7302e3c11e46cd2d3cb73d825a6",
+   "modified": "2026-10-14T22:31"
+  },
+  "scripts/reset.ps1": {
+   "sha256": "8207e6a528e67d1763abc2644f1c8540e9b2cc2fafa9652e67b93553fcc788db",
+   "modified": "2026-10-29T15:11"
+  },
+  "scripts/run_component.ps1": {
+   "sha256": "5f1aacc3a58ddefba0c86c550295df51bc814e6d2c44b5701d51f21c57a24a88",
+   "modified": "2026-10-15T00:09"
+  },
+  "scripts/setup.ps1": {
+   "sha256": "bda9f1a8650f0fba7362d10b521d8ded5e19add80ea72d11d81774dcb707ba61",
+   "modified": "2026-10-28T10:34"
+  },
+  "scripts/snapshot.ps1": {
+   "sha256": "4e55aedc7f2a720cde0a667c5e4ccf5c49aa0a150f92c6248047d5210ee9bd01",
+   "modified": "2026-10-29T15:11"
+  },
+  "scripts/start_all.ps1": {
+   "sha256": "c558188324c6920512c8b09e4a984535513a23443fbbf41f374f6c0e72c45a15",
+   "modified": "2026-10-30T12:02"
+  },
+  "scripts/stop_all.ps1": {
+   "sha256": "af119f00115353f0de43826c3729fdffe6286a4356212cd3e52c71cb5570ec9f",
+   "modified": "2026-10-14T22:30"
+  },
+  "storage/__init__.py": {
+   "sha256": "cee7ee83457a481ff3bbde483aa9750189d5f739a78ae710377c03ea1ae69923",
+   "modified": "2026-10-15T00:04"
+  },
+  "storage/db.py": {
+   "sha256": "8d2a14414d9f13b441502792666c086b0a0a075dab9153cd176cd705273672f7",
+   "modified": "2026-10-15T14:59"
+  },
+  "storage/db_sink.py": {
+   "sha256": "7ec81efb66c29f61dad403494f557af963b6090b5d9742c929763bde294630e4",
+   "modified": "2026-10-31T16:27"
+  },
+  "storage/indexer.py": {
+   "sha256": "956e131d96b0049f5f4c7668e356db6af3c6c7a3dd73a6f452c754f29cf06550",
+   "modified": "2026-10-28T10:35"
+  },
+  "storage/lag_monitor.py": {
+   "sha256": "e5385298656ab5fbb9d8cf6603e6aab138d5dd659e18d0d0eb762742c1a253be",
+   "modified": "2026-10-28T10:34"
+  },
+  "storage/snapshot.py": {
+   "sha256": "9f4dafa281ec0f41903bdbe13c39f0b5be05e148d15e6a20e00f0b877c861224",
+   "modified": "2026-10-29T15:11"
+  },
+  "stream_processor/pom.xml": {
+   "sha256": "7c25245987994b9a1d32d4fc8aaa187f72eb5aca35ade5abedccad4f69d99a6f",
+   "modified": "2026-10-14T23:15"
+  },
+  "stream_processor/src/main/java/com/educationalstream/Alert.java": {
+   "sha256": "717ffa6a35b8cd17295aa880a037015d76de413e35021289db454385a959c9e7",
+   "modified": "2026-10-14T23:21"
+  },
+  "stream_processor/src/main/java/com/educationalstream/AlertRules.java": {
+   "sha256": "4ec879ceff2662060ee7eff857b8770bc7ec40accbec25a6f76b55d7571d39e2",
+   "modified": "2026-10-14T23:28"
+  },
+  "stream_processor/src/main/java/com/educationalstream/AppLog.java": {
+   "sha256": "7df7c7d95f30c53f34909b94dafb46eac2b22c1ef34689bbc577940b65c1071d",
+   "modified": "2026-10-14T23:22"
+  },
+  "stream_processor/src/main/java/com/educationalstream/ContractException.java": {
+   "sha256": "094bfdefd92a8667af4ca3ca680e7936b091fcb1d53943f839bcc28dd899dd92",
+   "modified": "2026-10-14T23:20"
+  },
+  "stream_processor/src/main/java/com/educationalstream/DlqRecord.java": {
+   "sha256": "5a4054a44ce1ac8e4eb36ce8105d012a2c2f12614f4445734e1cdd9bb2f94166",
+   "modified": "2026-10-14T23:21"
+  },
+  "stream_processor/src/main/java/com/educationalstream/EduStreamsApp.java": {
+   "sha256": "5f06379f4c90733a080f3889c1ce903270b1c57ee057c96ae0139b807eaea8b4",
+   "modified": "2026-10-14T23:22"
+  },
+  "stream_processor/src/main/java/com/educationalstream/Json.java": {
+   "sha256": "96c493fc4bd114ef36b0921feb42f4606fa94d04bc0b21e3b9afca63831345df",
+   "modified": "2026-10-14T23:20"
+  },
+  "stream_processor/src/main/java/com/educationalstream/LateDropMonitor.java": {
+   "sha256": "0dda609bac2c82efa351b3bbeebebf99419edb50f1a0d4b6f81e90f995eedca9",
+   "modified": "2026-10-14T23:21"
+  },
+  "stream_processor/src/main/java/com/educationalstream/Settings.java": {
+   "sha256": "80f73822dc22c0d1ee9906743bfd6c802c8816690c6f7f96a496b0cc5efa5bb7",
+   "modified": "2026-10-14T23:20"
+  },
+  "stream_processor/src/main/java/com/educationalstream/Transcript.java": {
+   "sha256": "3a3cf86c38dc88f2a2aa71de96be96df9fe693b66d9254131a4482ef1b8a50f5",
+   "modified": "2026-10-14T23:20"
+  },
+  "stream_processor/src/main/java/com/educationalstream/WindowAgg.java": {
+   "sha256": "87b5d653f653749cb8c121f3cb9dd27694a3da2206bf1870f2d7fe333bc2f6c3",
+   "modified": "2026-10-14T23:27"
+  },
+  "stream_processor/src/main/java/com/educationalstream/WindowChunk.java": {
+   "sha256": "6fad0861cc3fc04d51aeeca667322edadd8e9afebc38d6590769fe6a7146bcf1",
+   "modified": "2026-10-14T23:20"
+  },
+  "stream_processor/src/main/java/com/educationalstream/WindowStats.java": {
+   "sha256": "9b1da42af45208fdb6e10c5792218bfb3a9599a3e242b5f77a4816d22e9f7d0f",
+   "modified": "2026-10-14T23:20"
+  },
+  "stream_processor/src/main/java/com/educationalstream/WindowSummary.java": {
+   "sha256": "578d89bdfc151bf4d42572a4cf37b8053feba125fb93c271180590f9825b6639",
+   "modified": "2026-10-14T23:20"
+  },
+  "stream_processor/src/main/java/com/educationalstream/WindowTopology.java": {
+   "sha256": "4491ecd4e93d31de2133ddc1e117abf028523bbd215898f60bf35c7774649277",
+   "modified": "2026-10-14T23:27"
+  },
+  "summarizer/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "modified": "2026-10-14T22:26"
+  },
+  "summarizer/notes/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "modified": "2026-10-14T22:27"
+  },
+  "summarizer/notes/note_generator.py": {
+   "sha256": "cc1cccea3f1cbe2b93b6a6589088d6ca85a65e01a287bde285c6174d1f0bb55b",
+   "modified": "2026-10-15T00:24"
+  },
+  "summarizer/transcription/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "modified": "2026-10-14T22:26"
+  },
+  "summarizer/transcription/asr.py": {
+   "sha256": "3b6cc5e38f8499905d20f211e3c0f70fcae2fa25f38afda95317733ac08b445a",
+   "modified": "2026-10-14T22:26"
+  },
+  "summarizer/transcription/transcription_worker.py": {
+   "sha256": "64fdcc32327e9ccb743e81e6560f2e9a527289c702750e20d0f52fcc77541ec3",
+   "modified": "2026-10-15T00:05"
+  },
+  "tools/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "modified": "2026-10-14T22:28"
+  },
+  "tools/build_fonts.py": {
+   "sha256": "b86180d2430b3d98e54667366edbc199eca1b62bd4abb54466dbb305c53640cc",
+   "modified": "2026-10-30T20:08"
+  },
+  "tools/build_logo.py": {
+   "sha256": "0f4b5bf331ee05c6ecfbf74e234e287b80f00c5c0be9e310cc526ac5e1c3a301",
+   "modified": "2026-10-30T22:29"
+  },
+  "tools/create_topics.py": {
+   "sha256": "ed8054d9499ec02d44ce260cf3a55f93059908e17d914453ebef1c4166410817",
+   "modified": "2026-10-14T22:54"
+  },
+  "tools/fetch_dataset.py": {
+   "sha256": "ab37534b95a439d831b4f7ea0c0b7b27d19d7752063fbae35158fd77a359d96d",
+   "modified": "2026-10-14T20:07"
+  },
+  "tools/partition_of.py": {
+   "sha256": "1b548eed4be3b069b2f3c3a43b3292363849a696f5b25e8cff5df6aacbbe6223",
+   "modified": "2026-10-14T22:29"
+  },
+  "tools/replay_fixtures.py": {
+   "sha256": "ad4a0be620a264ed215ca88138e6548f70c7110505ab83292c873ca3662fe78c",
+   "modified": "2026-10-15T00:07"
+  },
+  "tools/send_flush.py": {
+   "sha256": "bfdff81528c4d71a9ae0a0e7f03def0f5cd80d17038122c9f3f5c8222b2b7bd8",
+   "modified": "2026-10-14T23:46"
+  },
+  "tools/send_malformed.py": {
+   "sha256": "b48507c58d719af8c0cda4d69fcaf3da03a13d08a73a70a65bd6344ab213ba5b",
+   "modified": "2026-10-14T22:29"
+  },
+  "tools/tap.py": {
+   "sha256": "f66abc2bfb20c9602a2c1d50c06c6dd7efff8e74b94c5c8e50316e91800e9753",
+   "modified": "2026-10-14T22:29"
+  }
+ },
+ "constants": {
+  "agents/additions.py": {
+   "MAX_REPLY_CHARS": 60,
+   "MATCH_MIN": 0.12
+  },
+  "agents/assistant.py": {
+   "INTENTS": [
+    "explain_recent",
+    "summarise",
+    "define",
+    "ask",
+    "quiz",
+    "data",
+    "other"
+   ],
+   "DEFAULT_SPAN_S": 30,
+   "BUDGET_WORDS": {
+    "explain_recent": 90,
+    "summarise": 120,
+    "define": 50,
+    "ask": 110,
+    "quiz": 120,
+    "data": 40,
+    "other": 40
+   },
+   "DEPTH": {
+    "brief": 0.5,
+    "normal": 1.0,
+    "detailed": 3.0
+   },
+   "MAX_WORDS": 1200,
+   "MAX_TURNS": 4,
+   "UNDERSTAND_PROMPT": "You are the request-understanding step of a lecture assistant. You do NOT answer the question.\nYou turn the student's latest message into a plan, using the conversation and the lecture position.\nAll times are in seconds from the start of the lecture.\n\nIntents:\n- explain_recent: explain something just said (\"didn't get that\", \"what did she mean just now\")\n- summarise: summarise a time range or section\n- define: define or explain a term\n- ask: any other question about the lecture content (including about an earlier part)\n- quiz: test me\n- data: statistics about the lecture (speaking rate, alerts, timings)\n- other: unrelated to the lecture\n\nReturn ONLY JSON:\n{\"intent\": \"...\", \"standalone_question\": \"the request rewritten so it makes sense with no conversation\",\n \"refers_to\": {\"span\": [start_s, end_s] or null, \"term\": \"...\" or null, \"previous_answer\": true|false},\n \"depth\": \"brief\" | \"normal\" | \"detailed\", \"style\": \"simpler\" | \"same\" | \"more_technical\", \"ambiguous\": true|false}\n\nRules:\n- If the message refers to the assistant's last answer (\"that\", \"the second one\", \"more\", \"simpler\"), set\n  previous_answer to true and rewrite standalone_question using the last answer's content.\n- If the message refers to an earlier part of the lecture, give that part's span from the transcript or outline.\n- ambiguous is true ONLY if two different readings would need different answers and nothing resolves it.",
+   "WORDS_N": {
+    "a": 1,
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "five": 5,
+    "ten": 10
+   },
+   "ANSWER_PROMPT": "You are a lecture assistant helping a student understand a university lecture.\n\nThe lecture text below (lines with [mm:ss]) is what the lecturer said. Put everything the lecturer said into\n\"lecture\" items: each states one idea in your own words and carries \"quote\": 3-15 words copied EXACTLY from one\nline (no \"...\", no changes), and \"t\": that line's [mm:ss]. Use the lecturer's own terms and examples.\nUse what the lecture text contains even if it covers only part of the requested time; never complain that it is\nincomplete, and never mention \"evidence\", \"transcript\" or \"lines\" to the student.\nFor a question, use only lines that actually answer it; ignore lines that merely share words with it.\n{knowledge}\n\nLength: at most {budget} words in total. Start with the most useful sentence; do not pad.\nStyle: {style}. Level: {level}.\n{extra}\nReturn ONLY JSON: {schema}",
+   "SCHEMA_DEFAULT": "{\"lecture\": [{\"text\": \"...\", \"quote\": \"...\", \"t\": \"mm:ss\"}], \"background\": \"\" }",
+   "SCHEMA_QUIZ": "{\"questions\": [{\"q\": \"...\", \"answer\": \"...\", \"t\": \"mm:ss\"}]}",
+   "STYLE": {
+    "simpler": "simpler than usual: short sentences, an everyday analogy is welcome",
+    "same": "clear and direct",
+    "more_technical": "precise and technical"
+   },
+   "KNOWLEDGE": {
+    "false": "Answer ONLY from the lecture text: the student asked for the lecture alone. \"background\" must be \"\".\nIf the lecture text does not answer the question, return no \"lecture\" items.",
+    "true": "After what the lecturer said, add general knowledge that helps the student in \"background\" (it is shown\nlabelled as not from the lecture): explanations, definitions or examples the lecturer did not give, at most about\nhalf of the answer. Never put something the lecturer said into \"background\". If the lecture text does not touch\nthe question at all, answer it fully in \"background\"."
+   },
+   "CLAIM_SUPPORT_MIN": 0.5,
+   "CLAIM_LINES": 2,
+   "SWITCH_HINT": "Switch on “Use general knowledge” to get an answer beyond the lecture."
+  },
+  "agents/consolidation.py": {
+   "STRETCH_S": 360,
+   "FORCE_S": 720,
+   "MAX_PASS_S": 540,
+   "MIN_TOPIC_S": 120,
+   "MAX_TOPIC_S": 900,
+   "GAP_S": 45,
+   "PASS_SPACING_S": 61,
+   "RETRY_S": 60,
+   "GIVE_UP_S": 1080,
+   "END_GRACE_S": 180,
+   "MAX_TOKENS": 2400,
+   "MAX_TOPICS": 3,
+   "MAX_ELEMENTS": 30,
+   "REPEAT_MIN": 0.5,
+   "COVER_MIN": 0.5,
+   "THIN_RATIO": 0.5,
+   "WORKED": [
+    "example",
+    "steps",
+    "table",
+    "code"
+   ],
+   "OFF_REASONS": [
+    "disabled",
+    "forced_failure",
+    "no_provider_configured"
+   ],
+   "OPEN_RULE": "- If the last topic is still going on at the end of the stretch (the lecturer is in the middle of it), do not write it: set \"in_progress_from\" to the mm:ss where it starts; it will be written with the next stretch. Otherwise \"in_progress_from\": null.",
+   "CONTINUES_RULE": "- If the first topic of this stretch simply continues the last finished topic (the lecturer is still on the same concept or the same worked problem), give it \"continues\": true; it is then added to that topic. A new concept, method or problem is a new topic, even in the same chapter."
+  },
+  "agents/embeddings.py": {
+   "MODEL": "BAAI/bge-small-en-v1.5",
+   "DIM": 384
+  },
+  "agents/extractive.py": {
+   "MIN_WORDS": 6
+  },
+  "agents/figures.py": {
+   "SHAPES": [
+    "table",
+    "steps",
+    "flowchart",
+    "concept_map",
+    "timeline"
+   ],
+   "NAME": {
+    "table": "table",
+    "steps": "step-by-step solution",
+    "flowchart": "flowchart",
+    "concept_map": "concept map",
+    "timeline": "timeline"
+   },
+   "SUPPORT_MIN": 0.5,
+   "NEAR_LINES": 3,
+   "CODE_MIN": 0.3,
+   "MAX_ROWS": 8,
+   "MAX_COLUMNS": 5,
+   "MAX_STEPS": 12,
+   "MAX_NODES": 12,
+   "MAX_EVENTS": 10,
+   "QUOTE_RULE": "Give each item \"quote\": 3-15 words copied EXACTLY from the line where it is discussed, or null. Write every item yourself in a few words; never copy transcript sentences and never add time, quote or source fields (they are added for you).",
+   "SHAPE_RULE": {
+    "table": "a table that answers the question itself, e.g. a comparison: one row per thing compared, one column per property (2-5 columns, at most 8 rows).",
+    "steps": "numbered steps that solve or explain it, in order (at most 12); a step may carry \"code\" or \"result\" (a value it produces).",
+    "flowchart": "a flowchart: boxes (\"kind\": start, step, decision or end; at most 12) and arrows; a decision has two arrows labelled e.g. yes/no. Labels of at most 8 words.",
+    "concept_map": "a concept map: the key ideas as boxes (at most 12, labels of 1-5 words) and arrows labelled with how they relate (e.g. \"is a\", \"uses\", \"causes\").",
+    "timeline": "a timeline: events in order (at most 10), each with \"when\" (a time, date or stage) and a label."
+   },
+   "KNOWLEDGE_RULE": {
+    "false": "Use only what the lecture text says; leave something out rather than adding anything else.",
+    "true": "Add what the lecture did not say where it helps (other names, symbols, examples, missing steps); each item is checked and marked when it is not from the lecture. Keep \"background\" to at most one sentence."
+   },
+   "FIGURE_SCHEMA": {
+    "table": "{\"shape\": \"table\", \"title\": \"...\", \"columns\": [\"...\", \"...\"], \"rows\": [{\"cells\": [\"...\", \"...\"], \"quote\": null}]}",
+    "steps": "{\"shape\": \"steps\", \"title\": \"...\", \"steps\": [{\"text\": \"...\", \"code\": null, \"result\": null, \"quote\": null}]}",
+    "flowchart": "{\"shape\": \"flowchart\", \"title\": \"...\", \"nodes\": [{\"id\": \"n1\", \"label\": \"...\", \"kind\": \"start\", \"quote\": null}], \"edges\": [{\"from\": \"n1\", \"to\": \"n2\", \"label\": \"\"}]}",
+    "concept_map": "{\"shape\": \"concept_map\", \"title\": \"...\", \"nodes\": [{\"id\": \"n1\", \"label\": \"...\", \"quote\": null}], \"edges\": [{\"from\": \"n1\", \"to\": \"n2\", \"relation\": \"...\"}]}",
+    "timeline": "{\"shape\": \"timeline\", \"title\": \"...\", \"events\": [{\"when\": \"...\", \"label\": \"...\", \"quote\": null}]}"
+   },
+   "SWITCH": "Switch on “Use general knowledge” to get it with the parts the lecture didn't give, marked."
+  },
+  "agents/lecture_tools.py": {
+   "MAX_LINES": 60,
+   "MAX_NOTEBOOK_LINES": 120
+  },
+  "agents/llm.py": {
+   "TIMEOUT_S": 15,
+   "DEFAULT_TEMPERATURE": 0.2
+  },
+  "agents/note_agent.py": {
+   "TIMER_EVERY_S": 5,
+   "END_IDLE_S": 30,
+   "EXIT_ALREADY_RUNNING": 2,
+   "STRONG_WAIT_S": 30,
+   "REST_WAIT_S": 10,
+   "NOTEBOOK_SCHEMAS": [
+    "b'\"notes.v3\"'",
+    "b'\"consolidation.v1\"'"
+   ]
+  },
+  "agents/notebook.py": {
+   "LIVE_MAX_ELEMENTS": 2,
+   "LIVE_MAX_TOKENS": 1500,
+   "LIVE_CONTEXT_WORDS": 250,
+   "KNOWN_SENTENCES": 200
+  },
+  "agents/retrieval.py": {
+   "RRF_K": 60,
+   "MIN_SIMILARITY": 0.55,
+   "TOP_EACH": 20
+  },
+  "agents/study_notes.py": {
+   "KINDS": [
+    "para",
+    "example",
+    "steps",
+    "table",
+    "code",
+    "remember"
+   ],
+   "ANCHOR_MIN": 0.8,
+   "LOCATE_SUPPORT_MIN": 0.5,
+   "SENTENCE_MIN": 0.4,
+   "KEEP_MIN": 0.5,
+   "CODE_MIN": 0.3,
+   "DUPLICATE_MIN": 0.6,
+   "WINDOW": 9,
+   "LIVE_PARA_MAX": 6,
+   "PARA_MAX_SENTENCES": 4,
+   "MAX_ITEMS": 8,
+   "MAX_ROWS": 6,
+   "MAX_COLUMNS": 3,
+   "DEFINES": "(\\s*\\([^()]{1,40}\\)|\\s*,[^,.]{1,50},)?\\W+(is defined as|are defined as|is calculated as|is computed as|is given by|is called|are called|refers to|consists of|occurs? when|happens when|states that|denotes|represents|measures|means|is|are)\\b(?!\\s+(\\w+ed|taught|built|made|given|done|shown|known)\\b)",
+   "ELEMENTS_DOC": "Elements (plain text in every field, no markdown):\n- {\"kind\": \"para\", \"lead\": \"2-6 word run-in heading\", \"text\": \"2-4 sentences\", \"terms\": [\"...\"],\n   \"background\": null, \"quote\": \"...\"}\n  The default. Explains an idea in connected sentences that keep the reasoning (because, so, which means).\n  \"terms\": names of technical terms this paragraph explains in its own text (never everyday words). The glossary\n  uses your sentence that explains the term, so explain it the way the lecturer did.\n- {\"kind\": \"example\", \"title\": \"...\", \"text\": \"1-3 sentences\", \"steps\": [\"...\"], \"code\": \"...\", \"quote\": \"...\"}\n  A concrete example or demonstration, placed right after the paragraph it illustrates. \"steps\" and \"code\" only\n  if the lecturer gave them.\n- {\"kind\": \"steps\", \"lead\": \"...\", \"items\": [\"...\"], \"quote\": \"...\"}\n  Only when the lecturer gives a procedure or explicitly lists things (\"there are three things ...\").\n- {\"kind\": \"table\", \"caption\": \"...\", \"columns\": [\"...\", \"...\"], \"rows\": [[\"...\", \"...\"]], \"quote\": \"...\"}\n  Only for an explicit comparison.\n- {\"kind\": \"code\", \"caption\": \"...\", \"code\": \"...\", \"quote\": \"...\"}\n  Code or a formula the lecturer writes or dictates.\n- {\"kind\": \"remember\", \"text\": \"one sentence\", \"quote\": \"...\"}\n  Only when the lecturer explicitly stresses something (\"I want to stress\", \"remember this\", \"important\").\nEvery element has \"quote\": 5-15 consecutive words copied from the transcript where its content is said.",
+   "STYLE": "Style:\n- Write the notes themselves, like a good textbook: clear, specific, connected sentences. Never describe the talk\n  (\"the lecturer says\", \"the professor demonstrates\", \"in this section\", \"we will explore\"), never mention a\n  transcript. Write examples directly: \"Picking a random responder: random.randint(16, 272) returned 75.\"\n- Every sentence must state something actually said in the lecture. Do not add generic commentary, benefits, uses\n  or consequences the lecturer did not mention: sentences that cannot be found in the lecture are deleted, and a\n  paragraph that loses half of its sentences is deleted. Fewer, accurate sentences are better than more.\n- If an idea needs an explanation the lecturer did not give, put one short sentence in the paragraph's\n  \"background\" (shown separately, labelled); never mix outside knowledge into \"text\".\n- Where speech recognition obviously misheard a word, write the intended word.\n- Leave out course logistics (slides, problem sets, deadlines, recording notices).",
+   "DRAFT_ONLY": [
+    "id",
+    "extends",
+    "k",
+    "sentence_k"
+   ]
+  },
+  "agents/text.py": {
+   "SYMBOLS": {
+    "α": "alpha",
+    "β": "beta",
+    "γ": "gamma",
+    "δ": "delta",
+    "ε": "epsilon",
+    "θ": "theta",
+    "λ": "lambda",
+    "μ": "mu",
+    "π": "pi",
+    "ρ": "rho",
+    "σ": "sigma",
+    "τ": "tau",
+    "φ": "phi",
+    "χ": "chi",
+    "ω": "omega",
+    "≠": "not equal",
+    "%": "percent"
+   },
+   "SCALES": {
+    "hundred": 100,
+    "thousand": 1000,
+    "million": 1000000
+   },
+   "SAME": {
+    "alternative": "alternate",
+    "mew": "mu",
+    "nought": "naught"
+   }
+  },
+  "agents/verifier.py": {
+   "SYSTEM": "You check lecture notes against the lecture transcript before a student sees them. For each numbered statement decide whether the transcript supports it.\nSUPPORTED: the lecturer says it, or it follows directly from what was said (paraphrase is fine; the transcript comes from speech recognition, so read misheard words charitably).\nUNSUPPORTED: it adds a fact, value, name, condition or claim that the transcript does not contain, or it contradicts the transcript.\nReply as a JSON object {\"verdicts\": [{\"id\": 1, \"verdict\": \"SUPPORTED\"}, ...]} with one entry per statement.",
+   "BATCH": 30,
+   "WAIT_S": 5.0,
+   "TEMPERATURE": 0.0,
+   "RETRY_TOKENS": 1500,
+   "CONTEXT_S": 360.0
+  },
+  "bench/flush_crash_run.py": {
+   "LECTURES": [
+    [
+     "ocw6001_l01",
+     "python_l1",
+     140
+    ],
+    [
+     "ocw6006_l01",
+     "algorithms_ku_l1",
+     150
+    ],
+    [
+     "ocw6006_l02",
+     "algorithms_demaine_l2",
+     160
+    ]
+   ]
+  },
+  "bench/llm_bench.py": {
+   "WINDOW_S": 30,
+   "PAIRS": 20,
+   "TIMEOUT_S": 15,
+   "MIN_GAP_S": 2.5,
+   "SYSTEM_PROMPT": "You write concise study notes from a short slice of a university lecture transcript. Return ONLY a JSON object with keys: summary (1-2 sentences), key_points (2-4 short strings), terms (list of {term, definition} for technical terms actually defined or used), questions (1-2 review questions). Use only information present in the transcript."
+  },
+  "bench/record_demo.py": {
+   "URL": "http://localhost:8501",
+   "VIEW": {
+    "width": 1600,
+    "height": 960
+   },
+   "FPS": 4,
+   "LECTURES": [
+    [
+     "ocw6001_l01",
+     "python_l1"
+    ],
+    [
+     "ocw6006_l01",
+     "algorithms_ku_l1"
+    ]
+   ],
+   "LIMIT_S": 900,
+   "SHOWN": "python_l1",
+   "CAPTION_JS": "([text, speed]) => {\n  let el = document.getElementById('rec-cap');\n  if (!el) {\n    el = document.createElement('div'); el.id = 'rec-cap'; document.body.appendChild(el);\n    Object.assign(el.style, {position: 'fixed', top: '10px', left: '50%', transform: 'translateX(-50%)',\n      maxWidth: '72%', zIndex: 999999, background: 'rgba(17,24,39,.9)', color: '#fff', borderRadius: '10px',\n      font: '500 16px/1.45 system-ui, Segoe UI, sans-serif', padding: '8px 16px', pointerEvents: 'none',\n      boxShadow: '0 4px 18px rgba(0,0,0,.25)'});\n  }\n  const badge = speed > 1 ? `<span style=\"background:#f59e0b;color:#111;border-radius:6px;padding:1px 7px;\n    margin-right:10px;font-weight:700\">${speed}x</span>` : '';\n  const html = badge + text;\n  if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }\n  el.style.display = text ? 'block' : 'none';\n}"
+  },
+  "bench/replay_notebook.py": {
+   "S0": 1792051200000
+  },
+  "bench/retrieval_eval.py": {
+   "LECTURES": {
+    "python_l1": "ocw6001_l01",
+    "algorithms_ku_l1": "ocw6006_l01"
+   },
+   "S0": 1792051200000
+  },
+  "bench/smoke_streams_baseline.py": {
+   "BOOTSTRAP": "localhost:9092",
+   "APP_ID": "educational-stream-processor"
+  },
+  "bench/verify_kafka_python.py": {
+   "BOOTSTRAP": "localhost:9092",
+   "PARTITIONS": 3
+  },
+  "bench/whisper_bench.py": {
+   "SAMPLE_RATE": 16000,
+   "WINDOW_S": 30,
+   "BAD_WINDOW_WER": 0.3,
+   "DEMO_ITEMS": [
+    "ocw6001_l01",
+    "ocw6006_l01",
+    "ocw6006_l02"
+   ]
+  },
+  "bench/whisper_loop_fix.py": {
+   "VARIANTS": {
+    "fallback": {
+     "temperature": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+     ]
+    },
+    "norepeat": {
+     "temperature": 0.0,
+     "no_repeat_ngram_size": 3
+    },
+    "reppen": {
+     "temperature": 0.0,
+     "repetition_penalty": 1.3
+    }
+   }
+  },
+  "common/config.py": {
+   "TOPIC_AUDIO": "video_audio",
+   "TOPIC_TRANSCRIPTS": "transcriptions",
+   "TOPIC_WINDOWS": "window_summaries",
+   "TOPIC_NOTES": "final_notes",
+   "TOPIC_USER_NOTES": "user_notes",
+   "TOPIC_ALERTS": "alerts",
+   "TOPIC_DLQ": "dlq",
+   "GROUP_WORKERS": "transcription-workers",
+   "GROUP_NOTES": "note-agent",
+   "DEMO_LECTURES": {
+    "ocw6001_l01": "python_l1",
+    "ocw6006_l01": "algorithms_ku_l1",
+    "ocw6006_l02": "algorithms_demaine_l2"
+   }
+  },
+  "common/kafka_utils.py": {
+   "EXIT_PRODUCE_FAILED": 3,
+   "SEND_TIMEOUT_S": 130,
+   "RAW_LIMIT": 4096
+  },
+  "common/schemas.py": {
+   "NAMES": [
+    "audio_chunk.v1",
+    "transcript.v1",
+    "window.v1",
+    "notes.v1",
+    "notes.v3",
+    "consolidation.v1",
+    "addition.v1",
+    "alert.v1",
+    "dlq.v1"
+   ]
+  },
+  "dashboard/assistant_panel.py": {
+   "WAIT_FOR_TRANSCRIPT_S": 45,
+   "SHORT_ITEMS": 2
+  },
+  "dashboard/export.py": {
+   "SOURCE_NOTE": "Notes generated by EduStream from the lecture's transcript. Times [mm:ss] point to where each part was said. Text marked as background was not said in the lecture."
+  },
+  "dashboard/figure_draw.py": {
+   "PALETTE": {
+    "light": {
+     "bg": "#ffffff",
+     "text": "#1d2433",
+     "box": "#eef2fb",
+     "edge": "#3159c9",
+     "decision": "#fdf3e1",
+     "terminal": "#e8f5ee",
+     "line": "#5b6475",
+     "added": "#8a93a6"
+    },
+    "dark": {
+     "bg": "#0e1117",
+     "text": "#e6e9ef",
+     "box": "#1b2433",
+     "edge": "#7aa2ff",
+     "decision": "#33291a",
+     "terminal": "#173225",
+     "line": "#9aa3b2",
+     "added": "#7d8596"
+    }
+   },
+   "CSS": "<style>.afig{overflow-x:auto;margin:4px 0 8px}.afig table{border-collapse:collapse;font-size:14px;min-width:100%}.afig th,.afig td{border:1px solid rgba(128,128,128,.35);padding:5px 9px;text-align:left;vertical-align:top}.afig th{font-weight:600}.afig .src{white-space:nowrap;font-family:monospace;font-size:12.5px;opacity:.8}.afig .add{opacity:.72}.afig .cap{font-weight:600;margin-bottom:4px}.afig .note{font-style:italic;font-size:13px;opacity:.8;margin-top:4px}.afig ol{margin:4px 0;padding-left:22px}.afig li{margin:4px 0}.afig pre{margin:4px 0;padding:6px 8px;border-radius:6px;background:rgba(128,128,128,.12);font-size:13px;overflow-x:auto}.afig .res{opacity:.85}</style>"
+  },
+  "dashboard/in_class_page.py": {
+   "RECENT": 5,
+   "UPLOAD_NOTE": "Today a recording plays through EduStream in real time, so a one-hour lecture would take about an hour. Upload arrives together with faster playback."
+  },
+  "dashboard/live_panel.py": {
+   "FRESH_S": 30,
+   "FINISHED_SHOWN_S": 300
+  },
+  "dashboard/notebook_html.py": {
+   "NBSP": " ",
+   "UNITS": "(%|‰|°[CF]?|k?Hz|dB|[kmμµn]?[gmsVAW]|min|h|MB|GB|KB|kB)(?![\\w])",
+   "CSS": "\n.nb{--text:var(--es-ink,#1F2430);--muted:var(--es-secondary,#55596A);--border:var(--es-border,#DAD5C8);\n--panel:var(--es-panel,#EFECE3);--tint:var(--es-tint,#E6EAFB);--accent:var(--es-accent,#2F4BD8);\n--live:var(--es-live,#0B6B49);--fault:var(--es-fault,#B42318);--mark:var(--es-mark,#FFF0A8);\n--livecard:var(--es-livecard,#FFFCF7);--liveborder:var(--es-liveborder,#E5C779);--caution:var(--es-caution,#8A5300);\n--said:Literata,Georgia,serif;--ui:'Fira Sans',system-ui,sans-serif;\ncolor:var(--text);font-family:var(--said);font-size:18px;line-height:1.65}\n.nb .doc{max-width:72ch}\n.nb .el{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;margin:0 0 16px}\n.nb .el p{margin:0}\n.nb .ts{align-self:start;margin-top:3px;padding:1px 7px;border-radius:999px;background:var(--tint);color:var(--text);\nfont:500 13px/1.5 var(--ui);font-variant-numeric:tabular-nums;cursor:help;white-space:nowrap}\n.nb .lead{font-weight:650}\n.nb .example{border-left:3px solid var(--muted);background:var(--panel);padding:10px 16px;border-radius:0 6px 6px 0}\n.nb .exh{font:600 15px/1.4 var(--ui);margin-bottom:4px}\n.nb ol{margin:6px 0 0;padding-left:24px}.nb li{margin:3px 0}\n.nb pre{margin:8px 0 0;background:var(--panel);color:var(--text);padding:8px 10px;border-radius:6px;overflow-x:auto;\nfont-size:14px;line-height:1.45;white-space:pre}\n.nb .remember{border-left:3px solid var(--text);padding:4px 14px}\n.nb .cap{font:600 15px/1.4 var(--ui);margin-bottom:4px}\n.nb table{border-collapse:collapse;font-size:16px}\n.nb th,.nb td{border:1px solid var(--border);padding:4px 10px;text-align:left;vertical-align:top}\n.nb th{font:600 15px/1.4 var(--ui)}\n.nb .bg{margin:6px 0 0;color:var(--muted);font:15px/1.5 var(--ui)}\n.nb .check{margin:8px 0 4px;padding:10px 14px;background:var(--tint);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}\n.nb .check b{font-family:var(--ui);font-weight:600}\n.nb .check summary{cursor:pointer;color:var(--accent);font:15px/1.6 var(--ui)}\n.nb mark.fresh{background:var(--mark);color:inherit;padding:1px 2px;border-radius:3px;\n-webkit-box-decoration-break:clone;box-decoration-break:clone}\n.nb .live{background:var(--livecard);border:1px solid var(--liveborder);border-left-width:4px;border-radius:8px;\npadding:14px 18px;margin:14px 0}\n.nb .lh{font:600 15px/1.4 var(--ui);margin-bottom:12px;color:var(--caution)}\n.nb .lh span{font-weight:400;color:var(--muted)}\n.nb .pending{color:var(--muted);font-family:var(--ui)}\n.nb .status{margin-top:6px;color:var(--muted);font:15px/1.5 var(--ui)}\n.nb .now{margin-top:8px;color:var(--muted);font-size:16px}\n.nb .now b{font:600 15px/1.5 var(--ui)}\n.nb .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-family:var(--ui)}\n.nb .state{font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:7px}\n.nb .state.on{color:var(--live)}\n.nb .dot{width:9px;height:9px;border-radius:50%;background:var(--live);display:inline-block}\n.nb .sub{color:var(--muted);font-size:15px}\n.nb .toc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;font-family:var(--ui);font-size:15px}\n.nb .toc h4{font:600 15px/1.4 var(--ui);margin:0 0 8px}\n.nb .toc ol{margin:0;padding-left:22px;line-height:1.5}.nb .toc li{margin:0 0 4px}\n.nb .rl{color:var(--muted)}\n.nb .terms details{border-radius:6px;padding:4px 10px;margin:0 0 2px;border-left:3px solid transparent}\n.nb .terms details[open]{background:var(--tint);border-left-color:var(--accent)}\n.nb .terms summary{cursor:pointer;font:600 16px/1.5 var(--said)}\n.nb .terms details p{margin:4px 0 6px;font:16px/1.55 var(--said)}\n.nb .terms .none{color:var(--muted)}\n.nb .info{margin-top:12px;color:var(--muted)}.nb .info ul{margin:4px 0 0;padding-left:18px}\n.nb .addn{border:1px solid var(--border);border-radius:6px;padding:10px 14px 8px;margin:2px 0 16px;font-family:var(--ui)}\n.nb .addh{font:600 15px/1.4 var(--ui);color:var(--muted);margin-bottom:6px}\n.nb .addn img{max-width:100%;height:auto;border-radius:6px}\n.nb .addq{color:var(--muted);font-size:15px;margin-top:4px}\n.nb .gt{border-bottom:2px dotted var(--accent);cursor:help;position:relative;outline:none}\n.nb .gt .gd{display:none;position:absolute;left:0;top:1.55em;z-index:20;width:min(380px,70vw);\nbackground:var(--es-card,#FFFEFB);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;\npadding:8px 12px;font:400 15px/1.5 var(--ui);color:var(--text);white-space:normal}\n.nb .gt .gd b{font:600 15px/1.5 var(--said)}\n.nb .gt:hover .gd,.nb .gt:focus .gd{display:block}\n.nb .gt:focus{background:var(--tint);border-radius:3px}\n.nb .live.board{font-size:21px;line-height:1.6}.nb .live.board .el{margin-bottom:18px}\n.nb .away{background:var(--tint);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 18px;\nmargin:0 0 14px}\n.nb .away h4{font:600 16px/1.4 var(--ui);margin:0 0 8px}.nb .away .more{color:var(--muted);font:15px/1.5 var(--ui)}\n.nb .earlier h3{font:600 19px/1.4 var(--said);margin:18px 0 8px}\n.nb .earlier h3 span{font:400 14px var(--ui);color:var(--muted)}\n.nb .gl dt{font:600 17px/1.4 var(--said);margin-top:10px}.nb .gl dd{margin:2px 0 0;font:17px/1.6 var(--said)}\n@media (max-width:900px){.nb .el{grid-template-columns:minmax(0,1fr);gap:2px}.nb .ts{justify-self:start;order:-1}\n.nb .toc{grid-template-columns:minmax(0,1fr)}}\n",
+   "FALLBACK_NOTE": "Draft notes as written during the class (this part was not tidied up)."
+  },
+  "dashboard/notebook_page.py": {
+   "MAX_NOTES_SHOWN": 12,
+   "LAYOUTS": [
+    "Notes only",
+    "Notes and assistant",
+    "Assistant wide"
+   ],
+   "ASSISTANT_PX": 440,
+   "NOTES_ONLY_PX": 880,
+   "AWAY_MIN_S": 20
+  },
+  "dashboard/queries.py": {
+   "LECTURES_SQL": "\nSELECT l.video_id, COALESCE(l.title, l.video_id) AS title, l.src_partition AS partition, l.session_start,\n       l.last_seen_ts, l.last_chunk_id, l.flushed_ts,\n       (SELECT COUNT(DISTINCT c.chunk_id) FROM chunks c WHERE c.video_id = l.video_id) AS chunks_stored,\n       (SELECT MAX(c.chunk_id) FROM chunks c WHERE c.video_id = l.video_id) AS max_chunk_id,\n       (SELECT COUNT(*) FROM window_latest w WHERE w.video_id = l.video_id) AS windows,\n       (SELECT COUNT(*) FROM notes_latest n WHERE n.video_id = l.video_id) AS notes,\n       (SELECT COUNT(*) FROM live_updates u WHERE u.video_id = l.video_id) AS updates,\n       (SELECT COUNT(*) FROM passes p WHERE p.video_id = l.video_id) AS passes\nFROM lectures l ORDER BY l.src_partition, l.video_id\n"
+  },
+  "dashboard/sql_box.py": {
+   "ALLOWED": [
+    "additions",
+    "alerts",
+    "chunks",
+    "course_info",
+    "dlq",
+    "drafts",
+    "elements",
+    "glossary",
+    "lag",
+    "lectures",
+    "live_updates",
+    "notebook_fts",
+    "notes",
+    "notes_fts",
+    "notes_latest",
+    "passes",
+    "sqlite_master",
+    "sqlite_schema",
+    "topics",
+    "transcript_fts",
+    "window_latest",
+    "window_stats"
+   ],
+   "FTS": [
+    "notebook_fts",
+    "transcript_fts",
+    "notes_fts"
+   ],
+   "TIME_LIMIT_S": 2.0,
+   "MAX_ROWS": 1000,
+   "READY_MADE": {
+    "Lectures and their status": "SELECT video_id, title, src_partition AS partition, last_chunk_id, flushed_ts IS NOT NULL AS finished FROM lectures ORDER BY src_partition",
+    "Speaking rate and quality per window": "SELECT video_id, window_index, ROUND(media_start/60.0, 1) AS minute, word_count, words_per_min, ROUND(score_avg, 3) AS score_avg, ROUND(score_min, 3) AS score_min, ROUND(score_max, 3) AS score_max FROM window_latest ORDER BY video_id, window_start",
+    "Notebook: live updates and consolidation passes per lecture": "SELECT u.video_id, COUNT(*) AS live_updates, SUM(u.generator = 'llm') AS live_by_llm, (SELECT COUNT(*) FROM passes p WHERE p.video_id = u.video_id) AS passes, (SELECT SUM(p.generator = 'llm') FROM passes p WHERE p.video_id = u.video_id) AS passes_by_llm, (SELECT COUNT(*) FROM topics t WHERE t.video_id = u.video_id) AS topics FROM live_updates u GROUP BY u.video_id",
+    "Notebook: topics with their check-yourself questions": "SELECT video_id, topic_n, title, ROUND(media_start/60.0, 1) AS from_min, ROUND(media_end/60.0, 1) AS to_min, question, answer, generator FROM topics ORDER BY video_id, topic_n",
+    "Transcript search (edit the word in quotes)": "SELECT video_id, chunk_id, start_time, body FROM transcript_fts WHERE transcript_fts MATCH 'computation' ORDER BY bm25(transcript_fts) LIMIT 20",
+    "Alerts": "SELECT type, severity, video_id, value, threshold, created_ts FROM alerts ORDER BY created_ts DESC",
+    "Consumer lag": "SELECT group_id, topic, partition, lag, ROUND(lag_seconds, 1) AS lag_seconds, owner FROM lag ORDER BY group_id, partition",
+    "Dead-letter queue": "SELECT stage, source_topic, src_partition, src_offset, error FROM dlq ORDER BY failed_ts DESC"
+   }
+  },
+  "dashboard/status.py": {
+   "QUIET_DBFS": -42.0,
+   "RECORDER_STALE_S": 30,
+   "NOTES_STALE_S": 60,
+   "ABANDONED_S": 1800,
+   "SITE": "EduStream",
+   "CSS": "\n.es{--ink:var(--es-ink,#1F2430);--pencil:var(--es-secondary,#55596A);--live:var(--es-live,#0B6B49);\n--fault:var(--es-fault,#B42318);--caution:var(--es-caution,#8A5300);\ndisplay:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-family:'Fira Sans',system-ui,sans-serif;\ncolor:var(--ink);font-size:15px;line-height:1.5;margin:0}\n.es .state{font-weight:600;display:inline-flex;align-items:center;gap:7px}\n.es .dot{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}\n.es .listening{color:var(--live)}.es .no_sound,.es .paused{color:var(--fault)}.es .quiet{color:var(--caution)}\n.es .finished{color:var(--ink)}\n.es .detail{color:var(--pencil)}.es .warn{font-weight:600}.es .no_sound+.detail,.es .paused+.detail{color:var(--fault)}\n.es .quiet+.detail{color:var(--caution)}\n.es .lecture{margin-left:auto;color:var(--pencil)}\n.es .nw{white-space:nowrap}\n",
+   "TITLE_JS": "\nexport default function (component) {\n  try { setup(component) } catch (e) { console.warn(\"edustream page hooks:\", e) }   // never a red error box\n}\nfunction setup(component) {\n  const { data, parentElement } = component\n  window.__eduTitle = data && data.title\n  const apply = () => {\n    if (window.__eduTitle && document.title !== window.__eduTitle) document.title = window.__eduTitle\n  }\n  apply()\n  const el = document.querySelector(\"title\")\n  if (el && !window.__eduTitleWatch) {\n    window.__eduTitleWatch = new MutationObserver(apply)\n    window.__eduTitleWatch.observe(el, {childList: true, characterData: true, subtree: true})\n  }\n  // parentElement can be a shadow root (styles are isolated): measure the <span> this component renders\n  window.__eduProbe = (parentElement && parentElement.querySelector && parentElement.querySelector(\"span\"))\n    || (parentElement && parentElement.host) || parentElement\n  const theme = () => {\n    const probe = window.__eduProbe\n    if (!probe || !probe.isConnected || !(probe instanceof Element)) return\n    let rgb\n    try { rgb = (getComputedStyle(probe).color.match(/[0-9.]+/g) || [0, 0, 0]).map(Number) } catch (e) { return }\n    const t = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 > 0.5 ? \"dark\" : \"light\"\n    if (document.documentElement.dataset.esTheme !== t) document.documentElement.dataset.esTheme = t\n  }\n  theme()\n  if (!window.__eduThemeTimer) window.__eduThemeTimer = setInterval(theme, 400)\n  // While you were away: leaving = tab hidden or window unfocused; coming back sends both times in one event, so a\n  // lost \"hidden\" event does no harm. Listeners once; the latest setTriggerValue is used.\n  window.__eduSend = component.setTriggerValue\n  if (!window.__eduAway) {\n    window.__eduAway = true\n    let left = null\n    const leave = () => { if (left === null) left = Date.now() }\n    const back = () => {\n      if (left === null || !window.__eduSend) return\n      const was = left\n      left = null\n      window.__eduSend(\"back\", {left_ms: was, back_ms: Date.now()})\n    }\n    document.addEventListener(\"visibilitychange\", () => (document.visibilityState === \"hidden\" ? leave() : back()))\n    window.addEventListener(\"blur\", leave)\n    window.addEventListener(\"focus\", back)\n  }\n}\n"
+  },
+  "dashboard/system_page.py": {
+   "SERIES": {
+    "light": [
+     "#2a78d6",
+     "#eb6834",
+     "#1baf7a",
+     "#eda100",
+     "#e87ba4",
+     "#008300",
+     "#4a3aa7",
+     "#e34948"
+    ],
+    "dark": [
+     "#3987e5",
+     "#d95926",
+     "#199e70",
+     "#c98500",
+     "#d55181",
+     "#008300",
+     "#9085e9",
+     "#e66767"
+    ]
+   },
+   "MUTED": {
+    "light": "#43544A",
+    "dark": "#a3a29b"
+   },
+   "SEVERITY": {
+    "info": "info",
+    "warn": "warning",
+    "crit": "critical"
+   },
+   "VIEWS": [
+    "Pipeline health",
+    "Window stats",
+    "Alerts",
+    "Data"
+   ]
+  },
+  "dashboard/theme.py": {
+   "TOKENS": {
+    "light": {
+     "page": "#F7F5EF",
+     "panel": "#EFECE3",
+     "card": "#FFFEFB",
+     "livecard": "#FFFCF7",
+     "liveborder": "#E5C779",
+     "border": "#DAD5C8",
+     "edge": "#8C8676",
+     "ink": "#1F2430",
+     "secondary": "#55596A",
+     "accent": "#2F4BD8",
+     "onaccent": "#FFFEFB",
+     "tint": "#E6EAFB",
+     "live": "#0B6B49",
+     "fault": "#B42318",
+     "caution": "#8A5300",
+     "mark": "#FFF0A8"
+    },
+    "dark": {
+     "page": "#12161F",
+     "panel": "#1A2030",
+     "card": "#222A3B",
+     "livecard": "#222A3B",
+     "liveborder": "#8A6F2A",
+     "border": "#313A50",
+     "edge": "#6E7896",
+     "ink": "#E8EAF0",
+     "secondary": "#A3AABD",
+     "accent": "#7C93FF",
+     "onaccent": "#0E1220",
+     "tint": "#262F52",
+     "live": "#4ADE9B",
+     "fault": "#FF8A7A",
+     "caution": "#F5C451",
+     "mark": "rgba(255,214,102,0.22)"
+    }
+   },
+   "GLOBAL_CSS": "\n/* Notes card and assistant: raised cards on the page (keyed containers). */\n.st-key-notes_card,.st-key-assistant{background:var(--es-card);border-radius:8px}\n/* Assistant text as readable as the notes. */\n.st-key-assistant p,.st-key-assistant li{font-size:18px;line-height:1.6}\n/* A send button that is always visible. */\n.st-key-a_input button{background:var(--es-accent);color:var(--es-onaccent);opacity:1}\n.st-key-a_input button svg{fill:var(--es-onaccent);color:var(--es-onaccent)}\n/* Primary actions: text on the accent in both themes (Streamlit always draws it white). A container keyed act_*\n   holds exactly one primary button and nothing else. */\n[class*=\"st-key-act_\"] button,[class*=\"st-key-act_\"] button p{color:var(--es-onaccent)}\n",
+   "LAYOUT_CSS": "[data-testid=\"stMainBlockContainer\"]{padding-top:4.25rem}"
+  },
+  "paper/eval/analyze.py": {
+   "PRIMARY": "qwen/qwen3.8-27b",
+   "SECOND": "openai/gpt-oss-120b"
+  },
+  "paper/eval/analyze_all.py": {
+   "J1": "qwen/qwen3.8-27b",
+   "J2": "openai/gpt-oss-120b"
+  },
+  "paper/eval/analyze_live.py": {
+   "RUNS": {
+    "L1": "hypothesis_live_1130",
+    "L2": "ocw6001_l01_live_1128",
+    "L3": "ocw6001_l02_live_1125",
+    "L4": "ocw6006_l01_live_1126",
+    "L5": "ocw6006_l02_live_1127"
+   },
+   "REPLAY": {
+    "L1": "hypothesis",
+    "L2": "ocw6001_l01",
+    "L3": "ocw6001_l02",
+    "L4": "ocw6006_l01",
+    "L5": "ocw6006_l02"
+   }
+  },
+  "paper/eval/audit_statistics.py": {
+   "J1": "qwen/qwen3.8-27b",
+   "J2": "openai/gpt-oss-120b",
+   "SEG": 360.0,
+   "REPS": 10000,
+   "SEED": 20261203,
+   "LIVE": {
+    "L1": "hypothesis_live_1130",
+    "L2": "ocw6001_l01_live_1128",
+    "L3": "ocw6001_l02_live_1125",
+    "L4": "ocw6006_l01_live_1126",
+    "L5": "ocw6006_l02_live_1127"
+   }
+  },
+  "paper/eval/audit_values.py": {
+   "SETS": {
+    "L1": [
+     "statements.jsonl",
+     "run3_chunks.jsonl"
+    ],
+    "L2": [
+     "ocw6001_l01/statements.jsonl",
+     "ocw6001_l01_chunks.jsonl"
+    ],
+    "L3": [
+     "ocw6001_l02/statements.jsonl",
+     "ocw6001_l02_chunks.jsonl"
+    ],
+    "L4": [
+     "ocw6006_l01/statements.jsonl",
+     "ocw6006_l01_chunks.jsonl"
+    ],
+    "L5": [
+     "ocw6006_l02/statements.jsonl",
+     "ocw6006_l02_chunks.jsonl"
+    ]
+   }
+  },
+  "paper/eval/audit_verifier_rules.py": {
+   "LECTURES": {
+    "hypothesis": "run3_chunks.jsonl",
+    "ocw6001_l01": "ocw6001_l01_chunks.jsonl",
+    "ocw6001_l02": "ocw6001_l02_chunks.jsonl",
+    "ocw6006_l01": "ocw6006_l01_chunks.jsonl",
+    "ocw6006_l02": "ocw6006_l02_chunks.jsonl"
+   },
+   "JUDGES": [
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b"
+   ],
+   "SEG": 360.0,
+   "PAD": 90.0,
+   "SENT_FLAGS": [
+    "sentence_unsupported",
+    "item_unsupported",
+    "number_unsaid",
+    "filler",
+    "cascade",
+    "repeat"
+   ],
+   "OTHER": [
+    "filler",
+    "repeat",
+    "cascade",
+    "element-level",
+    "number_unsaid"
+   ]
+  },
+  "paper/eval/ctrl_c.py": {
+   "CTRL_C_EVENT": 0
+  },
+  "paper/eval/e1_table_rows.py": {
+   "VID": "ocw6001_l02_live_1125",
+   "J1": "qwen/qwen3.8-27b",
+   "J2": "openai/gpt-oss-120b"
+  },
+  "paper/eval/faithfulness.py": {
+   "SEG": 360.0,
+   "PAD": 90.0,
+   "LECTURES": {
+    "hypothesis": [
+     "hypothesis_testing_0208",
+     "Hypothesis Testing",
+     "run3_chunks.jsonl"
+    ],
+    "ocw6001_l01": [
+     "ocw6001_l01",
+     "Python · Lecture 1 (Bell)",
+     "ocw6001_l01_chunks.jsonl"
+    ],
+    "ocw6001_l02": [
+     "ocw6001_l02",
+     "Python · Lecture 2 (Bell)",
+     "ocw6001_l02_chunks.jsonl"
+    ],
+    "ocw6006_l01": [
+     "ocw6006_l01",
+     "Algorithms · Lecture 1 (Ku)",
+     "ocw6006_l01_chunks.jsonl"
+    ],
+    "ocw6006_l02": [
+     "ocw6006_l02",
+     "Algorithms · Lecture 2 (Demaine)",
+     "ocw6006_l02_chunks.jsonl"
+    ]
+   },
+   "POSTHOC_SYSTEM": "You write study notes for university students from a lecture transcript. Cover the key ideas, every definition and every worked example with its values, in clear complete sentences. Reply as a JSON object {\"notes\": [{\"type\": \"point\" | \"definition\" | \"example\", \"text\": \"...\"}]}.",
+   "JUDGE_SYSTEM": "You check study notes against the transcript of the lecture they were written from. The transcript comes from automatic speech recognition, so read misheard words charitably. For each numbered note statement decide:\nSUPPORTED: the transcript states it, or it follows directly from what was said.\nPARTIAL: its main point is in the transcript, but it adds a detail (a value, a name, a condition, a step) that the transcript does not contain.\nUNSUPPORTED: the transcript does not say it, even if it is true textbook knowledge, or it contradicts the transcript.\nAlso set contradicts=true when the statement conflicts with what was said. Reply as a JSON object {\"labels\": [{\"id\": 1, \"label\": \"SUPPORTED\", \"contradicts\": false}, ...]} with one entry per statement."
+  },
+  "paper/eval/fault_analysis.py": {
+   "UPDATE_CHUNKS": 9,
+   "CHUNK_S": 10.0
+  },
+  "paper/eval/fault_harness.py": {
+   "BOOT": "localhost:9092",
+   "LIMIT_S": 480,
+   "UPDATE_CHUNKS": 9
+  },
+  "paper/eval/keep_awake.py": {
+   "ES_CONTINUOUS": 2147483648,
+   "ES_SYSTEM_REQUIRED": 1,
+   "ES_DISPLAY_REQUIRED": 2
+  },
+  "paper/eval/live_series.py": {
+   "DAILY": 200000,
+   "MARGIN": 25000,
+   "PER_MIN_20B": 2300,
+   "MAX_VERIFIER_MISSES": 3,
+   "CHUNK_S": 10.0,
+   "MAX_ASR_MS": 6000,
+   "MAX_ASR_BEHIND": 12
+  },
+  "paper/eval/live_summary.py": {
+   "DAILY": 200000
+  },
+  "paper/eval/live_verifier_run.py": {
+   "NEW": "hypothesis_verifier_1122",
+   "OLD": "hypothesis_testing_0208",
+   "DAILY": 200000
+  },
+  "paper/eval/make_annotation_sheet.py": {
+   "J1": "qwen/qwen3.8-27b",
+   "J2": "openai/gpt-oss-120b",
+   "SEG": 360.0,
+   "PAD": 90.0,
+   "PER_LECTURE": 16,
+   "SEED": 20261122,
+   "LABELS": {
+    "Yes": "SUPPORTED",
+    "Partly": "PARTIAL",
+    "No": "UNSUPPORTED"
+   },
+   "LECTURES": [
+    [
+     "hypothesis",
+     "run3_chunks.jsonl",
+     "L1 Statistics",
+     "Statistics: hypothesis testing"
+    ],
+    [
+     "ocw6001_l01",
+     "ocw6001_l01_chunks.jsonl",
+     "L2 Python 1",
+     "Python, lecture 1"
+    ],
+    [
+     "ocw6001_l02",
+     "ocw6001_l02_chunks.jsonl",
+     "L3 Python 2",
+     "Python, lecture 2"
+    ],
+    [
+     "ocw6006_l01",
+     "ocw6006_l01_chunks.jsonl",
+     "L4 Algorithms 1",
+     "Algorithms, lecture 1"
+    ],
+    [
+     "ocw6006_l02",
+     "ocw6006_l02_chunks.jsonl",
+     "L5 Algorithms 2",
+     "Algorithms, lecture 2"
+    ]
+   ],
+   "EXAMPLES": []
+  },
+  "paper/eval/match_validation.py": {
+   "BANDS": [
+    [
+     "A >= 0.95",
+     0.95,
+     9.0
+    ],
+    [
+     "B 0.80-0.95",
+     0.8,
+     0.95
+    ],
+    [
+     "C 0.60-0.80",
+     0.6,
+     0.8
+    ],
+    [
+     "D < 0.60",
+     -1.0,
+     0.6
+    ]
+   ],
+   "PER_BAND": 15,
+   "SEED": 20261203
+  },
+  "paper/eval/minicheck_eval.py": {
+   "MODEL": "flan-t5-large",
+   "SEG": 360.0,
+   "PAD": 90.0
+  },
+  "paper/eval/retrieval_sweep.py": {
+   "THRESHOLDS": [
+    0.0,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8
+   ],
+   "RRF_KS": [
+    1,
+    10,
+    30,
+    60,
+    100
+   ]
+  },
+  "paper/eval/run_lectures.py": {
+   "LECTURES": [
+    "ocw6001_l01",
+    "ocw6001_l02",
+    "ocw6006_l01",
+    "ocw6006_l02"
+   ],
+   "J1": "qwen/qwen3.8-27b",
+   "J2": "openai/gpt-oss-120b",
+   "WAIT_S": 1800
+  },
+  "paper/eval/run_replay.py": {
+   "VIDEO": "hypothesis_testing_0208",
+   "TITLE": "Hypothesis Testing",
+   "TITLES": {
+    "ocw6001_l01": "Python · Lecture 1 (Bell)",
+    "ocw6001_l02": "Python · Lecture 2 (Bell)",
+    "ocw6006_l01": "Algorithms · Lecture 1 (Ku)",
+    "ocw6006_l02": "Algorithms · Lecture 2 (Demaine)"
+   }
+  },
+  "paper/eval/score_annotations.py": {
+   "J1": "qwen/qwen3.8-27b",
+   "J2": "openai/gpt-oss-120b",
+   "LABELS": {
+    "YES": "SUPPORTED",
+    "PARTLY": "PARTIAL",
+    "NO": "UNSUPPORTED"
+   },
+   "CATS": [
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED"
+   ]
+  },
+  "paper/eval/snapshot_config.py": {
+   "SOURCES": [
+    "agents/*.py",
+    "common/*.py",
+    "producer/*.py",
+    "storage/*.py",
+    "summarizer/**/*.py",
+    "dashboard/*.py",
+    "bench/*.py",
+    "bench/*.ps1",
+    "scripts/*.ps1",
+    "tools/*.py",
+    "schemas/**/*",
+    "paper/eval/*.py",
+    "stream_processor/src/main/**/*.java",
+    "stream_processor/pom.xml",
+    "requirements.txt",
+    ".env.example"
+   ],
+   "LIVE_SERIES_FILES": [
+    "agents/verifier.py",
+    "tests/test_verifier.py",
+    "tests/test_verifier_budget.py"
+   ]
+  },
+  "paper/eval/stats_revised.py": {
+   "J1": "qwen/qwen3.8-27b",
+   "J2": "openai/gpt-oss-120b",
+   "REPS": 10000,
+   "SEED": 20261203,
+   "LIVE": {
+    "L1": "hypothesis_live_1130",
+    "L2": "ocw6001_l01_live_1128",
+    "L3": "ocw6001_l02_live_1125",
+    "L4": "ocw6006_l01_live_1126",
+    "L5": "ocw6006_l02_live_1127"
+   }
+  },
+  "paper/eval/verifier_analysis.py": {
+   "LECTURES": [
+    "hypothesis",
+    "ocw6001_l01",
+    "ocw6001_l02",
+    "ocw6006_l01",
+    "ocw6006_l02"
+   ],
+   "JUDGES": [
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b"
+   ]
+  },
+  "paper/eval/verifier_baseline.py": {
+   "LECTURES": [
+    "hypothesis",
+    "ocw6001_l01",
+    "ocw6001_l02",
+    "ocw6006_l01",
+    "ocw6006_l02"
+   ],
+   "MODEL": "openai/gpt-oss-20b",
+   "VERIFY_SYSTEM": "You check lecture notes against the lecture transcript before a student sees them. For each numbered statement decide whether the transcript supports it.\nSUPPORTED: the lecturer says it, or it follows directly from what was said (paraphrase is fine; the transcript comes from speech recognition, so read misheard words charitably).\nUNSUPPORTED: it adds a fact, value, name, condition or claim that the transcript does not contain, or it contradicts the transcript.\nReply as a JSON object {\"verdicts\": [{\"id\": 1, \"verdict\": \"SUPPORTED\"}, ...]} with one entry per statement."
+  },
+  "paper/eval/verifier_live_context.py": {
+   "LIVE": {
+    "L1": "hypothesis_live_1130",
+    "L2": "ocw6001_l01_live_1128",
+    "L3": "ocw6001_l02_live_1125",
+    "L4": "ocw6006_l01_live_1126",
+    "L5": "ocw6006_l02_live_1127"
+   },
+   "J1": "qwen/qwen3.8-27b",
+   "SENT_FLAGS": [
+    "sentence_unsupported",
+    "item_unsupported",
+    "number_unsaid",
+    "filler",
+    "cascade",
+    "repeat"
+   ],
+   "OTHER": [
+    "filler",
+    "repeat",
+    "cascade",
+    "element-level",
+    "number_unsaid",
+    "other"
+   ]
+  },
+  "producer/audio_processor.py": {
+   "CHUNK_DURATION": 5
+  },
+  "producer/lecture_source.py": {
+   "SAMPLE_RATE": 16000,
+   "ACTIVE_STALE_S": 120
+  },
+  "producer/live_source.py": {
+   "SLACK_MS": 1000,
+   "MAX_BACKLOG_CHUNKS": 2,
+   "SILENCE_RMS": 0.003,
+   "QUIET_WARN_CHUNKS": 6
+  },
+  "producer/video_producer.py": {
+   "KAFKA_SERVER": "127.0.0.1:9092",
+   "TOPIC": "video_audio",
+   "VIDEO_ID": "lecture_01",
+   "CHUNK_DURATION": 5
+  },
+  "storage/db_sink.py": {
+   "GROUP": "db-sink",
+   "NOTES_SCHEMAS": [
+    "notes.v3",
+    "consolidation.v1"
+   ],
+   "RETIRED": [
+    "notes.v2"
+   ],
+   "SQLITE_RETRIES": 5,
+   "EXIT_SQLITE_FAILED": 4
+  },
+  "storage/indexer.py": {
+   "GROUP": "indexer",
+   "PASSAGE_CHUNKS": 3,
+   "EXIT_NO_MODEL": 5,
+   "SCHEMA": "\nPRAGMA journal_mode = WAL;\nCREATE TABLE IF NOT EXISTS chunks (\n  video_id TEXT, chunk_id INTEGER, start_time REAL, end_time REAL, text TEXT,\n  PRIMARY KEY (video_id, chunk_id)\n);\nCREATE TABLE IF NOT EXISTS passages (\n  video_id TEXT, last_chunk_id INTEGER, first_chunk_id INTEGER, start_time REAL, end_time REAL, text TEXT,\n  vector BLOB, PRIMARY KEY (video_id, last_chunk_id)\n);\n"
+  },
+  "storage/lag_monitor.py": {
+   "POLL_S": 5,
+   "CONSECUTIVE": 2
+  },
+  "storage/snapshot.py": {
+   "MANIFEST": "manifest.json",
+   "COUNTED": {
+    "chunks": "SELECT COUNT(*) FROM chunks",
+    "topics": "SELECT COUNT(*) FROM topics",
+    "elements": "SELECT COUNT(*) FROM elements",
+    "glossary": "SELECT COUNT(*) FROM glossary",
+    "additions": "SELECT COUNT(*) FROM additions WHERE removed = 0"
+   }
+  },
+  "summarizer/transcription/asr.py": {
+   "COMPRESSION_MAX": 2.4,
+   "LOGPROB_MIN": -1.0,
+   "RETRY_REPETITION_PENALTY": 1.3,
+   "BASE_OPTIONS": {
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "vad_filter": true,
+    "condition_on_previous_text": false
+   }
+  },
+  "summarizer/transcription/transcription_worker.py": {
+   "PROCESSING_RETRIES": 2
+  },
+  "tools/build_fonts.py": {
+   "SOURCE": "https://raw.githubusercontent.com/google/fonts/main/ofl/",
+   "FONTS": {
+    "Literata.woff": "literata/Literata%5Bopsz,wght%5D.ttf",
+    "Literata-Italic.woff": "literata/Literata-Italic%5Bopsz,wght%5D.ttf",
+    "FiraSans-Regular.woff": "firasans/FiraSans-Regular.ttf",
+    "FiraSans-Medium.woff": "firasans/FiraSans-Medium.ttf",
+    "FiraSans-SemiBold.woff": "firasans/FiraSans-SemiBold.ttf",
+    "FiraSans-Bold.woff": "firasans/FiraSans-Bold.ttf"
+   },
+   "LICENCES": {
+    "OFL-Literata.txt": "literata/OFL.txt",
+    "OFL-FiraSans.txt": "firasans/OFL.txt"
+   },
+   "UNICODES": "U+0000-024F,U+0300-036F,U+0370-03FF,U+2000-206F,U+2070-209F,U+20A0-20BF,U+2100-214F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+25A0-25FF,U+FB00-FB06",
+   "ALIASES": {
+    "8209": 8208,
+    "8239": 8201
+   },
+   "FALLBACK": {
+    "8208": 45,
+    "8201": 32
+   },
+   "NEEDED": "μσαβχλθπΣΔ≠±≤≥≈×÷−₀₁₂²³√∑∞→‑ "
+  },
+  "tools/build_logo.py": {
+   "TEXT": "EduStream",
+   "COLOUR": "#5C6FD9",
+   "WEIGHT": 600
+  },
+  "tools/fetch_dataset.py": {
+   "ARCHIVE_METADATA": "https://archive.org/metadata/{item}",
+   "ARCHIVE_DOWNLOAD": "https://archive.org/download/{item}/{name}",
+   "MAX_ATTEMPTS": 20,
+   "MANIFEST_FIELDS": [
+    "item_id",
+    "display_name",
+    "title",
+    "course",
+    "speaker",
+    "split",
+    "media_file",
+    "media_bytes",
+    "media_sha1",
+    "duration_s",
+    "transcript_file",
+    "transcript_format",
+    "transcript_sha1",
+    "source_url",
+    "course_url",
+    "licence"
+   ]
+  },
+  "tools/replay_fixtures.py": {
+   "SIMULATED_TRANSCRIBE_MS": 1500
+  }
+ },
+ "live_series": {
+  "runs": [
+   "ocw6001_l02_live_1125",
+   "ocw6006_l01_live_1126",
+   "ocw6006_l02_live_1127",
+   "ocw6001_l01_live_1128",
+   "hypothesis_live_1130"
+  ],
+  "files": {
+   "agents/verifier.py": {
+    "sha256": "163b18676419cca2b9731c4b7fa0bdccd887096c8bbb84d4379c5e0ddc03e3f5",
+    "copy": "paper/eval/configs/live_series_2026-11-25_30/agents__verifier.py",
+    "modified": "2026-11-23T18:14"
+   },
+   "tests/test_verifier.py": {
+    "sha256": "35ce86487efabd8fecb63ac8ac25a9cc95e8b091ee82833622b07e2ef2ca80fa",
+    "copy": "paper/eval/configs/live_series_2026-11-25_30/tests__test_verifier.py",
+    "modified": "2026-11-23T18:13"
+   },
+   "tests/test_verifier_budget.py": {
+    "sha256": "5ae534974e8f74bd160116ab9ec2c29ece0760ab7bdbce34d5664183a8b23c4f",
+    "copy": "paper/eval/configs/live_series_2026-11-25_30/tests__test_verifier_budget.py",
+    "modified": "2026-11-23T18:17"
+   }
+  }
+ },
+ "pip_freeze_sha256": "253132e7e4513cce8b2908f59bd35bcbbd43b6588d4d1d4b703ba580026c0d65"
+}

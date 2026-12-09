@@ -1,0 +1,14 @@
+{
+  "video_id": "python_l1",
+  "item_id": "ocw6001_l01",
+  "partition": 0,
+  "status": "active",
+  "session_start": 1796285550000,
+  "chunk_wall_ms": 10000,
+  "last_chunk_sent": 29,
+  "chunks": 48,
+  "window_s": 30,
+  "grace_s": 10,
+  "flush_formula": "tight",
+  "updated_ts": 1796285850359
+}

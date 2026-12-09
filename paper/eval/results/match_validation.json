@@ -1,0 +1,41 @@
+{
+  "reproduction_of_kept_flags": {
+    "stored kept=True, recomputed >= 0.8=True": 1340,
+    "stored kept=False, recomputed >= 0.8=False": 437
+  },
+  "band_sizes": {
+    "A >= 0.95": 1336,
+    "D < 0.60": 419,
+    "C 0.60-0.80": 18,
+    "B 0.80-0.95": 4
+  },
+  "bands": {
+    "A >= 0.95": {
+      "inspected": 15,
+      "flag_wrong": 0,
+      "unclear": 0,
+      "error_rate": 0.0
+    },
+    "B 0.80-0.95": {
+      "inspected": 4,
+      "flag_wrong": 1,
+      "unclear": 0,
+      "error_rate": 0.25
+    },
+    "C 0.60-0.80": {
+      "inspected": 15,
+      "flag_wrong": 0,
+      "unclear": 0,
+      "error_rate": 0.0
+    },
+    "D < 0.60": {
+      "inspected": 15,
+      "flag_wrong": 0,
+      "unclear": 0,
+      "error_rate": 0.0
+    }
+  },
+  "inspector": "assistant (Claude), 3 Dec 2026; to be confirmed by an author before it is reported",
+  "estimated_wrong_flags_overall": 1.0,
+  "estimated_error_rate_overall": 0.0006
+}

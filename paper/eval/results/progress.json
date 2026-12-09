@@ -1,0 +1,168 @@
+{
+  "ocw6001_l01": {
+    "replay": {
+      "status": "done",
+      "at": "2026-11-14 11:43",
+      "calls": 37,
+      "failed": 0,
+      "quota_failures": 0,
+      "tries": 2,
+      "model_errors_accepted": 0
+    },
+    "judge1": {
+      "status": "done",
+      "at": "2026-11-14 15:27",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 402,
+      "qwen/qwen3.8-27b": 402,
+      "openai/gpt-oss-120b": 0
+    },
+    "judge2": {
+      "status": "done",
+      "at": "2026-11-20 16:13",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 402,
+      "qwen/qwen3.8-27b": 0,
+      "openai/gpt-oss-120b": 402
+    },
+    "combined": {
+      "status": "done",
+      "at": "2026-11-22 01:03",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 402,
+      "model_written": 315,
+      "qwen/qwen3.8-27b": 402,
+      "openai/gpt-oss-120b": 402,
+      "openai/gpt-oss-120b (model-written)": 315
+    }
+  },
+  "ocw6001_l02": {
+    "replay": {
+      "status": "done",
+      "at": "2026-11-14 12:21",
+      "calls": 38,
+      "failed": 1,
+      "quota_failures": 0,
+      "tries": 2,
+      "model_errors_accepted": 1
+    },
+    "judge1": {
+      "status": "done",
+      "at": "2026-11-14 17:02",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 396,
+      "qwen/qwen3.8-27b": 396,
+      "openai/gpt-oss-120b": 0
+    },
+    "judge2": {
+      "status": "done",
+      "at": "2026-11-20 21:41",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 396,
+      "model_written": 309,
+      "qwen/qwen3.8-27b": 0,
+      "openai/gpt-oss-120b": 309,
+      "openai/gpt-oss-120b (model-written)": 309
+    },
+    "combined": {
+      "status": "done",
+      "at": "2026-11-22 01:04",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 396,
+      "model_written": 309,
+      "qwen/qwen3.8-27b": 396,
+      "openai/gpt-oss-120b": 324,
+      "openai/gpt-oss-120b (model-written)": 309
+    }
+  },
+  "ocw6006_l01": {
+    "replay": {
+      "status": "done",
+      "at": "2026-11-14 13:54",
+      "calls": 39,
+      "failed": 0,
+      "quota_failures": 0,
+      "tries": 4,
+      "model_errors_accepted": 0
+    },
+    "judge1": {
+      "status": "done",
+      "at": "2026-11-15 01:01",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 356,
+      "qwen/qwen3.8-27b": 356,
+      "openai/gpt-oss-120b": 0
+    },
+    "judge2": {
+      "status": "done",
+      "at": "2026-11-21 09:54",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 356,
+      "model_written": 263,
+      "qwen/qwen3.8-27b": 0,
+      "openai/gpt-oss-120b": 263,
+      "openai/gpt-oss-120b (model-written)": 263
+    },
+    "combined": {
+      "status": "done",
+      "at": "2026-11-22 01:04",
+      "segments_expected": 8,
+      "posthoc_calls": 8,
+      "statements": 356,
+      "model_written": 263,
+      "qwen/qwen3.8-27b": 356,
+      "openai/gpt-oss-120b": 263,
+      "openai/gpt-oss-120b (model-written)": 263
+    }
+  },
+  "ocw6006_l02": {
+    "replay": {
+      "status": "done",
+      "at": "2026-11-14 14:04",
+      "calls": 45,
+      "failed": 0,
+      "quota_failures": 0,
+      "tries": 1,
+      "model_errors_accepted": 0
+    },
+    "judge1": {
+      "status": "done",
+      "at": "2026-11-20 15:51",
+      "segments_expected": 9,
+      "posthoc_calls": 9,
+      "statements": 429,
+      "qwen/qwen3.8-27b": 429,
+      "openai/gpt-oss-120b": 0
+    },
+    "judge2": {
+      "status": "done",
+      "at": "2026-11-22 01:03",
+      "segments_expected": 9,
+      "posthoc_calls": 9,
+      "statements": 429,
+      "model_written": 327,
+      "qwen/qwen3.8-27b": 0,
+      "openai/gpt-oss-120b": 327,
+      "openai/gpt-oss-120b (model-written)": 327
+    },
+    "combined": {
+      "status": "done",
+      "at": "2026-11-22 01:04",
+      "segments_expected": 9,
+      "posthoc_calls": 9,
+      "statements": 429,
+      "model_written": 327,
+      "qwen/qwen3.8-27b": 429,
+      "openai/gpt-oss-120b": 327,
+      "openai/gpt-oss-120b (model-written)": 327
+    }
+  }
+}

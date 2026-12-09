@@ -3,10 +3,29 @@
 # Planning documents (kept local, not published)
 /docs/
 
-# Academic write-ups, kept out of the code repository: the research paper and its
-# evaluation scripts, the project report and its chapters, the lab manual and the
+# Academic write-ups, kept out of the code repository: the manuscript and its builds,
+# reviews and archive, the project report and its chapters, the lab manual and the
 # lab workbook. Root-level documents are all write-ups; code docs live in README.md.
-/paper/
+# The evaluation code, configuration snapshots, experiment definitions and aggregate
+# results under paper/eval/ ARE versioned (3 Dec 2026); everything that holds lecture
+# or note text, annotator data, model prompts/replies, logs or databases is not:
+/paper/*
+!/paper/eval/
+# transcripts (L1 recording permission unresolved; MIT material CC BY-NC-SA)
+/paper/eval/data/
+# annotator workbooks and keys (identities and consent unresolved)
+/paper/eval/human_check/
+# statement-level files, prompts/replies, judge logs, run logs, harness event logs
+/paper/eval/results/**/*.jsonl
+/paper/eval/results/**/*.txt
+/paper/eval/results/**/*.log
+# files whose fields quote note sentences or values
+/paper/eval/results/**/replay_summary.json
+/paper/eval/results/match_validation_sample.json
+/paper/eval/results/audit_values.json
+# fault-trial copies of the pipeline database (also covered by *.db below)
+/paper/eval/results/**/*.db
+/paper/eval/results/**/*.db-*
 /*.docx
 /*.doc
 /*.pdf
@@ -16,6 +35,8 @@
 
 # Secrets and local configuration (.env.example IS committed)
 .env
+.env.*
+!.env.example
 
 # Local Claude Code settings
 .claude/
@@ -26,11 +47,14 @@
 # Downloaded Whisper models
 /models/
 
-# Runtime output: logs, PIDs, fault logs
+# Runtime output: logs, PIDs, fault logs, dashboard recordings and exported notes (run/recordings/)
 /run/
 
 # Bulk per-chunk Whisper transcripts (regenerable; summaries stay committed)
 /bench/results/chunks_*.jsonl
+
+# Check results of demo runs outside the paper's live series (8 Dec dashboard recording of L1)
+/bench/results/verify_live_hypothesis_live_1208.json
 
 # Offline notebook replays (bench/replay_notebook.py rewrites the whole folder on every run)
 /bench/results/replay_*/
@@ -86,4 +110,27 @@ dependency-reduced-pom.xml
 .idea/
 Thumbs.db
 desktop.ini
+.DS_Store
+*.swp
+*.tmp
+*.bak
+
+# Cached model replies from the prototype runs
 bench/results/proto_llm_cache.json
+
+# Stray run logs anywhere (e.g. bench/results/*.log)
+*.log
+
+# Spreadsheets and archives outside paper/ (annotator workbooks, packaged builds)
+*.xlsx
+*.xls
+*.zip
+
+# Python tooling caches and build metadata
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
