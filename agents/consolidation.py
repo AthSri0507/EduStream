@@ -24,7 +24,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from agents import study_notes as sn
-from agents.notebook import Memory
+from agents.notebook import BOARD_NOTE, Memory
 from agents.text import mmss, parse_t, similar, support
 
 STRETCH_S = 360                  # a pass once 6 minutes of drafts have accumulated (§4.1)
@@ -122,7 +122,9 @@ def system_prompt(memory: Memory, plan: Plan) -> str:
 
 
 def user_prompt(memory: Memory, chunks: list[dict], drafts: list[dict]) -> str:
-    return (f"{memory.index()}\n\nTranscript, {mmss(chunks[0]['start_time'])}-{mmss(chunks[-1]['end_time'])}:\n"
+    """`chunks` may hold board lines (notebook.with_board); then the prompt says how to use them."""
+    note = f"{BOARD_NOTE}\n" if any(c.get("board") for c in chunks) else ""
+    return (f"{memory.index()}\n\n{note}Transcript, {mmss(chunks[0]['start_time'])}-{mmss(chunks[-1]['end_time'])}:\n"
             f"{sn.transcript_block(chunks)}\n\nRough live notes of this stretch:\n"
             + ("\n".join(sn.text_of(d) for d in drafts) or "(none)"))
 

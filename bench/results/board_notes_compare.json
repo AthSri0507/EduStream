@@ -1,0 +1,134 @@
+{
+ "written_numbers": [
+  "0.01",
+  "0.05",
+  "0.5",
+  "1.791",
+  "1.796",
+  "1.96",
+  "100",
+  "101",
+  "102",
+  "105",
+  "106",
+  "11",
+  "110",
+  "111",
+  "116",
+  "119",
+  "12",
+  "120",
+  "2.284",
+  "2.5",
+  "24.16",
+  "25",
+  "32",
+  "39",
+  "39.84",
+  "40",
+  "454",
+  "64",
+  "9.095",
+  "9.1",
+  "93",
+  "95"
+ ],
+ "runs": [
+  {
+   "run": "22 Nov",
+   "video_id": "hypothesis_verifier_1122",
+   "board": false,
+   "topics": 8,
+   "elements": 32,
+   "examples": 4,
+   "words": 1610,
+   "written_said": "19/26",
+   "written_only": "0/6",
+   "written_only_found": [],
+   "unsupported": []
+  },
+  {
+   "run": "30 Nov",
+   "video_id": "hypothesis_live_1130",
+   "board": false,
+   "topics": 7,
+   "elements": 31,
+   "examples": 4,
+   "words": 1548,
+   "written_said": "17/26",
+   "written_only": "0/6",
+   "written_only_found": [],
+   "unsupported": []
+  },
+  {
+   "run": "8 Dec",
+   "video_id": "hypothesis_live_1208",
+   "board": false,
+   "topics": 9,
+   "elements": 33,
+   "examples": 3,
+   "words": 1827,
+   "written_said": "19/26",
+   "written_only": "0/6",
+   "written_only_found": [],
+   "unsupported": []
+  },
+  {
+   "run": "10 Dec",
+   "video_id": "hypothesis_board_1210",
+   "board": true,
+   "topics": 8,
+   "elements": 37,
+   "examples": 3,
+   "words": 1973,
+   "written_said": "21/26",
+   "written_only": "5/6",
+   "written_only_found": [
+    "101",
+    "102",
+    "111",
+    "119",
+    "2.284"
+   ],
+   "unsupported": [
+    "1.645"
+   ]
+  },
+  {
+   "run": "13 Dec",
+   "video_id": "hypothesis_board_1213",
+   "board": true,
+   "topics": 6,
+   "elements": 36,
+   "examples": 4,
+   "words": 2134,
+   "written_said": "22/26",
+   "written_only": "4/6",
+   "written_only_found": [
+    "101",
+    "102",
+    "111",
+    "119"
+   ],
+   "unsupported": [
+    "1009.1"
+   ]
+  },
+  {
+   "run": "14 Dec",
+   "video_id": "hypothesis_board_1214",
+   "board": true,
+   "topics": 6,
+   "elements": 35,
+   "examples": 4,
+   "words": 1769,
+   "written_said": "20/26",
+   "written_only": "2/6",
+   "written_only_found": [
+    "111",
+    "2.284"
+   ],
+   "unsupported": []
+  }
+ ]
+}

@@ -50,6 +50,22 @@
       "additionalProperties": false,
       "properties": {"text": {"type": "string", "minLength": 1, "maxLength": 200}, "t": {"type": "number", "minimum": 0}}
     },
+    "board": {
+      "type": "array",
+      "description": "what was written on the board in this span and given to the model (docs/BOARD_DESIGN.md §7); a rebuild reads it from here",
+      "items": {
+        "type": "object",
+        "required": ["slot", "t", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "slot": {"type": "integer", "minimum": 0},
+          "t": {"type": "number", "minimum": 0},
+          "page": {"type": ["integer", "null"], "minimum": 1},
+          "path": {"type": ["string", "null"]},
+          "text": {"type": "string", "description": "the new lines of the page in this slot"}
+        }
+      }
+    },
     "generator": {"enum": ["llm", "extractive"]},
     "model": {"type": ["string", "null"]},
     "agent_ms": {"type": "number", "minimum": 0},

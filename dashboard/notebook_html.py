@@ -14,6 +14,7 @@ import re
 
 from agents.figures import NAME
 from agents.text import mmss
+from agents.lecture_tools import BOARD_TAG
 from dashboard import figure_draw
 
 NBSP = " "
@@ -114,6 +115,12 @@ margin:0 0 14px}
 .nb .earlier h3{font:600 19px/1.4 var(--said);margin:18px 0 8px}
 .nb .earlier h3 span{font:400 14px var(--ui);color:var(--muted)}
 .nb .gl dt{font:600 17px/1.4 var(--said);margin-top:10px}.nb .gl dd{margin:2px 0 0;font:17px/1.6 var(--said)}
+.nb figure.board{margin:4px 0 18px;max-width:100%}
+.nb figure.board img{display:block;max-width:100%;height:auto;border-radius:6px;border:1px solid var(--border)}
+.nb figure.board figcaption{font:14px/1.4 var(--ui);color:var(--muted);margin-top:4px}
+.nb .wr{font:14px/1.4 var(--ui);color:var(--muted);margin-top:4px}
+.nb figure.board.small{margin:2px 0 14px 58px}
+.nb figure.board.small img{max-width:min(100%,420px)}
 @media (max-width:900px){.nb .el{grid-template-columns:minmax(0,1fr);gap:2px}.nb .ts{justify-self:start;order:-1}
 .nb .toc{grid-template-columns:minmax(0,1fr)}}
 """
@@ -194,6 +201,19 @@ def _sentences(el: dict, fresh: int | None, gloss=None, seen=None) -> str:
     return " ".join(out)
 
 
+def source_label(quote: str) -> str:
+    """"Said: “…”", or "Written on the board: “…”" when the quote comes from a board line."""
+    tag = BOARD_TAG.strip()
+    return f"Written on the board: “{quote.replace(tag, '').strip()}”" if tag in quote else f"Said: “{quote}”"
+
+
+def written_note(el: dict) -> str:
+    """For numbers that were written but never said (dashboard/board_view.mark_written)."""
+    numbers = el["written"]
+    listed = numbers[0] if len(numbers) == 1 else ", ".join(numbers[:-1]) + " and " + numbers[-1]
+    return f"Only written on the board, not said: {listed}. Check with the picture."
+
+
 def element_html(el: dict, fresh: int | None = None, gloss=None, seen=None) -> str:
     k = el["kind"]
     if k == "para":
@@ -217,8 +237,10 @@ def element_html(el: dict, fresh: int | None = None, gloss=None, seen=None) -> s
         body = (f'<div class="cap">{e(el["caption"])}</div>' if el.get("caption") else "") + f"<pre>{e(el['code'])}</pre>"
     else:
         body = f'<div class="remember"><span class="lead">Remember:</span> {e(el["text"])}</div>'
+    if el.get("written"):
+        body += f'<div class="wr">{e(written_note(el))}</div>'
     return (f'<div class="el"><div>{body}</div><span class="ts" data-t="{float(el["t"]):.0f}" '
-            f'title="Said: &ldquo;{e(el.get("said") or "")}&rdquo;">'
+            f'title="{e(source_label(el.get("said") or ""))}">'
             f'{mmss(el["t"])}</span></div>')
 
 
@@ -242,12 +264,22 @@ def addition_html(addition: dict, theme: str = "light") -> str:
             f'{": " + e(figure["title"]) if figure.get("title") else ""}</div>{inner}{asked}</div>')
 
 
+def board_figure_html(pic: dict, small: bool = False) -> str:
+    """A board picture (dashboard/board_view.py) linking to the full size in a new tab, captioned with its time."""
+    url = e(pic["url"])
+    return (f'<figure class="board{" small" if small else ""}"><a href="{url}" target="_blank" rel="noopener" '
+            f'title="Open the full picture"><img src="{url}" loading="lazy" alt="The board at {mmss(pic["t"])}"></a>'
+            f'<figcaption>The board at {mmss(pic["t"])}</figcaption></figure>')
+
+
 def topic_html(topic: dict, theme: str = "light", gloss=None) -> str:
     placed = topic.get("additions") or []
+    board = topic.get("board") or []
     seen: set = set()
     body = ""
     for i, x in enumerate(topic["elements"]):
-        body += element_html(x, None, gloss, seen) + "".join(addition_html(a, theme) for a in placed if a["after"] == i)
+        body += element_html(x, None, gloss, seen) + "".join(board_figure_html(p) for p in board if p["after"] == i)
+        body += "".join(addition_html(a, theme) for a in placed if a["after"] == i)
     body += "".join(addition_html(a, theme) for a in placed if a["after"] is None
                     or not 0 <= a["after"] < len(topic["elements"]))
     if topic.get("generator") == "fallback":

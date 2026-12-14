@@ -6,6 +6,8 @@ fresh SQLite file, and rendered with the dashboard's own query and HTML (dashboa
     .venv\\Scripts\\python bench\\replay_notebook.py                         (28 Oct live run, Python L1, 12.5 min)
     .venv\\Scripts\\python bench\\replay_notebook.py --chunks <M2 chunks .jsonl> --minutes 20 --out <name>
 
+--board <.jsonl of {slot, t, page, text}> also replays what the board reader read (docs/BOARD_DESIGN.md §12.6).
+
 Writes bench/results/replay_<name>/: edustream.db, records.jsonl, view_live.html, view_finished.html, summary.json.
 LLM replies are cached (LLM_CACHE=on), so a rerun costs nothing; uncached calls are paced like a live lecture
 (a lecture spaces its calls 90 s apart, the replay does not). Keys are never printed.
@@ -111,6 +113,7 @@ def main() -> None:
     ap.add_argument("--minutes", type=float, default=12.5)
     ap.add_argument("--out", default="python_l1")
     ap.add_argument("--theme", default="dark")
+    ap.add_argument("--board", type=Path, default=None)
     args = ap.parse_args()
     out = ROOT / "bench" / "results" / f"replay_{args.out}"
     out.mkdir(parents=True, exist_ok=True)
@@ -130,6 +133,11 @@ def main() -> None:
     agent = na.NoteAgent(settings, JsonLog("replay"), client)
     agent.consumer = SimpleNamespace(commit=lambda offsets: None)
     memory = agent.memory(args.video)
+    if args.board:
+        held_board = agent.board_held.setdefault(0, na.BoardHeld())
+        for line in args.board.read_text(encoding="utf-8").splitlines():
+            item = json.loads(line)
+            held_board.add(item["slot"], {"video_id": args.video, "path": None, **item})
     stored: list[tuple[str, dict]] = []
     flush = {"schema": "transcript.v1", "type": "flush", "video_id": args.video, "session_start": S0,
              "last_chunk_id": chunks[-1]["chunk_id"], "event_ts": S0 + int(end_s * 1000)}

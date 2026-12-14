@@ -16,7 +16,7 @@ from common.config import ROOT
 
 SCHEMA_DIR = ROOT / "schemas"
 NAMES = ("audio_chunk.v1", "transcript.v1", "window.v1", "notes.v1", "notes.v3",
-         "consolidation.v1", "addition.v1", "alert.v1", "dlq.v1")
+         "consolidation.v1", "addition.v1", "alert.v1", "dlq.v1", "frame.v1", "board.v1")
 
 
 class ContractError(ValueError):

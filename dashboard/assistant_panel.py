@@ -35,6 +35,7 @@ from common.partitioning import partition_for
 from dashboard import figure_draw
 from storage import indexer
 from dashboard import queries
+from dashboard.notebook_html import source_label
 from storage.db import connect_readonly
 
 WAIT_FOR_TRANSCRIPT_S = 45          # a moment is transcribed about 12-15 s after it was said
@@ -264,7 +265,7 @@ SHORT_ITEMS = 2                       # an answer shows its first two points; th
 
 
 def _item(item: dict) -> None:
-    st.markdown(f"{item['text']} :gray-background[{mmss(item['t'])}]", help=f"Said: “{item['quote']}”")
+    st.markdown(f"{item['text']} :gray-background[{mmss(item['t'])}]", help=source_label(item["quote"]))
 
 
 def _render_answer(answer: A.Answer) -> None:

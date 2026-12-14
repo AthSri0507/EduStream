@@ -1,0 +1,877 @@
+{
+ "run": "hypothesis_board_1210",
+ "transcription": {
+  "wer": {
+   "default decoding": {
+    "wer": 0.1845,
+    "ref_words": 25414,
+    "per_lecture": {
+     "ocw6001_l01": 0.1583,
+     "ocw6001_l02": 0.0991,
+     "ocw6006_l01": 0.2284,
+     "ocw6006_l02": 0.2522
+    }
+   },
+   "deployed: re-decode with repetition penalty": {
+    "wer": 0.0999,
+    "ref_words": 25414,
+    "per_lecture": {
+     "ocw6001_l01": 0.1217,
+     "ocw6001_l02": 0.0713,
+     "ocw6006_l01": 0.1136,
+     "ocw6006_l02": 0.0954
+    }
+   }
+  },
+  "run_10dec": {
+   "chunks": 405,
+   "proc_s_median": 1.63,
+   "proc_s_p95": 3.25,
+   "end_of_chunk_to_transcript_s_median": 1.99,
+   "end_of_chunk_to_transcript_s_p95": 3.61,
+   "retried": 16
+  }
+ },
+ "note_agent": {
+  "frozen_live_series": {
+   "source": "Agentic AI report Table 5.6 (live series L1-L5, primary judge)",
+   "unsupported_proposed_pct": 9.8,
+   "n_proposed": 570,
+   "unsupported_stored_pct": 3.7,
+   "n_stored": 406,
+   "unsaid_value_proposed_pct": 1.6,
+   "unsaid_value_stored_pct": 0.0,
+   "unsaid_source": "Agentic AI report Table 5.5 (offline replays, 5 lectures)"
+  },
+  "run_10dec": {
+   "updates": 45,
+   "llm": 45,
+   "fallback": 0,
+   "board_late": 0,
+   "delay_s_median": 23.5,
+   "delay_s_p95": 30.0,
+   "delay_s_max": 40.7
+  }
+ },
+ "consolidation": {
+  "frozen_live_series": {
+   "unsupported_proposed_pct": 5.3,
+   "n_proposed": 300,
+   "unsupported_stored_pct": 1.4,
+   "n_stored": 367,
+   "unsaid_value_proposed_pct": 3.9,
+   "unsaid_value_stored_pct": 0.0,
+   "delay_s_median_L1": 72,
+   "delay_s_p95_L1": 80
+  },
+  "run_10dec": {
+   "passes": 11,
+   "llm": 9,
+   "fallback_passes": [
+    360.0,
+    4040.725
+   ],
+   "delay_s_median": 74.7,
+   "delay_s_max": 78.5,
+   "stored_elements": 37,
+   "elements_with_values": 25,
+   "elements_with_unsaid_value": 0,
+   "unsaid_examples": [],
+   "elements_grounded_on_board": 23
+  },
+  "removal_reasons_live_series": {
+   "kept": 671,
+   "filler": 49,
+   "sentence_unsupported(verifier)": 77,
+   "cascade": 22,
+   "number_unsaid": 9,
+   "repeat": 4,
+   "element-level": 27,
+   "item_unsupported(verifier)": 11
+  }
+ },
+ "verifier": {
+  "source": "paper/eval/results/verifier_live_context_e1.json (live series, 870 statements, reference = primary LLM judge qwen3.8-27b)",
+  "statements": 870,
+  "unsupported_by_judge": 72,
+  "rules": {
+   "Verifier alone (gpt-oss-20b)": {
+    "precision": 0.49,
+    "recall": 0.72,
+    "f1": 0.583,
+    "rejected": 107,
+    "rejected_but_supported": 23,
+    "unsupported_retained_pct": 2.6
+   },
+   "Verifier + value rule": {
+    "precision": 0.43,
+    "recall": 0.72,
+    "f1": 0.538,
+    "rejected": 120,
+    "rejected_but_supported": 31,
+    "unsupported_retained_pct": 2.7
+   },
+   "Full check as deployed": {
+    "precision": 0.28,
+    "recall": 0.76,
+    "f1": 0.409,
+    "rejected": 199,
+    "rejected_but_supported": 91,
+    "unsupported_retained_pct": 2.5
+   },
+   "Lexical rule instead of verifier (baseline)": {
+    "precision": 0.19,
+    "recall": 0.64,
+    "f1": 0.293,
+    "rejected": 238,
+    "rejected_but_supported": 140,
+    "unsupported_retained_pct": 4.1
+   }
+  },
+  "agreement": {
+   "source": "Agentic AI report §5.5",
+   "judge_vs_judge_kappa": 0.4,
+   "judge_vs_judge_agreement_pct": 82,
+   "judges_vs_humans_kappa": [
+    0.23,
+    0.26
+   ],
+   "human_statements": 80
+  },
+  "latency_s_median": [
+   0.69,
+   0.75
+  ]
+ },
+ "assistant": {
+  "source": "bench/retrieval_eval.py re-run on 10 Dec (30 hand-written questions, L2 and L4)",
+  "result": {
+   "questions": 30,
+   "words": 17,
+   "min_similarity": 0.55,
+   "summary": {
+    "bm25": {
+     "recall@5": 0.967,
+     "recall@5_words": 1.0,
+     "recall@5_paraphrase": 0.923,
+     "mrr": 0.883,
+     "median_ms": 0.8
+    },
+    "vector": {
+     "recall@5": 0.967,
+     "recall@5_words": 1.0,
+     "recall@5_paraphrase": 0.923,
+     "mrr": 0.89,
+     "median_ms": 8.6
+    },
+    "hybrid": {
+     "recall@5": 1.0,
+     "recall@5_words": 1.0,
+     "recall@5_paraphrase": 1.0,
+     "mrr": 0.944,
+     "median_ms": 8.6
+    }
+   },
+   "per_question": {
+    "bm25": [
+     {
+      "question": "What is the definition of declarative knowledge?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 4.9
+     },
+     {
+      "question": "What is imperative knowledge?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.6
+     },
+     {
+      "question": "How do you find the square root of a number starting from a guess?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 1.0
+     },
+     {
+      "question": "How is the new guess computed in the square root algorithm?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.9
+     },
+     {
+      "question": "What are the three parts of a recipe?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 1.0
+     },
+     {
+      "question": "How does the recipe know when to stop?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 0.8
+     },
+     {
+      "question": "Why can't a calculator be used to send email?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 0.5
+     },
+     {
+      "question": "What changed with stored program computers?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.8
+     },
+     {
+      "question": "What does the ALU do?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.3
+     },
+     {
+      "question": "What does the program counter do?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.6
+     },
+     {
+      "question": "Who showed that six primitives are enough to compute anything?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.7
+     },
+     {
+      "question": "If something can be programmed in Python, can it be done in other languages?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 0.7
+     },
+     {
+      "question": "What is an example of bad syntax in English?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 1.2
+     },
+     {
+      "question": "What does static semantics mean?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.6
+     },
+     {
+      "question": "Can a sentence have more than one meaning?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.8
+     },
+     {
+      "question": "How did she choose the person who wins the prize?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 0.5
+     },
+     {
+      "question": "Could I damage my laptop by experimenting with commands?",
+      "kind": "paraphrase",
+      "rank": 3,
+      "ms": 0.5
+     },
+     {
+      "question": "Why should other people be able to understand my code?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 0.7
+     },
+     {
+      "question": "What happens inside the machine while it runs a program step by step?",
+      "kind": "paraphrase",
+      "rank": 2,
+      "ms": 0.8
+     },
+     {
+      "question": "Why don't we write programs using only Turing's handful of commands?",
+      "kind": "paraphrase",
+      "rank": 3,
+      "ms": 0.9
+     },
+     {
+      "question": "Formally, what is a computational problem?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 0.9
+     },
+     {
+      "question": "Can one input have several correct answers?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 0.9
+     },
+     {
+      "question": "How do we describe a problem without listing the answer for every input?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 0.9
+     },
+     {
+      "question": "Why must two students share a birthday if there are more than 365 of them?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 1.4
+     },
+     {
+      "question": "Why should an algorithm work for a class of any size?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 1.2
+     },
+     {
+      "question": "What is an algorithm?",
+      "kind": "words",
+      "rank": 3,
+      "ms": 0.7
+     },
+     {
+      "question": "How does the birthday algorithm work?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 1.9
+     },
+     {
+      "question": "Does an algorithm have to give exactly one output for each input?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 1.0
+     },
+     {
+      "question": "How can we show the algorithm is right for any number of students?",
+      "kind": "paraphrase",
+      "rank": null,
+      "ms": 0.8
+     },
+     {
+      "question": "What do we need for an inductive proof?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 1.0
+     }
+    ],
+    "vector": [
+     {
+      "question": "What is the definition of declarative knowledge?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 15.6
+     },
+     {
+      "question": "What is imperative knowledge?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 7.3
+     },
+     {
+      "question": "How do you find the square root of a number starting from a guess?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 18.0
+     },
+     {
+      "question": "How is the new guess computed in the square root algorithm?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 9.1
+     },
+     {
+      "question": "What are the three parts of a recipe?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 9.5
+     },
+     {
+      "question": "How does the recipe know when to stop?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 7.1
+     },
+     {
+      "question": "Why can't a calculator be used to send email?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.7
+     },
+     {
+      "question": "What changed with stored program computers?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 8.0
+     },
+     {
+      "question": "What does the ALU do?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 7.2
+     },
+     {
+      "question": "What does the program counter do?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 6.6
+     },
+     {
+      "question": "Who showed that six primitives are enough to compute anything?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 10.2
+     },
+     {
+      "question": "If something can be programmed in Python, can it be done in other languages?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 11.4
+     },
+     {
+      "question": "What is an example of bad syntax in English?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 8.4
+     },
+     {
+      "question": "What does static semantics mean?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 16.0
+     },
+     {
+      "question": "Can a sentence have more than one meaning?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 8.5
+     },
+     {
+      "question": "How did she choose the person who wins the prize?",
+      "kind": "paraphrase",
+      "rank": null,
+      "ms": 8.2
+     },
+     {
+      "question": "Could I damage my laptop by experimenting with commands?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 7.4
+     },
+     {
+      "question": "Why should other people be able to understand my code?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 10.3
+     },
+     {
+      "question": "What happens inside the machine while it runs a program step by step?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.8
+     },
+     {
+      "question": "Why don't we write programs using only Turing's handful of commands?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.4
+     },
+     {
+      "question": "Formally, what is a computational problem?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 10.4
+     },
+     {
+      "question": "Can one input have several correct answers?",
+      "kind": "paraphrase",
+      "rank": 2,
+      "ms": 7.7
+     },
+     {
+      "question": "How do we describe a problem without listing the answer for every input?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.3
+     },
+     {
+      "question": "Why must two students share a birthday if there are more than 365 of them?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 11.3
+     },
+     {
+      "question": "Why should an algorithm work for a class of any size?",
+      "kind": "paraphrase",
+      "rank": 2,
+      "ms": 8.8
+     },
+     {
+      "question": "What is an algorithm?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 6.4
+     },
+     {
+      "question": "How does the birthday algorithm work?",
+      "kind": "words",
+      "rank": 2,
+      "ms": 7.1
+     },
+     {
+      "question": "Does an algorithm have to give exactly one output for each input?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.5
+     },
+     {
+      "question": "How can we show the algorithm is right for any number of students?",
+      "kind": "paraphrase",
+      "rank": 5,
+      "ms": 10.1
+     },
+     {
+      "question": "What do we need for an inductive proof?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 9.3
+     }
+    ],
+    "hybrid": [
+     {
+      "question": "What is the definition of declarative knowledge?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 8.5
+     },
+     {
+      "question": "What is imperative knowledge?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 8.5
+     },
+     {
+      "question": "How do you find the square root of a number starting from a guess?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 9.2
+     },
+     {
+      "question": "How is the new guess computed in the square root algorithm?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 10.1
+     },
+     {
+      "question": "What are the three parts of a recipe?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 8.6
+     },
+     {
+      "question": "How does the recipe know when to stop?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 7.3
+     },
+     {
+      "question": "Why can't a calculator be used to send email?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.8
+     },
+     {
+      "question": "What changed with stored program computers?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 7.3
+     },
+     {
+      "question": "What does the ALU do?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 6.7
+     },
+     {
+      "question": "What does the program counter do?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 7.0
+     },
+     {
+      "question": "Who showed that six primitives are enough to compute anything?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 8.9
+     },
+     {
+      "question": "If something can be programmed in Python, can it be done in other languages?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 13.0
+     },
+     {
+      "question": "What is an example of bad syntax in English?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 9.4
+     },
+     {
+      "question": "What does static semantics mean?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 7.8
+     },
+     {
+      "question": "Can a sentence have more than one meaning?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 19.9
+     },
+     {
+      "question": "How did she choose the person who wins the prize?",
+      "kind": "paraphrase",
+      "rank": 2,
+      "ms": 8.0
+     },
+     {
+      "question": "Could I damage my laptop by experimenting with commands?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 7.8
+     },
+     {
+      "question": "Why should other people be able to understand my code?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.7
+     },
+     {
+      "question": "What happens inside the machine while it runs a program step by step?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.5
+     },
+     {
+      "question": "Why don't we write programs using only Turing's handful of commands?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 9.4
+     },
+     {
+      "question": "Formally, what is a computational problem?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 7.9
+     },
+     {
+      "question": "Can one input have several correct answers?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 7.5
+     },
+     {
+      "question": "How do we describe a problem without listing the answer for every input?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 12.0
+     },
+     {
+      "question": "Why must two students share a birthday if there are more than 365 of them?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 11.8
+     },
+     {
+      "question": "Why should an algorithm work for a class of any size?",
+      "kind": "paraphrase",
+      "rank": 2,
+      "ms": 8.4
+     },
+     {
+      "question": "What is an algorithm?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 7.5
+     },
+     {
+      "question": "How does the birthday algorithm work?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 7.8
+     },
+     {
+      "question": "Does an algorithm have to give exactly one output for each input?",
+      "kind": "paraphrase",
+      "rank": 1,
+      "ms": 8.8
+     },
+     {
+      "question": "How can we show the algorithm is right for any number of students?",
+      "kind": "paraphrase",
+      "rank": 3,
+      "ms": 10.8
+     },
+     {
+      "question": "What do we need for an inductive proof?",
+      "kind": "words",
+      "rank": 1,
+      "ms": 11.0
+     }
+    ]
+   }
+  }
+ },
+ "board_reader": {
+  "r2": {
+   "source": "data/frames/k1_0208/r2.json (6 pages, 100 written numbers)",
+   "reference_made_by": "Claude (AI), reading the saved pictures on 10 Dec 2026; not checked by a person",
+   "models": {
+    "qwen2.5vl:3b": {
+     "number_recall": 0.87,
+     "numbers": 100,
+     "invented_numbers": 5,
+     "word_recall": 0.73,
+     "median_s": 11.1,
+     "peak_gpu_mib": 2952,
+     "not_board": 4
+    },
+    "gemma3:4b": {
+     "number_recall": 0.82,
+     "numbers": 100,
+     "invented_numbers": 8,
+     "word_recall": 0.82,
+     "median_s": 9.6,
+     "peak_gpu_mib": 2566,
+     "not_board": 0
+    }
+   }
+  },
+  "k1": {
+   "samples": 2021,
+   "keyframes": 195,
+   "forced": 0
+  },
+  "run_10dec": {
+   "read_s_median": 8.6,
+   "read_s_p95": 17.8,
+   "read_s_max": 57.5,
+   "reasons": {
+    "not_board": 31,
+    "read": 144,
+    "same": 227,
+    "skipped_superseded": 3
+   },
+   "keyframes": 178,
+   "final_pictures": 28
+  },
+  "r3": {
+   "source": "data/frames/r3/readings.json; references made by Claude (AI), not checked by a person",
+   "readers": {
+    "qwen2.5vl:3b": {
+     "heldout": {
+      "numbers": "159/199",
+      "recall": 0.799,
+      "invented": 118,
+      "words": 0.873,
+      "median_s": 10.3,
+      "max_s": 53.9,
+      "failed": 0
+     },
+     "slides": {
+      "numbers": "44/48",
+      "recall": 0.917,
+      "invented": 1,
+      "words": 0.992,
+      "median_s": 8.1,
+      "max_s": 20.7,
+      "failed": 0
+     },
+     "none": "9/10"
+    },
+    "qwen3-vl:4b, first prompt": {
+     "heldout": {
+      "numbers": "171/199",
+      "recall": 0.859,
+      "invented": 13,
+      "words": 0.924,
+      "median_s": 8.3,
+      "max_s": 10.6,
+      "failed": 0
+     },
+     "slides": {
+      "numbers": "43/48",
+      "recall": 0.896,
+      "invented": 0,
+      "words": 0.985,
+      "median_s": 7.5,
+      "max_s": 10.9,
+      "failed": 0
+     },
+     "none": "9/10"
+    },
+    "glm-ocr": {
+     "heldout": {
+      "numbers": "169/199",
+      "recall": 0.849,
+      "invented": 11,
+      "words": 0.914,
+      "median_s": 4.0,
+      "max_s": 5.8,
+      "failed": 0
+     },
+     "slides": {
+      "numbers": "44/48",
+      "recall": 0.917,
+      "invented": 10,
+      "words": 0.97,
+      "median_s": 3.2,
+      "max_s": 4.2,
+      "failed": 0
+     },
+     "none": "0/10"
+    },
+    "qwen3-vl:4b": {
+     "heldout": {
+      "numbers": "179/199",
+      "recall": 0.899,
+      "invented": 13,
+      "words": 0.929,
+      "median_s": 8.7,
+      "max_s": 11.1,
+      "failed": 0
+     },
+     "slides": {
+      "numbers": "43/48",
+      "recall": 0.896,
+      "invented": 1,
+      "words": 0.985,
+      "median_s": 7.9,
+      "max_s": 12.4,
+      "failed": 0
+     },
+     "none": "9/10"
+    }
+   }
+  },
+  "run_13dec": {
+   "read_s_median": 8.4,
+   "read_s_p95": 11.8,
+   "read_s_max": 20.6,
+   "pictures_read": 148,
+   "tokens": {
+    "openai/gpt-oss-20b": 141877,
+    "openai/gpt-oss-120b": 41096
+   }
+  }
+ },
+ "router": {
+  "calls_ok": 102,
+  "requests_all_failed": 3,
+  "fail_reasons": {
+   "local_budget": 2,
+   "HTTP 400": 1,
+   "HTTP 429": 1
+  }
+ }
+}

@@ -8,7 +8,9 @@ import sqlite3
 import pandas as pd
 
 from agents import additions as adds
-from agents.study_notes import fold_draft
+from agents.mathtext import plain_reply
+from agents.study_notes import fold_draft, text_of
+from dashboard import board_view
 
 LECTURES_SQL = """
 SELECT l.video_id, COALESCE(l.title, l.video_id) AS title, l.src_partition AS partition, l.session_start,
@@ -75,13 +77,13 @@ def notebook(conn: sqlite3.Connection, video_id: str, update_s: float = 90.0) ->
     for topic_n, body in conn.execute("SELECT topic_n, body FROM elements WHERE video_id = ? ORDER BY pass_index, seq",
                                       (video_id,)):
         if topic_n in by_n:
-            by_n[topic_n]["elements"].append(json.loads(body))
+            by_n[topic_n]["elements"].append(plain_reply(json.loads(body)))   # notes stored before 13 Dec may hold LaTeX
     since, final = conn.execute("SELECT COALESCE(MAX(media_end), 0), COALESCE(MAX(final), 0) FROM passes"
                                 " WHERE video_id = ?", (video_id,)).fetchone()
     drafts: list[dict] = []
     for k, body in conn.execute("SELECT update_index, body FROM drafts WHERE video_id = ? ORDER BY update_index, seq",
                                 (video_id,)):
-        fold_draft(drafts, json.loads(body), k)
+        fold_draft(drafts, plain_reply(json.loads(body)), k)
     drafts = sorted((d for d in drafts if d["t"] >= since), key=lambda d: d["t"])   # spoken order (live run 1)
     reach, updates, latest = conn.execute("SELECT COALESCE(MAX(media_end), 0), COUNT(*), MAX(update_index)"
                                           " FROM live_updates WHERE video_id = ?", (video_id,)).fetchone()
@@ -102,6 +104,8 @@ def notebook(conn: sqlite3.Connection, video_id: str, update_s: float = 90.0) ->
     else:
         status = f"Next notes after {_mmss(reach + update_s)}."
     live_additions, beyond = place_additions(conn, video_id, topics, since, finished)
+    board_view.attach(topics, board_view.pictures(conn, video_id), text_of)
+    board_view.mark_written(conn, video_id, [el for t in topics for el in t["elements"]] + drafts, text_of)
     return {"topics": topics, "drafts": drafts, "latest_k": latest, "since": since, "reach": reach,
             "said_until": said_until, "now_text": " ".join(tail), "glossary": glossary, "info": info,
             "updates": updates, "finished": finished, "status": status, "live_additions": live_additions,

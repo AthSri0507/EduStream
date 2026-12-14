@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "frame.v1",
+  "title": "One 10 s board slot, or the end of a lecture's board (topic board_frames, docs/BOARD_DESIGN.md §5)",
+  "type": "object",
+  "required": ["schema", "type", "video_id", "session_start", "event_ts"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "frame.v1"},
+    "type": {"enum": ["slot", "flush"]},
+    "video_id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"},
+    "session_start": {"type": "integer", "minimum": 0},
+    "event_ts": {"type": "integer", "minimum": 0, "description": "epoch ms; follows the audio schedule (slot k = chunk k)"},
+    "slot": {"type": "integer", "minimum": 0, "description": "covers media time [10k, 10k + 10)"},
+    "t": {"type": "number", "minimum": 0, "description": "media seconds: the keyframe's sample, else the slot start"},
+    "state": {"enum": ["same", "keyframe", "off", "hidden", "minimised", "closed"]},
+    "page": {"type": "integer", "minimum": 1},
+    "path": {"type": "string", "minLength": 1, "description": "relative to the repository: data/frames/<video_id>/<slot>.webp"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "width": {"type": "integer", "minimum": 1},
+    "height": {"type": "integer", "minimum": 1},
+    "changed": {"type": "number", "minimum": 0, "maximum": 1},
+    "forced": {"type": "boolean"},
+    "last_slot": {"type": "integer", "minimum": -1}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "slot"}}}, "then": {"required": ["slot", "t", "state"]}},
+    {"if": {"properties": {"type": {"const": "flush"}}}, "then": {"required": ["last_slot"]}},
+    {"if": {"properties": {"state": {"const": "keyframe"}}, "required": ["state"]},
+     "then": {"required": ["page", "path", "sha256", "width", "height", "changed"]}}
+  ]
+}

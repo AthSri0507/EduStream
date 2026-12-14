@@ -17,6 +17,11 @@ workers, windows, notes and dashboard cannot tell the difference.
     .venv\\Scripts\\python -m producer.live_source --video-id dbms_live_1030 --title "DBMS · live 30 Oct"
     .venv\\Scripts\\python -m producer.live_source --video-id dbms_live_1030 --device Headphones --with-mic
 
+The board (docs/BOARD_DESIGN.md §4, optional): --board-window HWND [--board-box l,t,r,b] also captures the class
+window every 2 s (board/window_capture.py) and sends one frame.v1 per chunk on board_frames, like a recording's
+picture. The file run/lectures/<video_id>.board_off (the dashboard's switch) turns it off and on during the class;
+the state file carries board_state, so the dashboard can say when the window is hidden, minimised or closed.
+
 Uses `soundcard` (WASAPI loopback on Windows). Tested by tests/test_live_source.py (pure parts) and a loopback
 check on 30 Oct: 30 s of a lecture played and re-recorded gave the same Whisper transcript as the file.
 """
@@ -36,7 +41,7 @@ from pathlib import Path
 import numpy as np
 
 from common import schemas
-from common.config import TOPIC_AUDIO, Settings, load
+from common.config import TOPIC_AUDIO, TOPIC_BOARD_FRAMES, Settings, load
 from common.kafka_utils import EXIT_PRODUCE_FAILED, ProduceFailed, make_producer, send_and_wait
 from common.log import JsonLog
 from common.partitioning import partition_for
@@ -50,7 +55,8 @@ MAX_BACKLOG_CHUNKS = 2               # a capture running ahead of the clock is t
 SILENCE_RMS = 0.003                  # about -50 dBFS: nothing playing (loopback gives exact zeros then)
 QUIET_WARN_CHUNKS = 6                # one minute without sound at the start: say where we are listening
 VIDEO_ID = re.compile(r"[A-Za-z0-9_.-]{1,64}")
-REQUEST_KEYS = ("video_id", "title", "device", "with_mic", "mic", "max_minutes", "silence_end")
+REQUEST_KEYS = ("video_id", "title", "device", "with_mic", "mic", "max_minutes", "silence_end", "board_window",
+                "board_title", "board_box")
 
 
 # --------------------------------------------------
@@ -179,6 +185,62 @@ class Capture(threading.Thread):
             self.error = exc
 
 
+class BoardCapture(threading.Thread):
+    """Samples the class window every 2 s (media seconds from the session start); each sample is a cropped picture
+    or why there is none ("off", "hidden", "minimised", "closed")."""
+
+    def __init__(self, hwnd: int, start_title: str, box, off_file: Path, session_start: int) -> None:
+        super().__init__(name="capture-board", daemon=True)
+        self.hwnd, self.start_title, self.box, self.off_file = hwnd, start_title, box, off_file
+        self.session_start = session_start
+        self.samples: deque = deque()
+        self.lock = threading.Lock()
+        self.halt = threading.Event()
+        self.latest: str = "visible"
+
+    def run(self) -> None:
+        from board import window_capture as wc
+        from board.keyframes import SAMPLE_S
+        k = 0
+        while not self.halt.is_set():
+            due = self.session_start / 1000 + k * SAMPLE_S
+            self.halt.wait(max(0.0, due - time.time()))
+            t = round(k * SAMPLE_S, 3)
+            k += 1
+            if self.off_file.exists():
+                item = "off"
+            else:
+                item = wc.state(self.hwnd, self.start_title)
+                if item is None:
+                    try:
+                        picture = wc.grab(self.hwnd)
+                    except OSError:
+                        picture = None
+                    item = wc.crop_fraction(picture, self.box) if picture is not None else "minimised"
+            self.latest = item if isinstance(item, str) else "visible"
+            with self.lock:
+                self.samples.append((t, item))
+
+    def take(self, end: float) -> tuple[list, str | None]:
+        """Pictures with t < end, and the slot's no-picture state when it has no picture."""
+        pictures, states = [], []
+        with self.lock:
+            while self.samples and self.samples[0][0] < end:
+                t, item = self.samples.popleft()
+                (states if isinstance(item, str) else pictures).append(item if isinstance(item, str) else (t, item))
+        return pictures, (states[-1] if states and not pictures else None)
+
+
+def board_slot(board: "BoardCapture", maker, k: int, chunk_s: float) -> dict:
+    pictures, no_picture = board.take((k + 1) * chunk_s)
+    return maker.slot(k, pictures, state=no_picture)
+
+
+def list_windows_json() -> None:
+    from board import window_capture as wc
+    print(json.dumps({"windows": wc.list_windows()}, ensure_ascii=False))
+
+
 def devices(args):
     import soundcard as sc
     import warnings
@@ -241,6 +303,8 @@ def run_live(args, settings: Settings) -> int:
     captures = [Capture(dev, label) for dev, label in chosen]
     for cap in captures:
         cap.start()
+    board_off = STATE_DIR / f"{video_id}.board_off"
+    board_off.unlink(missing_ok=True)
 
     chunk_wall, chunk_s = settings.chunk_wall_ms, settings.chunk_seconds
     chunk_samples = int(chunk_s * SAMPLE_RATE)
@@ -251,9 +315,20 @@ def run_live(args, settings: Settings) -> int:
     for cap in captures:
         print(f"  recording {cap.label}")
     print(f"  starts in {(session_start - now_ms) / 1000:.1f} s; end with Ctrl+C or the dashboard's Stop button")
+    board, maker = None, None
+    if args.board_window:
+        from board import window_capture as wc
+        from board.slots import SlotMaker
+        hwnd = int(args.board_window)
+        start_title = args.board_title or wc.title_of(hwnd)
+        board = BoardCapture(hwnd, start_title, wc.parse_box(args.board_box), board_off, session_start)
+        maker = SlotMaker(video_id, slot_s=chunk_s)
+        print(f"  reading the board in window {start_title!r}")
     wait_until(session_start, wall0_ms, mono0, halt)
     for cap in captures:
         cap.buffer.clear()                              # nothing from before the session start
+    if board is not None:
+        board.start()
     write_state(video_id, item_id="live", partition=partition, status="active", session_start=session_start,
                 chunk_wall_ms=chunk_wall, last_chunk_sent=-1, chunks=None, window_s=settings.window_seconds,
                 grace_s=settings.grace_seconds, flush_formula=settings.flush_formula, title=title,
@@ -292,12 +367,21 @@ def run_live(args, settings: Settings) -> int:
                 if producer is not None:
                     md = send_and_wait(producer, TOPIC_AUDIO, value, key=video_id)
                     where = f"p{md.partition} off={md.offset}"
+                board_note = ""
+                if board is not None:
+                    fields = board_slot(board, maker, chunk_id, chunk_s)
+                    frame = {"schema": "frame.v1", "type": "slot", "video_id": video_id,
+                             "session_start": session_start, "event_ts": event["event_ts"], **fields}
+                    if producer is not None:
+                        send_and_wait(producer, TOPIC_BOARD_FRAMES, schemas.encode("frame.v1", frame), key=video_id)
+                    board_note = f"  board {fields['state']}"
                 last = chunk_id
-                write_state(video_id, last_chunk_sent=chunk_id, level_dbfs=dbfs(level), gaps_s=round(gaps_s, 1))
+                write_state(video_id, last_chunk_sent=chunk_id, level_dbfs=dbfs(level), gaps_s=round(gaps_s, 1),
+                            **board_status(board))
                 broken = [c.label for c in captures if c.error is not None]
                 print(f"[{video_id}] chunk {chunk_id + 1} t={start_time / 60:5.1f} min  level {dbfs(level):6.1f} dBFS"
                       f"{'  (silent)' if level < SILENCE_RMS else ''}{f'  gap {missing / SAMPLE_RATE:.1f} s' if missing else ''}"
-                      f"  {where}" + (f"  CAPTURE FAILED: {broken}" if broken else ""), flush=True)
+                      f"  {where}{board_note}" + (f"  CAPTURE FAILED: {broken}" if broken else ""), flush=True)
                 if silent_run == QUIET_WARN_CHUNKS and last + 1 == QUIET_WARN_CHUNKS and not warned:
                     warned = True
                     print(f"  No sound for a minute: is the meeting playing on {captures[0].label.split(': ')[-1]}? "
@@ -311,6 +395,8 @@ def run_live(args, settings: Settings) -> int:
               flush=True)
         for cap in captures:
             cap.halt.set()
+        if board is not None:
+            board.halt.set()
         if last < 0:
             write_state(video_id, status="aborted", end_reason=reason)
             return 1
@@ -324,8 +410,13 @@ def run_live(args, settings: Settings) -> int:
             md = send_and_wait(producer, TOPIC_AUDIO, schemas.encode("audio_chunk.v1", flush), key=video_id)
             log.info("flushed", video_id=video_id, last_chunk_id=last, event_ts=flush_ts, partition=md.partition,
                      offset=md.offset, reason=reason, gaps_s=round(gaps_s, 1), dropped_s=round(dropped_s, 1))
+            if board is not None:
+                board_flush = {"schema": "frame.v1", "type": "flush", "video_id": video_id,
+                               "session_start": session_start, "event_ts": flush_ts, "last_slot": last}
+                send_and_wait(producer, TOPIC_BOARD_FRAMES, schemas.encode("frame.v1", board_flush), key=video_id)
         write_state(video_id, status="flushed", flush_event_ts=flush_ts, end_reason=reason)
         stop_file.unlink(missing_ok=True)
+        board_off.unlink(missing_ok=True)
         print(f"[{video_id}] flushed (last chunk {last}, {(last + 1) * chunk_s / 60:.1f} min); the notes are being "
               f"finished", flush=True)
         return 0
@@ -340,13 +431,30 @@ def run_live(args, settings: Settings) -> int:
     finally:
         for cap in captures:
             cap.halt.set()
+        if board is not None:
+            board.halt.set()
         if producer is not None:
             producer.close(timeout=5)
+
+
+def board_status(board: "BoardCapture | None") -> dict:
+    """For the dashboard's board line (docs/BOARD_DESIGN.md §7a): the latest state and since when."""
+    if board is None:
+        return {"board_state": None}
+    now = int(time.time() * 1000)
+    if getattr(board, "_last_state", None) != board.latest:
+        board._last_state, board._since = board.latest, now
+    return {"board_state": board.latest, "board_state_since": board._since}
 
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--list-devices", action="store_true")
+    p.add_argument("--list-windows", action="store_true", help="the open windows (for --board-window)")
+    p.add_argument("--board-window", default=None, help="read the board: the class window's handle (--list-windows)")
+    p.add_argument("--board-title", default=None, help="the class window's title at Start (default: as it is now)")
+    p.add_argument("--board-box", default=None, help="the shared screen in the window: left,top,right,bottom as "
+                                                     "fractions (default: the whole window)")
     p.add_argument("--json", action="store_true", help="with --list-devices: as JSON")
     p.add_argument("--request", default=None, help="a JSON file with these options (the dashboard's Start button: "
                                                    "titles with spaces and symbols survive the hand-over)")
@@ -371,6 +479,9 @@ def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if args.list_devices:
         list_devices(args.json)
+        return 0
+    if args.list_windows:
+        list_windows_json()
         return 0
     if args.request:
         for key, value in json.loads(Path(args.request).read_text(encoding="utf-8")).items():

@@ -96,9 +96,21 @@ def _describe(folder: Path) -> dict:
     return out
 
 
+def _frames_dir(live: dict[str, Path] | None, frames: Path | None) -> Path | None:
+    """The board pictures go with the databases (docs/BOARD_DESIGN.md §8): a restored snapshot must not point at
+    missing pictures. Default: common.config.FRAMES_DIR, but only for the real data (tests pass their own `live`)."""
+    if frames is not None:
+        return frames
+    if live is None:
+        from common.config import FRAMES_DIR
+        return FRAMES_DIR
+    return None
+
+
 def save(name: str, root: Path | None = None, live: dict[str, Path] | None = None, overwrite: bool = False,
-         now: float | None = None) -> dict:
-    """Copy the live databases into <root>/<name>/ and return its manifest."""
+         now: float | None = None, frames: Path | None = None) -> dict:
+    """Copy the live databases (and the board pictures) into <root>/<name>/ and return its manifest."""
+    frames = _frames_dir(live, frames)
     if not NAME.match(name or ""):
         raise SnapshotError(f"bad snapshot name {name!r}: letters, digits, '-', '_' and '.', up to 60")
     root, live = root or snapshots_dir(), live or live_files()
@@ -121,8 +133,14 @@ def save(name: str, root: Path | None = None, live: dict[str, Path] | None = Non
                 check.close()
             if result != "ok":
                 raise SnapshotError(f"the copy of {f} failed its integrity check: {result}")
+        pictures = 0
+        if frames is not None and frames.is_dir():
+            shutil.copytree(frames, partial / "frames")
+            pictures = sum(1 for _ in (partial / "frames").rglob("*.webp"))
         manifest = {"name": name, "saved_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now)),
                     "files": sorted(present), **_describe(partial)}
+        if frames is not None:
+            manifest["board_pictures"] = pictures
         (partial / MANIFEST).write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
         shutil.rmtree(folder, ignore_errors=True)
         partial.rename(folder)
@@ -139,18 +157,23 @@ def load_manifest(name: str, root: Path | None = None) -> dict:
 
 
 def restore(name: str, root: Path | None = None, live: dict[str, Path] | None = None,
-            now: float | None = None) -> dict:
+            now: float | None = None, frames: Path | None = None) -> dict:
     """Put snapshot <name> into the live databases. Returns {"restored", "undo"} (undo: the snapshot of the data that
     was there before, or None when there was none)."""
+    frames = _frames_dir(live, frames)
     root, live = root or snapshots_dir(), live or live_files()
     manifest = load_manifest(name, root)
     undo = None
     if live["edustream.db"].exists():
         undo = save(time.strftime("before-restore-%Y%m%d-%H%M%S", time.localtime(now)), root, live,
-                    overwrite=True, now=now)["name"]
+                    overwrite=True, now=now, frames=frames)["name"]
     for f in manifest["files"]:
         live[f].parent.mkdir(parents=True, exist_ok=True)
         _copy(root / name / f, live[f], "WAL")
+    if frames is not None and "board_pictures" in manifest:   # older snapshots: pictures left as they are
+        shutil.rmtree(frames, ignore_errors=True)
+        if (root / name / "frames").is_dir():
+            shutil.copytree(root / name / "frames", frames)
     return {"restored": name, "undo": undo}
 
 

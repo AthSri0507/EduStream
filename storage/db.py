@@ -32,6 +32,9 @@ def connect_writer(path: Path | str | None = None) -> sqlite3.Connection:
     have = {row[1] for row in conn.execute("PRAGMA table_info(lectures)")}
     if "speedup" not in have:
         conn.execute("ALTER TABLE lectures ADD COLUMN speedup REAL")
+    # Board readings stored before the search index existed (13 Dec).
+    if conn.execute("SELECT NOT EXISTS(SELECT 1 FROM board_fts) AND EXISTS(SELECT 1 FROM board)").fetchone()[0]:
+        conn.execute("INSERT INTO board_fts SELECT video_id, slot, t, new_text FROM board WHERE TRIM(new_text) <> ''")
     return conn
 
 

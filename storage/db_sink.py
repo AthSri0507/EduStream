@@ -1,7 +1,8 @@
 """db-sink: the only SQLite writer (docs/ARCHITECTURE.md §9, A10).
 
 Consumes transcriptions, window_summaries, final_notes (the notebook: notes.v3 live updates and consolidation.v1
-passes; notes.v1 still accepted for older records), alerts and dlq (group db-sink, read_committed, raw bytes).
+passes; notes.v1 still accepted for older records), alerts, dlq and the board (board_frames, board_text;
+docs/BOARD_DESIGN.md) (group db-sink, read_committed, raw bytes).
 For each poll batch:
   1. BEGIN; apply every record (first writer wins; see storage/schema.sql); COMMIT
   2. commit Kafka offsets explicitly: offset + 1 of the last record per partition
@@ -29,16 +30,18 @@ from kafka.structs import OffsetAndMetadata
 from common import schemas
 from agents.study_notes import text_of
 from agents.text import numbers_in
-from common.config import (TOPIC_ALERTS, TOPIC_DLQ, TOPIC_NOTES, TOPIC_TRANSCRIPTS, TOPIC_USER_NOTES, TOPIC_WINDOWS,
-                           load)
+from common.config import (TOPIC_ALERTS, TOPIC_BOARD_FRAMES, TOPIC_BOARD_TEXT, TOPIC_DLQ, TOPIC_NOTES,
+                           TOPIC_TRANSCRIPTS, TOPIC_USER_NOTES, TOPIC_WINDOWS, load)
 from common.kafka_utils import EXIT_PRODUCE_FAILED, make_consumer, raw_preview
 from common.log import JsonLog
 from storage.db import connect_writer
 
 GROUP = "db-sink"
-TOPICS = [TOPIC_TRANSCRIPTS, TOPIC_WINDOWS, TOPIC_NOTES, TOPIC_USER_NOTES, TOPIC_ALERTS, TOPIC_DLQ]
+TOPICS = [TOPIC_TRANSCRIPTS, TOPIC_WINDOWS, TOPIC_NOTES, TOPIC_USER_NOTES, TOPIC_ALERTS, TOPIC_DLQ,
+          TOPIC_BOARD_FRAMES, TOPIC_BOARD_TEXT]
 SCHEMA_OF = {TOPIC_TRANSCRIPTS: "transcript.v1", TOPIC_WINDOWS: "window.v1", TOPIC_NOTES: "notes.v1",
-             TOPIC_USER_NOTES: "addition.v1", TOPIC_ALERTS: "alert.v1", TOPIC_DLQ: "dlq.v1"}
+             TOPIC_USER_NOTES: "addition.v1", TOPIC_ALERTS: "alert.v1", TOPIC_DLQ: "dlq.v1",
+             TOPIC_BOARD_FRAMES: "frame.v1", TOPIC_BOARD_TEXT: "board.v1"}
 NOTES_SCHEMAS = ("notes.v3", "consolidation.v1")      # by the payload's own name; notes.v1 otherwise
 RETIRED = ("notes.v2",)              # the rev 6 notebook before NOTEBOOK_DESIGN §11: schema deleted 29 Oct, skipped unread
 SQLITE_RETRIES = 5
@@ -157,6 +160,43 @@ def _apply_addition(conn: sqlite3.Connection, p: dict, now: int) -> str:
     return "stored" if cur.rowcount == 1 else "duplicate"
 
 
+def _apply_frame(conn: sqlite3.Connection, p: dict, now: int) -> str:
+    """frame.v1: one board slot (first writer wins), or the end of the lecture's board."""
+    if p["type"] == "flush":
+        conn.execute("INSERT INTO board_lectures(video_id, last_slot, frames_flushed_ts) VALUES (?, ?, ?)"
+                     " ON CONFLICT(video_id) DO UPDATE SET last_slot = COALESCE(board_lectures.last_slot,"
+                     " excluded.last_slot), frames_flushed_ts = COALESCE(board_lectures.frames_flushed_ts,"
+                     " excluded.frames_flushed_ts)", (p["video_id"], p["last_slot"], p["event_ts"]))
+        return "stored"
+    cur = conn.execute("INSERT INTO frames VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING",
+                       (p["video_id"], p["slot"], p["t"], p["state"], p.get("page"), p.get("path"), p.get("sha256"),
+                        p.get("width"), p.get("height"), p.get("changed"), int(bool(p.get("forced"))),
+                        p["event_ts"], now))
+    return "stored" if cur.rowcount == 1 else "duplicate"
+
+
+def _apply_board(conn: sqlite3.Connection, p: dict, now: int) -> str:
+    """board.v1: what was read in one slot (first writer wins), or the lecture's final pictures."""
+    if p["type"] == "pictures":
+        finals = sorted(set(p["final_slots"]))
+        cur = conn.execute("INSERT INTO board_lectures(video_id, last_slot, pictures_ts, final_slots) VALUES (?,?,?,?)"
+                           " ON CONFLICT(video_id) DO UPDATE SET pictures_ts = excluded.pictures_ts,"
+                           " final_slots = excluded.final_slots WHERE board_lectures.pictures_ts IS NULL",
+                           (p["video_id"], p["last_slot"], p["created_ts"], json.dumps(finals)))
+        if cur.rowcount != 1:
+            return "duplicate"
+        conn.execute("UPDATE board SET final = 0 WHERE video_id = ? AND path IS NOT NULL", (p["video_id"],))
+        conn.executemany("UPDATE board SET final = 1 WHERE video_id = ? AND slot = ?",
+                         [(p["video_id"], s) for s in finals])
+        return "stored"
+    cur = conn.execute("INSERT INTO board VALUES (?,?,?,?,?,?,?,?,?,?,NULL,?,?) ON CONFLICT DO NOTHING",
+                       (p["video_id"], p["slot"], p["t"], p.get("page"), p.get("path"), p["text"], p["new_text"],
+                        p["reader"], p["reason"], p.get("read_ms"), p["created_ts"], now))
+    if cur.rowcount == 1 and p["new_text"].strip():
+        conn.execute("INSERT INTO board_fts VALUES (?,?,?,?)", (p["video_id"], p["slot"], p["t"], p["new_text"]))
+    return "stored" if cur.rowcount == 1 else "duplicate"
+
+
 def apply_record(conn: sqlite3.Connection, topic: str, value: bytes | None, partition: int, offset: int,
                  key: bytes | None, now: int, window_ms: int) -> str:
     """Store one record. Returns what happened: 'stored', 'duplicate', 'invalid' or 'skipped' (a retired schema)."""
@@ -227,6 +267,12 @@ def apply_record(conn: sqlite3.Connection, topic: str, value: bytes | None, part
 
     if topic == TOPIC_USER_NOTES:
         return _apply_addition(conn, p, now)
+
+    if topic == TOPIC_BOARD_FRAMES:
+        return _apply_frame(conn, p, now)
+
+    if topic == TOPIC_BOARD_TEXT:
+        return _apply_board(conn, p, now)
 
     if topic == TOPIC_NOTES:
         cur = conn.execute(

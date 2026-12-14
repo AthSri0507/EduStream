@@ -32,11 +32,18 @@ TOPIC_NOTES = "final_notes"          # notebook: live drafts (notes.v3) and cons
 TOPIC_USER_NOTES = "user_notes"      # the student's additions (addition.v1), from the dashboard (§13)
 TOPIC_ALERTS = "alerts"
 TOPIC_DLQ = "dlq"
+TOPIC_BOARD_FRAMES = "board_frames"  # the board (docs/BOARD_DESIGN.md): one frame.v1 per 10 s slot, from the source
+TOPIC_BOARD_TEXT = "board_text"      # board.v1: what the board reader read in each slot
 
 GROUP_WORKERS = "transcription-workers"
 # Consumer group of the note stage: the Note Agent (agents/note_agent.py) since M6a. Until then it was the
 # interim note generator ("note-generator-interim"); the lag monitor watches whichever is deployed.
 GROUP_NOTES = "note-agent"
+GROUP_BOARD = "board-readers"
+# Board pictures (only each page's final picture is kept after a lecture). They live in the dashboard's static folder
+# because Streamlit serves only files really inside it (links out of it are refused), so the page loads them as
+# plain image links instead of resending them every refresh. Git-ignored (*.webp and the folder itself).
+FRAMES_DIR = ROOT / "dashboard" / "static" / "frames"
 
 # Demo lectures and their Kafka video_ids, chosen in M2 so murmur2 places them
 # on partitions 0, 1 and 2 (bench/M2_RESULTS.md §2).
@@ -87,7 +94,8 @@ class Settings:
     def topic_partitions(self) -> dict[str, int]:
         return {TOPIC_AUDIO: self.partitions, TOPIC_TRANSCRIPTS: self.partitions,
                 TOPIC_WINDOWS: self.partitions, TOPIC_NOTES: self.partitions, TOPIC_USER_NOTES: self.partitions,
-                TOPIC_ALERTS: self.partitions, TOPIC_DLQ: 1}
+                TOPIC_ALERTS: self.partitions, TOPIC_BOARD_FRAMES: self.partitions,
+                TOPIC_BOARD_TEXT: self.partitions, TOPIC_DLQ: 1}
 
     def problems(self) -> list[str]:
         """Invariant violations; an empty list means the configuration is usable."""

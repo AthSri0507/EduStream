@@ -1,0 +1,5 @@
+{"schema": "board.v1", "type": "slot", "video_id": "hypothesis_0208", "slot": 114, "t": 1146.0, "page": 4,
+ "path": "data/frames/hypothesis_0208/0114.webp",
+ "text": "Assume we decide to reject the hypothesis if S is either too large or too small\nz = \\frac{S - \\mu_S}{\\sigma_S}",
+ "new_text": "z = \\frac{S - \\mu_S}{\\sigma_S}", "reader": "qwen2.5vl:3b", "reason": null, "read_ms": 10142,
+ "created_ts": 1765300130000}

@@ -5,7 +5,7 @@
 # 2. starts the single Kafka broker (formats its storage on first use)
 # 3. creates/verifies the topics
 # 4. builds the Kafka Streams jar if needed (Maven Wrapper; -Rebuild forces it), then starts
-#    the Streams app, N transcription workers, the Note Agent (notebook), the
+#    the Streams app, N transcription workers, the Note Agent (notebook), the board reader (docs/BOARD_DESIGN.md), the
 #    db-sink (SQLite + lag monitor) and the dashboard (http://localhost:8501), each in its own
 #    titled window, restarted on error exits.
 # The lecture source is NOT started here: run it when you want lectures to play:
@@ -89,6 +89,7 @@ for ($i = 1; $i -le $Workers; $i++) {
     Start-Window "w$i" "-Module summarizer.transcription.transcription_worker -EnvVars `"WORKER_ID=w$i`" -Restart"
 }
 Start-Window "note-agent" "-Module agents.note_agent -Restart"
+Start-Window "board-reader" "-Module board.board_reader -Restart"    # idle unless a lecture sends its board
 Start-Window "db-sink" "-Module storage.db_sink -Restart"
 Start-Window "indexer" "-Module storage.indexer -Restart"
 Start-Window "dashboard" "-Module streamlit -ModuleArgs `"run dashboard/app.py --server.headless true --server.port 8501`" -Restart"

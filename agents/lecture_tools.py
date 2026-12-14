@@ -10,8 +10,10 @@ from __future__ import annotations
 import re
 import sqlite3
 
+from agents.mathtext import plain
 from agents.text import STOP, content_words, norm
 
+BOARD_TAG = "(written on the board) "          # the same mark as in the notes' prompts (agents/notebook.py)
 MAX_LINES = 60          # about 10 minutes of transcript: more is summarised from the notebook instead
 
 
@@ -31,7 +33,30 @@ def transcript(conn: sqlite3.Connection, video_id: str, start: float, end: float
     rows = conn.execute(
         "SELECT start_time, end_time, text FROM chunks WHERE video_id = ? AND end_time > ? AND start_time < ?"
         " ORDER BY start_time", (video_id, start - before * 10.0, end)).fetchall()
-    return [{"t": r[0], "end": r[1], "text": r[2]} for r in rows if (r[2] or "").strip()]
+    lines = [{"t": r[0], "end": r[1], "text": r[2]} for r in rows if (r[2] or "").strip()]
+    written = board_lines(conn, video_id, start, end)
+    return sorted(lines + written, key=lambda ln: ln["t"]) if written else lines
+
+
+BOARD_LINE_CHARS = 400          # one reading's new lines in the evidence
+BOARD_SPAN_CHARS = 2400         # all of them in one span (about 600 tokens)
+
+
+def board_lines(conn: sqlite3.Connection, video_id: str, start: float, end: float) -> list[dict]:
+    """What the lecturer wrote in [start, end), as lines marked BOARD_TAG (docs/BOARD_DESIGN.md §12)."""
+    try:
+        rows = conn.execute("SELECT t, new_text FROM board WHERE video_id = ? AND t >= ? AND t < ?"
+                            " AND TRIM(new_text) <> '' ORDER BY slot", (video_id, start, end)).fetchall()
+    except sqlite3.OperationalError:                   # a database from before the board
+        return []
+    out, used = [], 0
+    for t, text in rows:
+        text = " ; ".join(x.strip() for x in plain(text, board=True).splitlines() if x.strip())[:BOARD_LINE_CHARS]
+        if used + len(text) > BOARD_SPAN_CHARS:
+            break
+        used += len(text)
+        out.append({"t": t, "end": t + 10, "text": BOARD_TAG + text, "board": True})
+    return out
 
 
 def consolidated_to(conn: sqlite3.Connection, video_id: str) -> float:
@@ -116,6 +141,12 @@ def bm25_moments(conn: sqlite3.Connection, video_id: str, query: str, until: flo
             " ORDER BY bm25(notebook_fts) LIMIT 10", (q, video_id))]
     except sqlite3.OperationalError:
         return []
+    try:
+        hits += [(r[0], r[1]) for r in conn.execute(
+            "SELECT t, bm25(board_fts) FROM board_fts WHERE board_fts MATCH ? AND video_id = ?"
+            " ORDER BY bm25(board_fts) LIMIT 10", (q, video_id))]
+    except sqlite3.OperationalError:                   # a database from before the board index
+        pass
     return [float(s) for s, _ in sorted(hits, key=lambda h: h[1]) if float(s) <= until]   # bm25: lower is better
 
 

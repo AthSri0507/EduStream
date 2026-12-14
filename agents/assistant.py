@@ -301,7 +301,7 @@ def fetch(conn, plan: Plan, pos: Position, vconn=None, embedder=None) -> tuple[l
         return [], None, None
     if plan.span is not None and plan.intent in ("explain_recent", "summarise", "ask", "quiz"):
         lines = tools.transcript(conn, vid, plan.span[0], plan.span[1])
-        if len(lines) > tools.MAX_LINES:                       # long range: the notebook stands in for it,
+        if sum(not ln.get("board") for ln in lines) > tools.MAX_LINES:                       # long range: the notebook stands in for it,
             lines = tools.notebook_digest(conn, vid, plan.span[0], plan.span[1])   # trimmed evenly per section
         elif plan.depth == "detailed":                        # "the entire context": the notes of the stretch too,
             lines += [{"t": p["t"], "end": p["t"] + 10, "text": p["text"]}     # so a worked example arrives whole
@@ -415,6 +415,10 @@ def answer_user(plan: Plan, pos: Position, evidence: list[dict], turns: list[dic
     convo = "\n".join(f"{t['role'].upper()}: {t['text']}" for t in turns[-MAX_TURNS:])
     if convo:
         parts.append(f"Conversation:\n{convo}")
+    if any(e.get("board") for e in evidence):
+        parts.append("Lines marked (written on the board) were written on the lecturer's screen and read by a "
+                     "program; they are lecture text too. Trust them for numbers and formulas. "
+                     "Say \"the lecturer wrote\" for them, and write maths in plain text. Never guess [unclear].")
     parts.append("Lecture text:\n" + ("\n".join(f"[{mmss(e['t'])}] {e['text']}" for e in evidence) or "(none)"))
     return "\n\n".join(parts)
 

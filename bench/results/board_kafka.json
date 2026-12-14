@@ -1,0 +1,22 @@
+{
+ "slots_sent": 30,
+ "kills": 2,
+ "records_out": 30,
+ "duplicates_out": 0,
+ "lost": [],
+ "rows": 30,
+ "read": 6,
+ "superseded": 24,
+ "reader_down": 0,
+ "final": 5,
+ "files_kept": 5,
+ "replayed": 31,
+ "replay_missing_files": 25,
+ "database_unchanged": true,
+ "outcomes": {
+  "stored": 31,
+  "duplicate": 31
+ },
+ "same_final_pictures": true,
+ "pass": true
+}

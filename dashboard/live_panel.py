@@ -62,14 +62,81 @@ def phase(state: dict | None, now_ms: int) -> str:
     return "idle"
 
 
-def start(title: str, device: str | None, with_mic: bool) -> str:
+@st.cache_data(ttl=5, show_spinner=False)
+def open_windows() -> list[dict]:
+    """The open windows ({hwnd, title}) for "Read the board": EduStream's own browser tab and the consoles of
+    EduStream's parts (titled "edustream-<part>" by scripts/start_all.ps1) are left out."""
+    try:
+        from board import window_capture
+        browsers = ("Chrome", "Edge", "Firefox", "Brave", "Opera")
+        return [w for w in window_capture.list_windows()
+                if not ("EduStream" in w["title"] and any(b in w["title"] for b in browsers))
+                and not w["title"].lower().startswith("edustream-")]
+    except OSError:
+        return []
+
+
+BOARD_TIP = ("Use this only when the lecturer shares their screen: slides, or writing on a tablet. It doesn't read "
+             "a whiteboard filmed by a camera, and it is off by default.")
+BOARD_HINT = "Open the class on its own, not as a tab beside EduStream, or side by side with it. Don't minimise it."
+
+
+def board_picker() -> dict | None:
+    """"Read the board" (docs/BOARD_DESIGN.md §7a), above the Start button: off by default. On: choose where the
+    class is open and trim the picture to the shared screen. Returns {hwnd, title, box} or None."""
+    on = st.toggle("Read the board", key="board_on", help=BOARD_TIP)
+    st.caption(BOARD_TIP if not on else BOARD_HINT)
+    if not on:
+        return None
+    choices = open_windows()
+    if not choices:
+        st.warning("No open class found. Open the class first, then turn this on again.")
+        return None
+    by_title = {w["title"]: w for w in choices}
+    title = st.selectbox("Where the class is open", list(by_title), key="board_where")
+    chosen = by_title[title]
+    left, right = st.slider("Keep from left to right", 0, 100, (0, 100), key="board_lr", format="%d%%")
+    top, bottom = st.slider("Keep from top to bottom", 0, 100, (0, 100), key="board_tb", format="%d%%")
+    if right - left < 10 or bottom - top < 10:
+        st.warning("Keep at least a tenth of the picture.")
+        return None
+    box = (left / 100, top / 100, right / 100, bottom / 100)
+    try:
+        from board import window_capture
+        problem = window_capture.state(chosen["hwnd"], title)
+        picture = None if problem else window_capture.grab(chosen["hwnd"])
+    except OSError:
+        problem, picture = None, None
+    if problem:                  # a minimised class draws nothing: say so instead of showing a black picture
+        from dashboard.status import BOARD_LINES
+        st.warning(BOARD_LINES[problem], icon=":material/visibility_off:")
+    elif picture is not None:
+        st.image(window_capture.crop_fraction(picture, box), caption="What EduStream will read: trim it to the "
+                 "shared screen, without names or faces.", width="stretch")
+    return {"hwnd": chosen["hwnd"], "title": title, "box": ",".join(f"{v:.3f}" for v in box)}
+
+
+def set_board(video_id: str, on: bool) -> None:
+    """The switch during the class: a file the recorder checks every 2 s."""
+    off = STATE_DIR / f"{video_id}.board_off"
+    if on:
+        off.unlink(missing_ok=True)
+    else:
+        off.touch()
+
+
+def start(title: str, device: str | None, with_mic: bool, board: dict | None = None) -> str:
     settings = load()
     title = title.strip() or f"Live lecture {time.strftime('%d %b %H:%M')}"
     video_id = free_video_id(title, settings.partitions, active_lectures(int(time.time() * 1000)))
     REQUEST_DIR.mkdir(parents=True, exist_ok=True)
     request = REQUEST_DIR / f"{video_id}.json"
     request.write_text(json.dumps({"video_id": video_id, "title": title[:120], "device": device,
-                                   "with_mic": "" if with_mic else None}, ensure_ascii=False), encoding="utf-8")
+                                   "with_mic": "" if with_mic else None,
+                                   "board_window": board["hwnd"] if board else None,
+                                   "board_title": board["title"] if board else None,
+                                   "board_box": board["box"] if board else None}, ensure_ascii=False),
+                       encoding="utf-8")
     info = subprocess.STARTUPINFO()
     info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
     info.wShowWindow = 7                                  # minimised, not focused
@@ -127,6 +194,11 @@ def recorder_bar() -> None:
             level = state.get("level_dbfs")
             if level is not None:                         # moves every 10 s: the page is alive before the first notes
                 st.progress(sound_level(level), text="Sound level", width=220)
+            if state.get("board_state") is not None:          # only when the class started with the board on
+                on = not (STATE_DIR / f"{state['video_id']}.board_off").exists()
+                st.toggle("Read the board", value=on, key=f"board_live_{state['video_id']}",
+                          on_change=lambda vid=state["video_id"]: set_board(
+                              vid, st.session_state[f"board_live_{vid}"]))
             with st.container(key="act_stop", width="content"):
                 st.button("Stop class", type="primary", icon=":material/stop_circle:", on_click=stop,
                           args=(state["video_id"],), key="live_stop")
@@ -144,6 +216,7 @@ def join_form() -> None:
         st.error("The last live class did not start. Is EduStream running on this laptop (scripts\\start_all.ps1)? "
                  "The minimised 'edustream-live' console on the taskbar says why.")
     devices = audio_devices()
+    board = board_picker()
     with st.form("live_start", border=False):
         title = st.text_input("Title", placeholder="e.g. DBMS · Unit 3", max_chars=120)
         speakers = devices["speakers"]
@@ -158,7 +231,7 @@ def join_form() -> None:
                                        width="stretch", disabled=not speakers)
     if go:
         try:
-            start(title, device, with_mic)
+            start(title, device, with_mic, board)
             st.rerun(scope="app")
         except SystemExit as exc:                          # every partition busy (S1)
             st.error(str(exc))

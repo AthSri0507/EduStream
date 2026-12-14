@@ -30,6 +30,9 @@
 /*.doc
 /*.pdf
 /*.pptx
+# The agent performance report is a write-up too; its build scripts and metrics.json are versioned, and its
+# figures (*.png, below) are rebuilt by analysis/agent_report/figures.py
+/analysis/agent_report/*.pdf
 # Word/PowerPoint lock files
 ~$*
 
@@ -60,6 +63,9 @@
 /bench/results/replay_*/
 /bench/results/proto_v*/view_*.html
 
+
+# Board pictures of recorded lectures (docs/BOARD_DESIGN.md §8), served by the dashboard
+/dashboard/static/frames/
 
 # Local databases and Kafka Streams state
 *.db

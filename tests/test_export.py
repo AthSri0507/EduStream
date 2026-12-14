@@ -114,6 +114,9 @@ def test_formats_table_drives_the_download_buttons():
     for fmt, (ext, mime, build) in export.FORMATS.items():
         data = build(notebook(), "t")
         assert isinstance(data, bytes) and data and ext in ("md", "docx", "pdf")
+        # notebook_page.export_menu calls every format with (nb, title, include, board); Markdown used to raise.
+        for board in (True, False):
+            assert build(notebook(), "t", True, board), fmt
     assert export.file_stem("Python · Lecture 1 (Bell)") == "Python_Lecture_1_Bell"
 
 

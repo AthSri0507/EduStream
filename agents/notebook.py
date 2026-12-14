@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 
 from agents import study_notes as sn
 from agents.extractive import top_sentences
+from agents.mathtext import plain
 from agents.text import mmss
 
 LIVE_MAX_ELEMENTS = 2
@@ -30,6 +31,39 @@ LIVE_MAX_TOKENS = 1500
 LIVE_MODEL = os.environ.get("LLM_NOTES_LIVE_MODEL", "").strip() or "openai/gpt-oss-20b"
 LIVE_CONTEXT_WORDS = 250        # the live text so far, as plain prose, so the model continues instead of repeating
 KNOWN_SENTENCES = 200           # repeat check: the most recent sentences of the notes
+
+# The board (docs/BOARD_DESIGN.md §7). Board lines join the transcript as extra lines marked BOARD_TAG, placed right
+# after the speech of their 10 s slot (chunk_id slot + 0.5), so grounding, the value rule and the verifier treat what
+# was written exactly like what was said.
+BOARD_TAG = "(written on the board) "
+BOARD_MAX_CHARS = 1200          # about 300 tokens of board text per live update
+BOARD_NOTE = ("Lines marked (written on the board) are what the lecturer wrote on the shared screen, read by a "
+              "program. Trust them for symbols, numbers and formulas, and the speech for the "
+              "explanation. Write maths in plain text, as in the rest of the notes. A line marked [unclear] was not "
+              "readable: do not guess it.")
+
+
+def board_chunks(items: list[dict], max_chars: int | None = None) -> list[dict]:
+    """Board items ({slot, t, text}) as transcript-like lines. With a cap, the earliest items win, so a long page
+    does not push out the start of the span."""
+    out, used = [], 0
+    for item in sorted(items, key=lambda i: i["slot"]):
+        text = " ; ".join(line.strip() for line in plain(str(item.get("text") or ""), board=True).splitlines() if line.strip())
+        if not text:
+            continue
+        if max_chars is not None and used + len(text) > max_chars:
+            text = text[:max(0, max_chars - used)].rstrip()
+            if not text:
+                break
+        used += len(text)
+        out.append({"chunk_id": item["slot"] + 0.5, "start_time": float(item["t"]),
+                    "end_time": float(item["slot"] * 10 + 10), "text": BOARD_TAG + text, "board": True})
+    return out
+
+
+def with_board(chunks: list[dict], items: list[dict], max_chars: int | None = None) -> list[dict]:
+    """The transcript with board lines in time order (each after the speech of its slot)."""
+    return sorted(chunks + board_chunks(items, max_chars), key=lambda c: c["chunk_id"])
 
 
 # ----------------------------------------------------------------------------------------------- windows
@@ -167,6 +201,8 @@ class Memory:
         self.topics: list[dict] = []               # {n, title, start, end, question, elements}
         self.glossary: dict[str, dict] = {}        # lower-case term -> {term, definition, t, topic}
         self.info: list[dict] = []                 # course logistics, kept out of the notes
+        self.board: dict[int, dict] = {}           # slot -> board item used by a live update, since consolidated_to
+        self.board_used: set[int] = set()          # every slot already in a live update (skip on replay)
         self.consolidated_to = 0.0                 # S: everything before it is in topics
         self.passes = 0
         self.finished = False                      # the pass that reached the lecture's end is out
@@ -184,6 +220,10 @@ class Memory:
         for c in p["transcript"]:
             if c["start_time"] >= self.consolidated_to:
                 self.transcript.setdefault(c["chunk_id"], c)
+        for item in p.get("board") or []:
+            self.board_used.add(item["slot"])
+            if item["t"] >= self.consolidated_to:
+                self.board.setdefault(item["slot"], item)
         for el in p["elements"]:
             sn.fold_draft(self.drafts, el, k)
         if p.get("info"):
@@ -216,6 +256,7 @@ class Memory:
         self.consolidated_to = max(self.consolidated_to, float(p["media_end"]))
         self.drafts = [d for d in self.drafts if d["t"] >= self.consolidated_to]
         self.transcript = {cid: c for cid, c in self.transcript.items() if c["start_time"] >= self.consolidated_to}
+        self.board = {k: b for k, b in self.board.items() if b["t"] >= self.consolidated_to}
         self.passes = p["pass_index"] + 1
         self.finished = self.finished or bool(p["final"])
 
@@ -223,6 +264,10 @@ class Memory:
     def chunks(self, end: float) -> list[dict]:
         """The transcript from consolidated_to up to `end`, in order."""
         return [c for _, c in sorted(self.transcript.items()) if c["start_time"] < end]
+
+    def board_items(self, end: float) -> list[dict]:
+        """Board items used by the live updates, from consolidated_to up to `end` (consolidation input)."""
+        return [b for _, b in sorted(self.board.items()) if b["t"] < end]
 
     def sentences(self) -> list[str]:
         done = [s for t in self.topics for el in t["elements"] for s in sn.sentences_of(el)]
@@ -253,10 +298,12 @@ Return ONLY a JSON object: {{"elements": [ ... ], "info": null or {{"text": "...
 
 
 def live_user(memory: Memory, chunks: list[dict]) -> str:
+    """`chunks` may hold board lines (with_board); then the prompt says how to use them."""
     words = "\n".join(sn.text_of(el) for el in memory.drafts).split()
     so_far = ("… " if len(words) > LIVE_CONTEXT_WORDS else "") + " ".join(words[-LIVE_CONTEXT_WORDS:])
+    note = f"{BOARD_NOTE}\n" if any(c.get("board") for c in chunks) else ""
     return (f"{memory.index()}\n\nNotes so far (since {mmss(memory.consolidated_to)}):\n{so_far or '(none yet)'}\n\n"
-            f"Transcript, {mmss(chunks[0]['start_time'])}-{mmss(chunks[-1]['end_time'])}:\n"
+            f"{note}Transcript, {mmss(chunks[0]['start_time'])}-{mmss(chunks[-1]['end_time'])}:\n"
             f"{sn.transcript_block(chunks)}")
 
 
@@ -317,7 +364,8 @@ def extractive_live(memory: Memory, chunks: list[dict], update_index: int, flags
             "stats": {}}
 
 
-def build_update(held: Held, delta: dict, model: str | None, agent_ms: float, now_ms: int | None = None) -> dict:
+def build_update(held: Held, delta: dict, model: str | None, agent_ms: float, now_ms: int | None = None,
+                 board: list[dict] | None = None) -> dict:
     chunks = held.chunks()
     payload = {
         "schema": "notes.v3", "video_id": held.video_id, "update_index": held.update_index,
@@ -332,4 +380,6 @@ def build_update(held: Held, delta: dict, model: str | None, agent_ms: float, no
     session_start = next((w.session_start for w in held.windows if w.session_start is not None), None)
     if session_start is not None:
         payload["session_start"] = session_start
+    if board:
+        payload["board"] = [{k: b.get(k) for k in ("slot", "t", "page", "path", "text")} for b in board]
     return payload

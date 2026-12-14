@@ -1,0 +1,864 @@
+{
+  "checks": [
+    {
+      "name": "all records match the JSON Schemas",
+      "ok": true,
+      "detail": "715 records"
+    },
+    {
+      "name": "hypothesis_board_1210: flush forwarded once",
+      "ok": false,
+      "detail": "0 flush record(s) in transcriptions"
+    },
+    {
+      "name": "hypothesis_board_1210: complete",
+      "ok": false,
+      "detail": "0/405 chunks across 0 windows"
+    },
+    {
+      "name": "hypothesis_board_1210: each window emitted once",
+      "ok": true,
+      "detail": "0 distinct windows, 0 records"
+    },
+    {
+      "name": "hypothesis_board_1210: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "hypothesis_board_1210: last window closed by its own flush",
+      "ok": false,
+      "detail": "emitted None ms after the flush's event time"
+    },
+    {
+      "name": "hypothesis_board_1210: one notebook update per 90 s block, each once",
+      "ok": false,
+      "detail": "0/45 updates, 0 records"
+    },
+    {
+      "name": "hypothesis_board_1210: every window in exactly one update",
+      "ok": true,
+      "detail": "0 windows in updates, 0 windows emitted"
+    },
+    {
+      "name": "hypothesis_board_1210: consolidation passes 0..n-1, each once, back to back",
+      "ok": false,
+      "detail": "0 passes, 0 records: "
+    },
+    {
+      "name": "hypothesis_board_1210: finished once, by the last pass, covering all live notes",
+      "ok": false,
+      "detail": "0 final pass(es); notes reach 0 s, last cut 0 s"
+    },
+    {
+      "name": "hypothesis_board_1210: topics numbered 1..N",
+      "ok": true,
+      "detail": "0 topics"
+    },
+    {
+      "name": "hypothesis_board_1213: flush forwarded once",
+      "ok": true,
+      "detail": "1 flush record(s) in transcriptions"
+    },
+    {
+      "name": "hypothesis_board_1213: complete",
+      "ok": true,
+      "detail": "405/405 chunks across 135 windows"
+    },
+    {
+      "name": "hypothesis_board_1213: each window emitted once",
+      "ok": true,
+      "detail": "135 distinct windows, 135 records"
+    },
+    {
+      "name": "hypothesis_board_1213: never emitted before end + grace",
+      "ok": true,
+      "detail": "all on time"
+    },
+    {
+      "name": "hypothesis_board_1213: last window closed by its own flush",
+      "ok": true,
+      "detail": "emitted 10300 ms after the flush's event time"
+    },
+    {
+      "name": "hypothesis_board_1213: one notebook update per 90 s block, each once",
+      "ok": true,
+      "detail": "45/45 updates, 45 records"
+    },
+    {
+      "name": "hypothesis_board_1213: every window in exactly one update",
+      "ok": true,
+      "detail": "135 windows in updates, 135 windows emitted"
+    },
+    {
+      "name": "hypothesis_board_1213: consolidation passes 0..n-1, each once, back to back",
+      "ok": true,
+      "detail": "12 passes, 12 records: 0-360 fallback, 360-720 llm, 720-1080 llm, 1080-1440 llm, 1440-1800 llm, 1800-2160 llm, 2160-2520 llm, 2520-2880 llm, 2880-3240 llm, 3240-3600 fallback, 3600-3960 llm, 3960-4041 fallback"
+    },
+    {
+      "name": "hypothesis_board_1213: finished once, by the last pass, covering all live notes",
+      "ok": true,
+      "detail": "1 final pass(es); notes reach 4041 s, last cut 4041 s"
+    },
+    {
+      "name": "hypothesis_board_1213: topics numbered 1..N",
+      "ok": true,
+      "detail": "6 topics"
+    },
+    {
+      "name": "no LATE_DROP alerts",
+      "ok": true,
+      "detail": "0 LATE_DROP"
+    },
+    {
+      "name": "DLQ as expected",
+      "ok": true,
+      "detail": "0 DLQ record(s), expected 0"
+    },
+    {
+      "name": "db: chunks == distinct transcripts",
+      "ok": true,
+      "detail": "405 in SQLite, 405 in Kafka"
+    },
+    {
+      "name": "db: windows == topic windows (keys and content)",
+      "ok": true,
+      "detail": "135 in SQLite, 135 distinct in Kafka"
+    },
+    {
+      "name": "db: live updates == topic updates, with all their drafts",
+      "ok": true,
+      "detail": "45 updates and 35 drafts in SQLite, 45 distinct updates in Kafka"
+    },
+    {
+      "name": "db: passes == topic passes, with all their topics and elements",
+      "ok": true,
+      "detail": "12 passes, 6 topics, 36 elements in SQLite"
+    },
+    {
+      "name": "db: no draft left in the search index of a finished lecture",
+      "ok": true,
+      "detail": "0 draft rows"
+    },
+    {
+      "name": "db: alerts == distinct topic alerts",
+      "ok": true,
+      "detail": "117 in SQLite"
+    }
+  ],
+  "lectures": {
+    "hypothesis_board_1210": {
+      "partition": 1,
+      "chunks_sent": 405,
+      "windows": 0,
+      "last_window_emitted_after_flush_ms": null,
+      "updates": {},
+      "passes": {}
+    },
+    "hypothesis_board_1213": {
+      "partition": 2,
+      "chunks_sent": 405,
+      "windows": 135,
+      "last_window_emitted_after_flush_ms": 10300,
+      "updates": {
+        "llm": 45
+      },
+      "passes": {
+        "fallback": 3,
+        "llm": 9
+      }
+    }
+  },
+  "notebooks": {
+    "hypothesis_board_1210": {
+      "topics": {},
+      "live": []
+    },
+    "hypothesis_board_1213": {
+      "topics": {
+        "1": {
+          "title": "Hypothesis testing: errors and significance",
+          "elements": [
+            [
+              "para",
+              410.0,
+              "Hypothesis recap. A hypothesis is a statement about a population parameter that is tested using sample data. The null hypothesis H\u2080 is expressed with inequality symbols such as \u2264, \u2265, or =, while the alternative hypothesis H\u2090 uses only \u2260, <, or > and never contains an equals sign"
+            ],
+            [
+              "para",
+              596.0,
+              "Type I error. A Type I error occurs when we reject H\u2080 even though H\u2080 is true"
+            ],
+            [
+              "para",
+              634.0,
+              "Type II error. A Type II error occurs when we fail to reject H\u2080 while H\u2080 is actually false"
+            ],
+            [
+              "para",
+              712.0,
+              "Level of significance. The level of significance \u03b1 is defined as the maximum probability of committing a Type I error, i.e., the largest acceptable chance of rejecting a true null hypothesis"
+            ],
+            [
+              "para",
+              760.0,
+              "Alpha and confidence level. In practice we set \u03b1 = 0.05 for a 95 % confidence level or \u03b1 = 0.01 for a 99 % confidence level. The confidence level is the complement of \u03b1, so a 0.05 significance level corresponds to 95 % confidence"
+            ],
+            [
+              "para",
+              984.0,
+              "Sampling distribution under H\u2080. Under a given null hypothesis we assume the sampling distribution of the test statistic S is normal with mean \u03bc_S and standard deviation \u03c3_S. This normal model is used to determine how extreme observed values of S are relative to H\u2080"
+            ],
+            [
+              "para",
+              1060.0,
+              "Two\u2011tail test. A two\u2011tail test rejects the null hypothesis when the observed statistic S is either too large or too small, i.e., when S falls in either tail of the standard normal curve. The rejection regions are symmetric about zero and correspond to the chosen \u03b1 level"
+            ]
+          ],
+          "question": {
+            "q": "What does the level of significance represent in hypothesis testing?",
+            "answer": "The maximum probability of committing a Type\u202fI error (rejecting a true null hypothesis)."
+          },
+          "end": 1080.0
+        },
+        "2": {
+          "title": "z\u2011score, standard normal, and critical region",
+          "elements": [
+            [
+              "para",
+              1080.0,
+              "z\u2011score definition. The z\u2011score is the sample statistic minus the population mean, divided by the population standard deviation: \\bar{z}= (S-\\mu_S)/\\sigma_S. It follows a standard normal distribution with mean 0 and variance 1, which lets us compare the observed statistic to the sampling distribution"
+            ],
+            [
+              "para",
+              1150.0,
+              "critical region. The critical region consists of z\u2011values that lie outside the central 95 % area of the standard normal distribution, i.e., beyond \u00b11.96. If the computed z\u2011value falls in this region, the null hypothesis is rejected at \\alpha=0.05"
+            ],
+            [
+              "para",
+              1308.0,
+              "Decision rule design. The first step is to design a decision rule for testing whether a coin is fair based on a sample of 64 tosses. The rule specifies the critical region in terms of the sample proportion or z\u2011score, and it is determined by the chosen level of significance, such as 0.05 or 0.01"
+            ],
+            [
+              "para",
+              1330.0,
+              "Standard normal curve. To construct the decision rule, one draws the standard normal curve and identifies the critical values that delimit the rejection region. This visual step helps determine whether the observed statistic falls in the critical region"
+            ],
+            [
+              "para",
+              1372.0,
+              "Decision rule. The decision rule rejects the null hypothesis that the coin is fair when the sample proportion of heads lies outside the interval defined by the critical z\u2011values \u00b11.96. The rule is applied at the 0.05 significance level, giving a 95% confidence that the null is not rejected by chance"
+            ],
+            [
+              "para",
+              1514.0,
+              "Mean and standard deviation. For 64 tosses of a fair coin the mean number of heads is \u03bc = np = 64\u00b70.5 = 32. The standard deviation is \u03c3 = \u221a(npq) = \u221a(64\u00b70.5\u00b70.5) = 4"
+            ],
+            [
+              "para",
+              1514.0,
+              "Z\u2011score formula. The z\u2011score for an observed count x is z = (x\u2011\u03bc)/\u03c3, which here becomes z = (x\u201132)/4"
+            ],
+            [
+              "example",
+              1700.0,
+              "Example (Finding critical counts): Determine the smallest and largest numbers of heads that keep the z\u2011score inside the acceptance region [-1.96,1.96]. Steps: Set (x\u201132)/4 = 1.96 and solve for x: x = 1.96\u00b74 + 32 \u2248 39.84.; Round to the nearest integers because the count must be whole: lower critical value 25, upper critical value 40.."
+            ],
+            [
+              "para",
+              1766.0,
+              "Decision rule. Reject the null hypothesis H\u2080 that the coin is fair if the observed number of heads is less than 25 or greater than 40; otherwise accept H\u2080"
+            ]
+          ],
+          "question": {
+            "q": "What z\u2011values define the 95\u202f% central area of the standard normal distribution?",
+            "answer": "-1.96 and 1.96"
+          },
+          "end": 1800.0
+        },
+        "3": {
+          "title": "Confidence interval for a population mean",
+          "elements": [
+            [
+              "para",
+              1800.0,
+              "Confidence interval method. The confidence interval for a mean can be written as mean plus or minus 1.19 times sigma over the square root of sample size"
+            ],
+            [
+              "para",
+              1910.0,
+              "Effect of significance level. If the level of significance is decreased, the confidence interval widens because a larger error margin is allowed"
+            ],
+            [
+              "example",
+              1972.0,
+              "Example (95% confidence interval using z\u2011score): For a two\u2011tail test with \u03b1=0.05 the critical z\u2011value is 1.96. Solving (x\u201132)/4=1.96 gives x=39.84 and solving (x\u201132)/4=\u20111.96 gives x=24.16. Steps: \\bar{z}=1.96 \\Rightarrow (x-32)/4=1.96 \\Rightarrow x=(1.96)4+32=39.84."
+            ],
+            [
+              "para",
+              2094.0,
+              "Problem description. A potato\u2011wafer company packages bags labeled 454 g, but the actual net weight varies slightly from bag to bag. The company claims that the mean net weight is 454 g"
+            ]
+          ],
+          "question": {
+            "q": "What critical z\u2011value corresponds to a 95% confidence level?",
+            "answer": "1.96"
+          },
+          "end": 2160.0
+        },
+        "4": {
+          "title": "Hypothesis test for the packaging machine",
+          "elements": [
+            [
+              "para",
+              2206.0,
+              "Problem context. The quality assurance team checks whether the packaging machine produces bags whose mean net weight equals the claimed 454 g"
+            ],
+            [
+              "para",
+              2350.0,
+              "Null and alternative hypotheses. The null hypothesis states that the population mean \u03bc equals 454 g (H\u2080: \u03bc = 454). The alternative hypothesis states that the mean differs from 454 g (H\u2090: \u03bc \u2260 454), making the test two\u2011tailed"
+            ],
+            [
+              "para",
+              2460.0,
+              "Critical region and decision rule. For a two\u2011tailed test the critical region consists of two tails of the standard normal distribution. Reject H\u2080 if the test statistic z is less than the lower critical value z_{c1} or greater than the upper critical value z_{c2}; otherwise do not reject H\u2080"
+            ],
+            [
+              "para",
+              2716.0,
+              "Test setup. A 95% confidence level test is used to examine whether eating walnuts makes a child smarter. A random sample of 12 children ate walnuts for a year and then took an IQ test"
+            ],
+            [
+              "para",
+              2716.0,
+              "Walnut IQ study. The scores were 116, 111, 101, 119, 100, 95, 105, 120, 102, 100, 110, 93"
+            ]
+          ],
+          "question": {
+            "q": "What are the null and alternative hypotheses for the packaging\u2011machine test, and what type of test is it?",
+            "answer": "H\u2080:\u202f\u03bc\u202f=\u202f454\u202fg, H\u2090:\u202f\u03bc\u202f\u2260\u202f454\u202fg; it is a two\u2011tailed test."
+          },
+          "end": 2880.0
+        },
+        "5": {
+          "title": "One\u2011sample t\u2011test for unknown population standard deviation",
+          "elements": [
+            [
+              "para",
+              3000.0,
+              "Appropriate test. Because the population standard deviation is not given, the appropriate test is the Student t\u2011test. The null hypothesis is \u03bc = 100 and the alternative hypothesis is \u03bc > 100"
+            ],
+            [
+              "para",
+              3040.0,
+              "Sample mean. The sample of 12 IQ scores has a mean \\(\\bar{x}=106\\). This value will be used in the test statistic"
+            ],
+            [
+              "para",
+              3060.0,
+              "Standard deviation of the mean. The standard deviation of the sample mean is the square root of that variance, \\(\\sigma_{\\bar{x}}=\\sqrt{\\sigma_{\\bar{x}}^{2}}\\)"
+            ],
+            [
+              "example",
+              3210.0,
+              "Example (Compute the test statistic):  Steps: Calculate the standard error \\(SE = \\sigma_{\\bar{x}}\\).; Form the test statistic \\(t = (\\bar{x}-\\mu_0)/SE\\).; Find the critical t value with df = n\u20111 = 11 for a one\u2011tailed 5% test.; If \\(t\\) exceeds the critical value, reject \\(H_0\\); otherwise fail to reject.."
+            ],
+            [
+              "para",
+              3180.0,
+              "Use the t\u2011distribution whenever the population standard deviation is unknown and the sample size is small."
+            ],
+            [
+              "para",
+              3190.0,
+              "Sample variance of the mean. The variance of the sample mean is computed as the sum of squared deviations from the mean divided by \\(n-1\\): \\(\\sigma_{\\bar{x}}^{2}=\\frac{(116-106)^{2}+(111-106)^{2}+\\cdots+(93-106)^{2}}{n-1}\\)"
+            ]
+          ],
+          "question": {
+            "q": "What test should be used when the population standard deviation is unknown and the sample size is small?",
+            "answer": "The Student t\u2011test."
+          },
+          "end": 3240.0
+        },
+        "6": {
+          "title": "Standard error calculation",
+          "elements": [
+            [
+              "para",
+              3342.0,
+              "Standard error calculation. The t\u2011statistic is then $t = rac{mu_{\bar{x}} - mu}{sigma_{\bar{x}}/sqrt{n}} = rac{106-100}{9.1/sqrt{12}}$"
+            ],
+            [
+              "para",
+              3744.0,
+              "critical value. With 11 degrees of freedom the critical t value for a one\u2011tailed test at the 0.05 level of significance is 1.796. The rejection region is t > 1.796"
+            ],
+            [
+              "para",
+              3856.0,
+              "t\u2011statistic. The sample mean is 106, the hypothesised population mean is 100, the sample standard deviation is 9.1 and the sample size is 12. The t\u2011statistic is computed as t = (106\u2011100)/(9.1/\u221a12), which equals approximately 2.28"
+            ],
+            [
+              "para",
+              3880.0,
+              "decision. Because the calculated t\u2011statistic (2.28) exceeds the critical value (1.796), we reject the null hypothesis that \u03bc = 100 and conclude that eating walnuts appears to increase IQ"
+            ],
+            [
+              "example",
+              3856.0,
+              "Example (t\u2011test for walnut study): Sample: n=12, \\bar{x}=106, s=9.1; hypothesised mean \u03bc0=100; \u03b1=0.05, df=11. Steps: Find critical t from table: t_{0.05,11}=1.796.; Since 2.28 > 1.796, reject H0.."
+            ]
+          ],
+          "question": {
+            "q": "What is the critical t value for a one\u2011tailed test with \u03b1=0.05 and 11 degrees of freedom?",
+            "answer": "1.796"
+          },
+          "end": 4040.725
+        }
+      },
+      "live": [
+        {
+          "update": 0,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 1,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 2,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 3,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 4,
+          "generator": "llm",
+          "elements": [
+            [
+              "u4e0",
+              null,
+              "Hypothesis recap. Recall the definition of a hypothesis: a statement about a population parameter that you test using sample data"
+            ]
+          ]
+        },
+        {
+          "update": 5,
+          "generator": "llm",
+          "elements": [
+            [
+              "u5e0",
+              null,
+              "Null and alternative. The null hypothesis is written with inequality symbols such as \u2264 or \u2265, while the alternative hypothesis uses \u2260, <, or > and never contains an equals sign"
+            ]
+          ]
+        },
+        {
+          "update": 6,
+          "generator": "llm",
+          "elements": [
+            [
+              "u6e0",
+              null,
+              "Type I and II Errors. A Type I error occurs when the null hypothesis is rejected while it is actually true"
+            ],
+            [
+              "u6e1",
+              null,
+              "Error Conditions. Rejecting H\u2080 when it is true is a Type I error; failing to reject H\u2080 when it is false is a Type II error"
+            ]
+          ]
+        },
+        {
+          "update": 7,
+          "generator": "llm",
+          "elements": [
+            [
+              "u7e0",
+              null,
+              "Level of Significance. The level of significance is defined as the maximum probability of committing a Type I error, i.e. rejecting the null hypothesis when it is true"
+            ]
+          ]
+        },
+        {
+          "update": 8,
+          "generator": "llm",
+          "elements": [
+            [
+              "u8e0",
+              null,
+              "Alpha and Confidence. In practice we set \u03b1 = 0.05 for a 95 % confidence level or \u03b1 = 0.01 for a 99 % confidence level"
+            ]
+          ]
+        },
+        {
+          "update": 9,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 10,
+          "generator": "llm",
+          "elements": [
+            [
+              "u10e0",
+              null,
+              "Sampling distribution. Under a given hypothesis, the sampling distribution of a test statistic is assumed to be normal with mean \u03bc_S and standard deviation \u03c3_S"
+            ]
+          ]
+        },
+        {
+          "update": 11,
+          "generator": "llm",
+          "elements": [
+            [
+              "u11e0",
+              null,
+              "Two\u2011tail test. A two\u2011tail test rejects the null hypothesis when the test statistic S is either too large or too small. The rejection region lies in both tails of the normal distribution"
+            ]
+          ]
+        },
+        {
+          "update": 12,
+          "generator": "llm",
+          "elements": [
+            [
+              "u12e0",
+              null,
+              "z\u2011score definition. The z\u2011score is the sample statistic minus the population mean, divided by the population standard deviation: $\bar{z}= rac{S-mu_S}{sigma_S}$. It follows a standard normal distribution with mean 0 and variance 1. This allows us to compare the observed statistic to the sampling distribution"
+            ],
+            [
+              "u12e1",
+              null,
+              "critical region. If the computed z\u2011value lies outside this interval, the null hypothesis is rejected"
+            ]
+          ]
+        },
+        {
+          "update": 13,
+          "generator": "llm",
+          "elements": [
+            [
+              "u13e0",
+              null,
+              "Critical region definition. The critical region is the set of z\u2011values that lie outside the 95% central area of the standard normal distribution, i.e. beyond \u00b11.96. If the computed z\u2011value falls in this region, the null hypothesis is rejected at \u03b1=0.05"
+            ]
+          ]
+        },
+        {
+          "update": 14,
+          "generator": "llm",
+          "elements": [
+            [
+              "u14e0",
+              null,
+              "Decision rule design. The first step is to design a decision rule for testing whether a coin is fair based on a sample of 64 tosses. The rule specifies the critical region in terms of the sample proportion or z\u2011score, and it is determined by the chosen level of significance, such as 0.05 or 0.01"
+            ],
+            [
+              "u14e1",
+              null,
+              "Standard normal curve. To construct the decision rule, one draws the standard normal curve and identifies the critical values that delimit the rejection region. This visual step helps determine whether the observed statistic falls in the critical region"
+            ]
+          ]
+        },
+        {
+          "update": 15,
+          "generator": "llm",
+          "elements": [
+            [
+              "u15e0",
+              null,
+              "Decision rule. The decision rule rejects the null hypothesis that the coin is fair when the sample proportion of heads lies outside the interval defined by the critical z\u2011values \u00b11.96. The rule is applied at the 0.05 significance level, giving a 95% confidence that the null is not rejected by chance"
+            ]
+          ]
+        },
+        {
+          "update": 16,
+          "generator": "llm",
+          "elements": [
+            [
+              "u16e0",
+              null,
+              "Mean and Standard Deviation. The mean of the number of heads in 64 tosses is \u03bc = np = 64 \u00d7 0.5 = 32"
+            ]
+          ]
+        },
+        {
+          "update": 17,
+          "generator": "llm",
+          "elements": [
+            [
+              "u17e0",
+              null,
+              "Z\u2011score calculation. The z\u2011score is defined as $z = (x-mu)/sigma$, where $mu = np = 32$ and $sigma = sqrt{npq} = 4$"
+            ],
+            [
+              "u17e1",
+              null,
+              "Decision rule. Accept the null hypothesis $H_0$ that the coin is fair if the computed z lies within the acceptance region $mathcal{B}(-1.96,1.96)$; otherwise reject $H_0$"
+            ]
+          ]
+        },
+        {
+          "update": 18,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 19,
+          "generator": "llm",
+          "elements": [
+            [
+              "u19e0",
+              null,
+              "Decision boundaries. Solving (x-32)/4=\u00b11.96 gives x\u224824.16 and x\u224839.84. Since the number of heads must be an integer, we round to the nearest integer: reject H_0 if the count is less than 25 or greater than 40, and accept H_0 if it lies between 25 and 39 inclusive"
+            ]
+          ]
+        },
+        {
+          "update": 20,
+          "generator": "llm",
+          "elements": [
+            [
+              "u20e0",
+              null,
+              "Confidence interval method. The confidence interval for a mean can be written as mean plus or minus 1.19 times sigma over the square root of sample size"
+            ]
+          ]
+        },
+        {
+          "update": 21,
+          "generator": "llm",
+          "elements": [
+            [
+              "u21e0",
+              null,
+              "Example (z\u2011score bounds for 95% CI): Using \u03b1=0.05, the critical z is 1.96. Solving \u03c1=(x-32)/4=1.96 gives x=39.84; solving for -1.96 gives x=24.16, as written on the board. Code: \\bar{z} = 1.96 \\Rightarrow \\frac{x - 32}{4} = 1.96 \\Rightarrow x = (1.96)4 + 32 = 39.84 ; \\bar{z} = -1.96 \\Rightarrow \\frac{x - 32}{4} = -1.96 \\Rightarrow x = 24.16."
+            ]
+          ]
+        },
+        {
+          "update": 22,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 23,
+          "generator": "llm",
+          "elements": [
+            [
+              "u23e0",
+              null,
+              "Potato wafer weight. A potato wafer company produces 454\u2011g bags, but the actual net weight deviates slightly from 454 g and varies from bag to bag. The company insists that the mean net weight is 454 g"
+            ]
+          ]
+        },
+        {
+          "update": 24,
+          "generator": "llm",
+          "elements": [
+            [
+              "u24e0",
+              null,
+              "Hypothesis test example. The QA team performs a hypothesis test to decide whether the packaging machine works properly"
+            ]
+          ]
+        },
+        {
+          "update": 25,
+          "generator": "llm",
+          "elements": [
+            [
+              "u25e0",
+              null,
+              "Hypothesis specification. The null hypothesis is that the mean net weight equals 454 g, written as H0: \u03bc = 454. The alternative hypothesis is that the mean is not 454, written as Ha: \u03bc \u2260 454. The test is two\u2011tailed because the company wants to detect deviations in either direction"
+            ]
+          ]
+        },
+        {
+          "update": 26,
+          "generator": "llm",
+          "elements": [
+            [
+              "u26e0",
+              null,
+              "Critical region. The procedure involves drawing the critical region and then determining whether the test statistic falls inside it to decide on rejecting or not rejecting the null hypothesis"
+            ]
+          ]
+        },
+        {
+          "update": 27,
+          "generator": "llm",
+          "elements": [
+            [
+              "u27e0",
+              null,
+              "Hypothesis test procedure. State the null hypothesis H0 and the alternative hypothesis Ha, then classify the test as two\u2011tailed. Draw the critical region on the z\u2011distribution and reject H0 if the test statistic z falls below the lower critical value zc1 or above the upper critical value zc2"
+            ],
+            [
+              "u27e1",
+              null,
+              "Decision rule. If z is less than zc1, reject H0. If z is greater than zc2, reject H0. Otherwise, do not reject H0"
+            ]
+          ]
+        },
+        {
+          "update": 28,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 29,
+          "generator": "llm",
+          "elements": [
+            [
+              "u29e0",
+              null,
+              "Hypothesis test example. A 95% confidence level test was set up to see if eating walnuts makes a kid smarter. A random sample of 12 kids ate walnuts for a year and then took an IQ test"
+            ]
+          ]
+        },
+        {
+          "update": 30,
+          "generator": "llm",
+          "elements": [
+            [
+              "u30e0",
+              null,
+              "Walnut IQ study. The scores were 116, 111, 101, 119, 100, 95, 105, 120, 102, 100, 110, 93. The hypotheses were to be tested and the test statistic reported"
+            ]
+          ]
+        },
+        {
+          "update": 31,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 32,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 33,
+          "generator": "llm",
+          "elements": [
+            [
+              "u33e0",
+              null,
+              "t\u2011test for unknown \u03c3. Because the population standard deviation is not given, the appropriate test is the Student t\u2011test. The null hypothesis is \u03bc=100 and the alternative is \u03bc>100. The sample mean calculated from the IQ scores is 106, which will be used to compute the test statistic"
+            ]
+          ]
+        },
+        {
+          "update": 34,
+          "generator": "llm",
+          "elements": [
+            [
+              "u34e0",
+              null,
+              "Standard deviation of sample mean. The standard deviation of the sample mean is calculated as the square root of the sum of squared deviations from the mean, divided by the sample size minus one, and then divided by the square root of the sample size"
+            ]
+          ]
+        },
+        {
+          "update": 35,
+          "generator": "llm",
+          "elements": [
+            [
+              "u35e0",
+              null,
+              "Sample variance of the mean. The sample variance of the mean is \u03c3\u0304x^2 = [(116-106)^2 + (111-106)^2 + \u2026 + (93-106)^2]/(n-1) = (12-1)/11. The standard deviation of the mean is the square root of this value, \u03c3\u0304x = sqrt(\u03c3\u0304x^2)"
+            ]
+          ]
+        },
+        {
+          "update": 36,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 37,
+          "generator": "llm",
+          "elements": [
+            [
+              "u37e0",
+              null,
+              "Standard error calculation. The t\u2011statistic is then $t = rac{mu_{\bar{x}} - mu}{sigma_{\bar{x}}/sqrt{n}} = rac{106-100}{9.1/sqrt{12}}$"
+            ]
+          ]
+        },
+        {
+          "update": 38,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 39,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 40,
+          "generator": "llm",
+          "elements": [
+            [
+              "u40e0",
+              null,
+              "t\u2011statistic calculation. The sample mean is 106, the hypothesised mean is 100, the sample standard deviation is 9.1 and the sample size is 12. The t\u2011statistic is computed as $t= rac{106-100}{9.1/sqrt{12}}$, which equals approximately 2.28. The degrees of freedom are 11, so the critical t value at the 0.05 level of significance is 1.796"
+            ]
+          ]
+        },
+        {
+          "update": 41,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 42,
+          "generator": "llm",
+          "elements": []
+        },
+        {
+          "update": 43,
+          "generator": "llm",
+          "elements": [
+            [
+              "u43e0",
+              null,
+              "Null hypothesis definition. The null hypothesis states that the population mean equals 100, i.e. \u03bc = 100, meaning that eating walnuts has no effect on IQ. This is the hypothesis we test against the alternative that \u03bc > 100"
+            ],
+            [
+              "u43e1",
+              null,
+              "Conclusion from t\u2011test. The data provide evidence that eating walnuts increases IQ"
+            ]
+          ]
+        },
+        {
+          "update": 44,
+          "generator": "llm",
+          "elements": []
+        }
+      ]
+    }
+  },
+  "alerts_by_type": {
+    "LOW_ASR_SCORE": 63,
+    "SILENCE": 54
+  },
+  "counts": {
+    "transcriptions": 406,
+    "window_summaries": 135,
+    "final_notes": 57,
+    "alerts": 117,
+    "dlq": 0
+  }
+}

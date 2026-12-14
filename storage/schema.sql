@@ -150,3 +150,28 @@ CREATE VIEW IF NOT EXISTS notes_latest AS
 CREATE VIEW IF NOT EXISTS window_latest AS
   SELECT w.* FROM window_stats w WHERE w.revision =
     (SELECT MAX(v.revision) FROM window_stats v WHERE v.video_id = w.video_id AND v.window_start = w.window_start);
+
+-- The board (docs/BOARD_DESIGN.md §5): frames from board_frames (frame.v1), what was read from board_text (board.v1).
+-- First writer wins on (video_id, slot). Pictures live on disk (data/frames/<video_id>/<slot>.webp); only the path
+-- and its SHA-256 are stored. After the lecture a board.v1 "pictures" record marks the final pictures (final = 1);
+-- the other keyframes' files are deleted then (final = 0).
+CREATE TABLE IF NOT EXISTS frames (
+  video_id TEXT, slot INTEGER, t REAL, state TEXT, page INTEGER, path TEXT, sha256 TEXT, width INTEGER,
+  height INTEGER, changed REAL, forced INTEGER, event_ts INTEGER, sink_ts INTEGER,
+  PRIMARY KEY (video_id, slot)
+);
+
+CREATE TABLE IF NOT EXISTS board (
+  video_id TEXT, slot INTEGER, t REAL, page INTEGER, path TEXT, text TEXT, new_text TEXT, reader TEXT, reason TEXT,
+  read_ms REAL, final INTEGER, created_ts INTEGER, sink_ts INTEGER,
+  PRIMARY KEY (video_id, slot)
+);
+
+-- What was written, searchable by the Lecture Assistant (BM25): the new lines of each reading.
+CREATE VIRTUAL TABLE IF NOT EXISTS board_fts USING fts5(
+  video_id UNINDEXED, slot UNINDEXED, t UNINDEXED, body
+);
+
+CREATE TABLE IF NOT EXISTS board_lectures (
+  video_id TEXT PRIMARY KEY, last_slot INTEGER, frames_flushed_ts INTEGER, pictures_ts INTEGER, final_slots TEXT
+);

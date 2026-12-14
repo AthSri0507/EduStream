@@ -4,6 +4,8 @@ The stored 10 s pieces of speech are joined into paragraphs (a new one at the fi
 70 s, and at a silence), set under the notes' topic titles. Nothing is reworded: pieces EduStream was unsure of are
 faded. Silences are not marked (owner, 9 Dec: the markers read as lost text); they only start a new paragraph. Its own 2 s fragment (the fragment rule): it never shares one with the notes or the
 assistant. A time chip in the notes scrolls this panel to that moment (the page script in status.py).
+With the board on (docs/BOARD_DESIGN.md), the board pictures sit between the paragraphs at their time, small; a
+click opens the full picture.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ import sqlite3
 import streamlit as st
 
 from agents.text import mmss
+from dashboard import board_view
 from dashboard import notebook_html as nbh
 from dashboard.shared import mode
 from storage.db import connect_readonly, db_path
@@ -107,11 +110,15 @@ def _highlight(text: str, find: str) -> str:
     return "".join(out) + nbh.e(text[last:])
 
 
-def body_html(items: list[dict], topics: list[dict], find: str = "", live: bool = False) -> tuple[str, int]:
-    """The panel's text and the number of places find matched."""
+def body_html(items: list[dict], topics: list[dict], find: str = "", live: bool = False,
+              pics: list[dict] | None = None) -> tuple[str, int]:
+    """The panel's text and the number of places find matched; board pictures before the paragraph after them."""
     find = find.strip()
     out, last, hits = [], object(), 0
+    pics = list(pics or [])
     for p in paragraphs(items, topics):
+        while pics and pics[0]["t"] < p["start"]:
+            out.append(nbh.board_figure_html(pics.pop(0), small=True))
         sec = section_of(p["start"], topics)
         if sec is not None and sec[0] != last:
             last = sec[0]
@@ -126,6 +133,7 @@ def body_html(items: list[dict], topics: list[dict], find: str = "", live: bool 
                          if score is not None and score < UNSURE_BELOW else h)
         out.append(f'<div class="para" data-start="{p["start"]:.0f}" data-end="{p["end"]:.0f}">'
                    f'<span class="ts">{mmss(p["start"])}</span><p>{" ".join(words)}</p></div>')
+    out += [nbh.board_figure_html(pic, small=True) for pic in pics]
     if not out:
         out.append('<p class="pending">What the lecturer says appears here about 10 seconds after they say it.</p>')
     return f'<div class="wfw" data-find="{html.escape(find)}">{"".join(out)}</div>', hits
@@ -144,13 +152,13 @@ def plain_text(title: str, items: list[dict], topics: list[dict]) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
-def _load(video_id: str) -> tuple[list[dict], list[dict], bool, str]:
+def _load(video_id: str) -> tuple[list[dict], list[dict], bool, str, list[dict]]:
     conn = connect_readonly(db_path())
     try:
         row = conn.execute("SELECT COALESCE(title, video_id), flushed_ts FROM lectures WHERE video_id = ?",
                            (video_id,)).fetchone()
         return pieces(conn, video_id), topic_spans(conn, video_id), bool(row and row[1] is None), \
-            (row[0] if row else video_id)
+            (row[0] if row else video_id), board_view.pictures(conn, video_id)
     finally:
         conn.close()
 
@@ -158,7 +166,7 @@ def _load(video_id: str) -> tuple[list[dict], list[dict], bool, str]:
 @st.fragment(run_every="2s")
 def panel(video_id: str) -> None:
     try:
-        items, topics, live, title = _load(video_id)
+        items, topics, live, title, pics = _load(video_id)
     except sqlite3.Error:
         return
     with st.container(key="wfw_card", border=True):
@@ -173,7 +181,7 @@ def panel(video_id: str) -> None:
                                file_name=f"{re.sub(r'[^A-Za-z0-9]+', '_', title).strip('_')}_word_for_word.txt",
                                mime="text/plain", key=f"wfw_dl_{video_id}", on_click="ignore",
                                icon=":material/download:", disabled=not items)
-        body, hits = body_html(items, topics, find or "", live)
+        body, hits = body_html(items, topics, find or "", live, pics)
         if (find or "").strip():
             st.caption(f"Found in {hits} place{'s' if hits != 1 else ''}." if hits else "Not found.")
         with st.container(key="wfw_text", height=HEIGHT_PX, border=False, autoscroll=bool(follow and not find)):

@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 
 import requests
 
+from agents.mathtext import plain_reply, protect
 from common.config import ROOT
 
 TIMEOUT_S = 15
@@ -224,7 +225,7 @@ class Client:
             return Result(False, reason=f"HTTP {r.status_code}", latency_s=latency, retry_after=retry)
         try:
             payload = r.json()
-            data = json.loads(payload["choices"][0]["message"].get("content") or "")
+            data = plain_reply(json.loads(protect(payload["choices"][0]["message"].get("content") or "")))
         except (ValueError, KeyError, IndexError, TypeError):
             return Result(False, reason="invalid_json", latency_s=latency)
         if not isinstance(data, dict):

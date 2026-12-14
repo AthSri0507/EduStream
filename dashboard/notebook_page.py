@@ -146,22 +146,25 @@ def addition_buttons(video_id: str, items: list[dict]) -> None:
 def export_menu(video_id: str, title: str) -> None:
     """One "Export notes" menu: Markdown, Word and PDF. Each file is built when its button is clicked (a callable),
     from the notebook as it is at that moment; "Include my additions" (§13.7) adds the student's."""
-    def build(fmt: str, include: bool):
+    def build(fmt: str, include: bool, board: bool):
         def make() -> bytes:
             conn = connect_readonly(db_path())
             try:
                 nb = queries.notebook(conn, video_id, SETTINGS.note_update_s)
             finally:
                 conn.close()
-            return export.FORMATS[fmt][2](nb, title, include)
+            return export.FORMATS[fmt][2](nb, title, include, board)
         return make
 
     with st.popover("Export notes", icon=":material/download:"):
         include = st.session_state.get(f"dl_mine_{video_id}", True)
+        board = st.session_state.get(f"dl_board_{video_id}", True)
         for fmt, (ext, mime, _) in export.FORMATS.items():
-            st.download_button(fmt, build(fmt, include), file_name=f"{export.file_stem(title)}_notes.{ext}",
+            st.download_button(fmt, build(fmt, include, board), file_name=f"{export.file_stem(title)}_notes.{ext}",
                                mime=mime, key=f"dl_{fmt}_{video_id}", on_click="ignore", width="stretch")
         st.checkbox("Include my additions", value=True, key=f"dl_mine_{video_id}")
+        if has_board(video_id):
+            st.checkbox("Include board pictures", value=True, key=f"dl_board_{video_id}")
 
 
 def lectures() -> pd.DataFrame:
@@ -175,6 +178,19 @@ def lectures() -> pd.DataFrame:
             conn.close()
     except sqlite3.Error:
         return pd.DataFrame()
+
+
+def has_board(video_id: str) -> bool:
+    """Whether this lecture has board pictures (docs/BOARD_DESIGN.md)."""
+    try:
+        conn = connect_readonly(db_path())
+        try:
+            return bool(conn.execute("SELECT EXISTS(SELECT 1 FROM board WHERE video_id = ? AND path IS NOT NULL)",
+                                     (video_id,)).fetchone()[0])
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return False
 
 
 def has_notes(video_id: str) -> bool:

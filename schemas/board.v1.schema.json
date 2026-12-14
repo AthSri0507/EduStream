@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "board.v1",
+  "title": "What the board said in one slot, or a lecture's final pictures (topic board_text, docs/BOARD_DESIGN.md §5-6)",
+  "type": "object",
+  "required": ["schema", "type", "video_id", "created_ts"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "board.v1"},
+    "type": {"enum": ["slot", "pictures"]},
+    "video_id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"},
+    "slot": {"type": "integer", "minimum": 0},
+    "t": {"type": "number", "minimum": 0},
+    "page": {"type": ["integer", "null"], "minimum": 1},
+    "path": {"type": ["string", "null"]},
+    "text": {"type": "string", "description": "the whole page as read: text as written, maths in LaTeX"},
+    "new_text": {"type": "string", "description": "lines not in the previous reading of this page"},
+    "reader": {"type": "string", "description": "the vision model, or none"},
+    "reason": {"type": ["string", "null"],
+               "enum": [null, "same", "off", "hidden", "minimised", "closed", "not_board", "reader_down", "empty",
+                        "skipped_superseded", "missing_file"]},
+    "read_ms": {"type": "number", "minimum": 0},
+    "last_slot": {"type": "integer", "minimum": -1, "description": "pictures: the lecture's last slot"},
+    "final_slots": {"type": "array", "items": {"type": "integer", "minimum": 0},
+                    "description": "pictures: the keyframes kept as final pictures; the others' files are deleted"},
+    "created_ts": {"type": "integer", "minimum": 0}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "slot"}}},
+     "then": {"required": ["slot", "t", "text", "new_text", "reader", "reason"]}},
+    {"if": {"properties": {"type": {"const": "pictures"}}}, "then": {"required": ["last_slot", "final_slots"]}}
+  ]
+}

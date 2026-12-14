@@ -16,6 +16,9 @@ Usage (repo root, broker running):
     .venv\\Scripts\\python -m producer.lecture_source --file "lecture.mkv" --video-id stats_0208 --title "Statistics"
 Options: --speedup X, --stall-at N --stall-seconds S (fault tests), --no-align, --dry-run, --force
 --file plays any local audio/video file (the part of M6d's upload that needs no intake check).
+--with-board [--board-crop x,y,w,h]: also send the shared screen (docs/BOARD_DESIGN.md, B6): one frame.v1 per
+  chunk on board_frames, right after the chunk (same key, same partition, same producer, same schedule), and a
+  board flush after the audio flush. Keyframes are saved under data/frames/<video_id>/.
 """
 
 from __future__ import annotations
@@ -33,7 +36,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from common import schemas
-from common.config import DEMO_LECTURES, ROOT, RUN_DIR, TOPIC_AUDIO, Settings, load
+from common.config import DEMO_LECTURES, ROOT, RUN_DIR, TOPIC_AUDIO, TOPIC_BOARD_FRAMES, Settings, load
 from common.kafka_utils import EXIT_PRODUCE_FAILED, ProduceFailed, make_producer, send_and_wait
 from common.log import JsonLog
 from common.partitioning import partition_for
@@ -185,6 +188,7 @@ def run_lecture(lecture: Lecture, settings: Settings, session_start: int, clock:
                 flush_formula=settings.flush_formula)
 
     producer = None if args.dry_run else make_producer(settings, client_id=f"source-{lecture.video_id}")
+    board = Board(lecture, settings, args) if getattr(args, "with_board", False) else None
     try:
         for chunk_id in range(n_chunks):
             if stop.is_set():
@@ -212,9 +216,11 @@ def run_lecture(lecture: Lecture, settings: Settings, session_start: int, clock:
                 where = f"p{md.partition} off={md.offset}"
             else:
                 where = "dry-run"
+            if board is not None:
+                board.send_slot(producer, chunk_id, session_start, event["event_ts"])
             write_state(lecture.video_id, last_chunk_sent=chunk_id)
             print(f"[{lecture.video_id}] chunk {chunk_id + 1}/{n_chunks} t={start_time:.0f}s {where} "
-                  f"({len(value) / 1000:.0f} KB)", flush=True)
+                  f"({len(value) / 1000:.0f} KB){board.note if board else ''}", flush=True)
 
         last = n_chunks - 1
         flush_ts = flush_event_ts(session_start, last, chunk_wall, settings.window_seconds, settings.grace_seconds,
@@ -231,6 +237,8 @@ def run_lecture(lecture: Lecture, settings: Settings, session_start: int, clock:
             md = send_and_wait(producer, TOPIC_AUDIO, schemas.encode("audio_chunk.v1", flush), key=lecture.video_id)
             log.info("flushed", video_id=lecture.video_id, last_chunk_id=last, event_ts=flush_ts,
                      partition=md.partition, offset=md.offset)
+            if board is not None:
+                board.send_flush(producer, last, session_start, flush_ts)
         write_state(lecture.video_id, status="flushed", flush_event_ts=flush_ts)
         print(f"[{lecture.video_id}] flushed (last chunk {last}); lecture complete", flush=True)
     except ProduceFailed as exc:
@@ -241,6 +249,56 @@ def run_lecture(lecture: Lecture, settings: Settings, session_start: int, clock:
     finally:
         if producer is not None:
             producer.close(timeout=5)
+
+
+# --------------------------------------------------
+# The board (docs/BOARD_DESIGN.md §4, B6)
+# --------------------------------------------------
+
+class Board:
+    """The recording's picture, cut into the same 10 s slots as the audio."""
+
+    def __init__(self, lecture: Lecture, settings: Settings, args) -> None:
+        from board.slots import SlotMaker
+        from board.video_frames import parse_crop, samples
+        from board import keyframes as kf
+        self.video_id, self.chunk_s = lecture.video_id, settings.chunk_seconds
+        self.maker = SlotMaker(lecture.video_id, slot_s=settings.chunk_seconds)
+        self.samples = samples(lecture.media_path, kf.SAMPLE_S, parse_crop(args.board_crop),
+                               limit_s=args.limit_seconds)
+        self.pending: tuple[float, object] | None = None
+        self.note = ""
+        self.keyframes = 0
+
+    def _slot_samples(self, k: int) -> list:
+        end = (k + 1) * self.chunk_s
+        out = []
+        if self.pending is not None:
+            if self.pending[0] >= end:
+                return out
+            out.append(self.pending)
+            self.pending = None
+        for t, image in self.samples:
+            if t >= end:
+                self.pending = (t, image)
+                break
+            out.append((t, image))
+        return out
+
+    def send_slot(self, producer, k: int, session_start: int, event_ts: int) -> None:
+        fields = self.maker.slot(k, self._slot_samples(k))
+        record = {"schema": "frame.v1", "type": "slot", "video_id": self.video_id, "session_start": session_start,
+                  "event_ts": event_ts, **fields}
+        if producer is not None:
+            send_and_wait(producer, TOPIC_BOARD_FRAMES, schemas.encode("frame.v1", record), key=self.video_id)
+        self.keyframes += fields["state"] == "keyframe"
+        self.note = f" board {fields['state']}" + (f" p{fields['page']}" if fields["state"] == "keyframe" else "")
+
+    def send_flush(self, producer, last_slot: int, session_start: int, event_ts: int) -> None:
+        record = {"schema": "frame.v1", "type": "flush", "video_id": self.video_id, "session_start": session_start,
+                  "event_ts": event_ts, "last_slot": last_slot}
+        if producer is not None:
+            send_and_wait(producer, TOPIC_BOARD_FRAMES, schemas.encode("frame.v1", record), key=self.video_id)
 
 
 # --------------------------------------------------
@@ -277,6 +335,9 @@ def parse_args(argv=None):
     parser.add_argument("--no-align", action="store_true", help="start now instead of the next window boundary")
     parser.add_argument("--dry-run", action="store_true", help="schedule and encode, but send nothing")
     parser.add_argument("--force", action="store_true", help="skip the S1 check (unsupported; LATE_DROP will tell)")
+    parser.add_argument("--with-board", action="store_true", help="also send the shared screen (BOARD_DESIGN.md)")
+    parser.add_argument("--board-crop", default=None, metavar="X,Y,W,H",
+                        help="with --with-board: the shared content in source pixels (default: the whole picture)")
     return parser.parse_args(argv)
 
 

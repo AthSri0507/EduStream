@@ -37,6 +37,7 @@ color:var(--ink);font-size:15px;line-height:1.5;margin:0}
 .es .detail{color:var(--pencil)}.es .warn{font-weight:600}.es .no_sound+.detail,.es .paused+.detail{color:var(--fault)}
 .es .quiet+.detail{color:var(--caution)}
 .es .lecture{margin-left:auto;color:var(--pencil)}
+.es .board{flex-basis:100%;color:var(--pencil);font-size:15px}.es .board.caution{color:var(--caution)}
 .es .nw{white-space:nowrap}
 """
 
@@ -194,6 +195,30 @@ def audio_warning(state: dict | None, now_ms: int) -> tuple[str, str] | None:
     return None
 
 
+BOARD_WARN_S = 20          # a board problem is shown only after this long, so a quick glance elsewhere does not flash it
+BOARD_LINES = {                 # no "window": a banned word on student pages (the jargon rule)
+    "hidden": "The board isn't visible: the class is a hidden tab. Open the class on its own, or side by side "
+              "with EduStream.",
+    "minimised": "The board isn't visible: the class is minimised.",
+    "closed": "The class was closed. Turn the board off, or start the class again.",
+}
+
+
+def board_line(state: dict | None, now_ms: int) -> tuple[str, str] | None:
+    """The board line under the status (docs/BOARD_DESIGN.md §7a): "Reading the board", or why it can't, once the
+    problem has lasted BOARD_WAIT_S. Never the fault colour: the class is still recorded and written up."""
+    if not state or state.get("status") != "active" or not state.get("board_state"):
+        return None
+    board = state["board_state"]
+    if board == "off":
+        return None
+    if board in BOARD_LINES:
+        if (now_ms - state.get("board_state_since", now_ms)) / 1000 < BOARD_WARN_S:
+            return "plain", "Reading the board"
+        return "caution", BOARD_LINES[board]
+    return "plain", "Reading the board"
+
+
 def lecture_state(conn: sqlite3.Connection, now_ms: int) -> dict | None:
     """The lecture the status is about: the newest unfinished one that stored something in the last 30 minutes,
     else the newest lecture (finished)."""
@@ -226,10 +251,11 @@ def compute(now_ms: int, lecture: dict | None, recorder: dict | None) -> dict:
         kind, text = warning
         label = {"no_sound": "No sound", "quiet": "Quiet", "paused": "Paused"}[kind]
         return {"kind": kind, "label": label, "detail": text, "title": f"{label} - {SITE}",
-                "lecture": lecture["title"]}
+                "lecture": lecture["title"]}                 # a sound warning takes the board line's place
     m, s = divmod(int(lecture["said"]), 60)
+    board = board_line(recorder, now_ms) if recorder and recorder.get("video_id") == lecture["video_id"] else None
     return {"kind": "listening", "label": "Listening", "detail": f"{duration(lecture['said'])} into the class",
-            "title": f"Listening {m:02d}:{s:02d} - {SITE}", "lecture": lecture["title"]}
+            "title": f"Listening {m:02d}:{s:02d} - {SITE}", "lecture": lecture["title"], "board": board}
 
 
 def row_html(st_: dict) -> str:
@@ -237,7 +263,11 @@ def row_html(st_: dict) -> str:
     state = (f'<span class="state {st_["kind"]}"><span class="dot"></span>{e(st_["label"])}</span>'
              f'<span class="detail">{e(st_["detail"])}</span>') if st_["label"] else ""
     lecture = f'<span class="lecture">{e(st_["lecture"])}</span>' if st_["lecture"] else ""
-    return f'<style>{CSS}</style><div class="es">{state}{lecture}</div>'
+    board = ""
+    if st_.get("board"):
+        kind, text = st_["board"]
+        board = f'<span class="board{" caution" if kind == "caution" else ""}">{e(text)}</span>'
+    return f'<style>{CSS}</style><div class="es">{state}{lecture}{board}</div>'
 
 
 @st.fragment(run_every="2s")
